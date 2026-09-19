@@ -33,8 +33,15 @@
     include "game.asm"
 
 Begin:
-    ; 1. Disabilita il suono del click tastiera
+    ; 0. Azzera tutta la memoria variabili in RAM ($C000..$C000+RAM_VARS_SIZE-1)
+    ld   hl, $C000
+    ld   de, $C001
+    ld   bc, RAM_VARS_SIZE - 1
     xor  a
+    ld   (hl), a
+    ldir
+
+    ; 1. Disabilita il suono del click tastiera
     ld   (CLIKSW), a
 
     ; 2. Inizializza l'audio PSG (AY-3-8910)

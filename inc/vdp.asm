@@ -13,6 +13,15 @@ VDP_SetScreen2:
     ld   a, 2
     call CHGMOD                ; Imposta SCREEN 2 tramite BIOS
 
+    ; Assicura che R#4 (PGT) e R#3 (PCT) abilitino tutti e 3 i banchi (Graphics 2)
+    ld   b, $03
+    ld   c, 4
+    call WRTVDP                ; R#4 = $03 (3 banchi da 256 char per PGT)
+
+    ld   b, $FF
+    ld   c, 3
+    call WRTVDP                ; R#3 = $FF (3 banchi da 256 char per PCT)
+
     ; Nascondi gli sprite hardware (disabilita scanner impostando Y=208 al primo sprite)
     ld   hl, VRAM_SAT
     ld   a, 208
@@ -35,47 +44,42 @@ VDP_SetScreen2:
     dec  d
     jr   nz, .bank_loop
 
-    ; Pulisci la Pattern Generator Table ($0000-$17FF, 6144 byte) a zero
-    ld   hl, VRAM_PGT
-    ld   bc, 6144
-    xor  a
-    call FILVRM
-
-    ; Inizializza la Pattern Color Table ($2000-$37FF, 6144 byte) a Bianco su Nero ($F1)
-    ld   hl, VRAM_PCT
-    ld   bc, 6144
-    ld   a, $F1
-    call FILVRM
+    ; Pulisci schermo a nero
+    call VDP_ClearScreenBlack
 
     ei
     ret
 
 ;---------------------------------------------------------------------------
 ; VDP_SetWriteAddress
-; Imposta l'indirizzo di scrittura VRAM nel VDP
+; Imposta l'indirizzo di scrittura VRAM nel VDP in modo atomico
 ; Input: HL = indirizzo VRAM (0x0000..0x3FFF)
 ; Distrugge: A
 ;---------------------------------------------------------------------------
 VDP_SetWriteAddress:
     ld   a, l
+    di
     out  (VDP_CMD), a
     ld   a, h
     or   $40                   ; Bit 6 = 1 per operazione di scrittura
     out  (VDP_CMD), a
+    ei
     ret
 
 ;---------------------------------------------------------------------------
 ; VDP_SetReadAddress
-; Imposta l'indirizzo di lettura VRAM nel VDP
+; Imposta l'indirizzo di lettura VRAM nel VDP in modo atomico
 ; Input: HL = indirizzo VRAM (0x0000..0x3FFF)
 ; Distrugge: A
 ;---------------------------------------------------------------------------
 VDP_SetReadAddress:
     ld   a, l
+    di
     out  (VDP_CMD), a
     ld   a, h
     and  $3F                   ; Bit 6 = 0 per operazione di lettura
     out  (VDP_CMD), a
+    ei
     ret
 
 ;---------------------------------------------------------------------------
@@ -113,11 +117,10 @@ VDP_SpectrumAttrToMSXColor:
     
     ; Determina offset Bright (0 se bit 6 è 0, 8 se bit 6 è 1)
     bit  6, c
+    ld   b, 0
     jr   z, .no_bright
     ld   b, 8
-    jr   .calc_ink
 .no_bright:
-    ld   b, 0
 
 .calc_ink:
     ; 1. Calcola colore Ink: C & 7
@@ -133,7 +136,7 @@ VDP_SpectrumAttrToMSXColor:
     rlca
     rlca
     rlca
-    ld   d, a                  ; D = Ink MSX nei bit 7..4
+    push af                    ; Salva Ink MSX (bit 7..4) sullo stack
 
     ; 2. Calcola colore Paper: (C >> 3) & 7
     ld   a, c
@@ -143,10 +146,12 @@ VDP_SpectrumAttrToMSXColor:
     and  7
     add  a, b
     ld   e, a
+    ; D è ancora 0!
     ld   hl, SpectrumToMSXColorTable
     add  hl, de
     ld   a, (hl)               ; A = Paper MSX (0..15)
     and  $0F
+    pop  de                    ; D = Ink MSX (bit 7..4)
     or   d                     ; Combina Ink e Paper
     
     pop  hl
@@ -700,12 +705,14 @@ VDP_WritePixelByte:
     or   l
     ld   l, a
 
-    ; Imposta indirizzo VRAM per scrittura
+    ; Imposta indirizzo VRAM per scrittura in modo atomico
     ld   a, l
+    di
     out  (VDP_CMD), a
     ld   a, h
     or   $40
     out  (VDP_CMD), a
+    ei
 
     ; Scrivi byte in VRAM
     pop  af
@@ -719,18 +726,29 @@ VDP_WritePixelByte:
 ; Output: A = byte di sfondo
 ;---------------------------------------------------------------------------
 Gfx_GetBackgroundByte:
-    push hl
-    push de
-    push bc
-
     ld   b, a                  ; B = X (pixel)
 
     ; 1. Se Y >= 128 (fuori area di gioco), ritorna 0
     ld   a, d
     cp   128
-    jp   nc, .bg_blank
+    jr   nc, .quick_zero
+
+    ; 2. Se room_ptr è nullo (es. Title Screen o boot), sfondo pulito a nero (0)
+    ld   a, (room_ptr + 1)
+    or   a
+    jr   nz, .has_room
+
+.quick_zero:
+    xor  a
+    ret
+
+.has_room:
+    push hl
+    push de
+    push bc
 
     ; Converti Y (in D) a Row: r = Y / 8
+    ld   a, d
     srl  a
     srl  a
     srl  a
@@ -855,13 +873,6 @@ Gfx_GetBackgroundByte:
     inc  h
 .bg_no_carry:
     ld   a, (hl)               ; A = byte bitmap sfondo
-    pop  bc
-    pop  de
-    pop  hl
-    ret
-
-.bg_blank:
-    xor  a
     pop  bc
     pop  de
     pop  hl
@@ -1189,10 +1200,8 @@ Gfx_SetEnemyColorAttributes:
     cp   128
     jr   nc, .set_col_done
 
-    call Calc16x16CellBounds
-
-    ; Converti colore Ink in colore MSX SCREEN 2 (Ink su sfondo nero)
-    push hl
+    ; Converti colore Ink in colore MSX SCREEN 2 (Ink su sfondo nero) prima di calcolare i bounds,
+    ; per non sovrascrivere il registro E (ColStart) restituito da Calc16x16CellBounds
     ld   a, d
     and  7
     add  a, 8                  ; Colore bright per il nemico
@@ -1206,8 +1215,9 @@ Gfx_SetEnemyColorAttributes:
     rlca
     rlca
     or   MSX_BLACK             ; Ink nei bit 7..4, Paper nero nel bit 0..3
-    ld   d, a                  ; D = byte colore MSX per nemico
-    pop  hl
+    ld   d, a                  ; D = byte colore MSX (preservato da Calc16x16CellBounds)
+
+    call Calc16x16CellBounds   ; E = ColStart, C = ColEnd, H = RowStart, L = RowEnd
 
 .set_col_row_loop:
     ld   a, h
@@ -1274,7 +1284,11 @@ Gfx_RestoreEnemyColorAttributes:
 
     ld   a, b
     cp   128
-    jp   nc, .rst_col_done
+    jr   nc, .rst_col_done
+
+    ld   a, (room_ptr + 1)
+    or   a
+    jr   z, .rst_col_done
 
     call Calc16x16CellBounds
 
@@ -1282,7 +1296,7 @@ Gfx_RestoreEnemyColorAttributes:
     ld   a, h
     cp   l
     jr   z, .rst_col_row_ok
-    jp   nc, .rst_col_done
+    jr   nc, .rst_col_done
 .rst_col_row_ok:
     push bc
     push de

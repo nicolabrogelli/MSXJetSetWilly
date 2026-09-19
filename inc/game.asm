@@ -148,6 +148,7 @@ ShowTitleScreen:
 
     ; Ciclo attesa pressione tasto (Space, Return, Joystick Trigger)
 .title_wait_loop:
+    ei
     halt
 
     ; Lampeggia "PRESS SPACE / FIRE KEY"
@@ -220,8 +221,9 @@ ResetFullGameState:
     ld   (jump_frame), a
     ld   (jump_dir), a
     ld   (transition_active), a
-    ld   (willy_safety_timer), a
     ld   (game_objective_completed), a
+    ld   a, RESPAWN_SAFETY_TIME
+    ld   (willy_safety_timer), a
     ld   a, 1
     ld   (on_ground), a
 
@@ -237,6 +239,10 @@ ResetFullGameState:
     ; Stanza iniziale di default: The Bathroom (oppure TheOffLicenceLayout se preferito)
     ld   hl, TheBathroomLayout
     ld   (room_ptr), hl
+
+    ; Inizializza sincronizzazione frame counter
+    ld   hl, (counter)
+    ld   (last_frame_counter), hl
     ret
 
 ;---------------------------------------------------------------------------
@@ -384,12 +390,17 @@ LoadRoomAndRestart:
     ld   (player_drawn_pos+1), a
     call Gfx_PrintPlayer
 
+    ; Inizializza sincronizzazione frame counter per il loop
+    ld   hl, (counter)
+    ld   (last_frame_counter), hl
+
 ;---------------------------------------------------------------------------
 ; MainGameLoop
 ; Loop principale sincronizzato a 25 fps (ogni 2 tick del VBlank a 50Hz)
 ;---------------------------------------------------------------------------
 MainGameLoop:
 .sync_loop:
+    ei
     halt
     ld   hl, (counter)
     ld   de, (last_frame_counter)
@@ -500,6 +511,7 @@ WillyDies:
     ; Pausa respawn (~0.5s = 25 frame)
     ld   b, 25
 .death_pause:
+    ei
     halt
     djnz .death_pause
 
