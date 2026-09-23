@@ -662,6 +662,7 @@ VDP_PrintRoomName:
 ;---------------------------------------------------------------------------
 VDP_WritePixelByte:
     push af
+    push hl
     ; Calcola H = D / 8 (riga di celle 0..15)
     ld   a, d
     rrca
@@ -689,6 +690,7 @@ VDP_WritePixelByte:
     ei
 
     ; Scrivi byte in VRAM
+    pop  hl
     pop  af
     out  (VDP_DATA), a
     ret
@@ -700,9 +702,12 @@ VDP_WritePixelByte:
 ; Output: A = byte di sfondo
 ;---------------------------------------------------------------------------
 Gfx_GetBackgroundByte:
-    ld   b, a                  ; B = X (pixel)
+    push bc
+    push de
+    push hl
 
     ; 1. Se Y >= 128 (fuori area di gioco), ritorna 0
+    ld   b, a                  ; B = X (pixel)
     ld   a, d
     cp   128
     jr   nc, .quick_zero
@@ -713,14 +718,13 @@ Gfx_GetBackgroundByte:
     jr   nz, .has_room
 
 .quick_zero:
+    pop  hl
+    pop  de
+    pop  bc
     xor  a
     ret
 
 .has_room:
-    push hl
-    push de
-    push bc
-
     ; Converti Y (in D) a Row: r = Y / 8
     ld   a, d
     srl  a
@@ -756,9 +760,9 @@ Gfx_GetBackgroundByte:
     pop  bc
     add  hl, de                ; HL = byte dello sprite dell'item
     ld   a, (hl)
-    pop  bc
-    pop  de
     pop  hl
+    pop  de
+    pop  bc
     ret
 
 .bg_no_item:
@@ -847,9 +851,9 @@ Gfx_GetBackgroundByte:
     inc  h
 .bg_no_carry:
     ld   a, (hl)               ; A = byte bitmap sfondo
-    pop  bc
-    pop  de
     pop  hl
+    pop  de
+    pop  bc
     ret
 
 ;---------------------------------------------------------------------------
@@ -890,7 +894,7 @@ Gfx_DrawPixelSprite8x8:
     jr   nz, .draw8_shift_loop
 
 .draw8_no_shift:
-    push bc                    ; Salva contatore linee B
+    push de                    ; Salva E = X pixel primo blocco, D = Y
 
     ; Colonna 0 (X = E):
     ld   a, e
@@ -905,15 +909,13 @@ Gfx_DrawPixelSprite8x8:
 
     ld   a, e
     add  a, 8
-    push de
     ld   e, a
     call Gfx_GetBackgroundByte
     or   l                     ; OR trasparente
     call VDP_WritePixelByte
-    pop  de
 
 .draw8_line_done:
-    pop  bc                    ; Ripristina contatore linee B
+    pop  de                    ; Ripristina E e D
     inc  d                     ; Prossima scanline Y
     inc  ix                    ; Prossimo byte dello sprite
     djnz .draw8_line_loop
@@ -999,26 +1001,21 @@ Gfx_DrawPixelSprite16x16:
 .draw16_line_loop:
     ld   h, (ix+0)             ; H = primo byte
     ld   l, (ix+1)             ; L = secondo byte
-    xor  a                     ; A = terzo byte (estensione shift)
+    ld   c, 0                  ; C = terzo byte (estensione shift)
 
-    ld   c, a                  ; C = 0 (salva terzo byte temporaneo)
     ld   a, (sprite_shift)
     or   a
     jr   z, .draw16_no_shift
 
-    push bc                    ; Salva contatore linee B
-    ld   b, a                  ; B = contatore shift
-    xor  a
 .draw16_shift_loop:
     srl  h
     rr   l
-    rr   a
-    djnz .draw16_shift_loop
-    ld   c, a                  ; C = terzo byte dopo lo shift
-    pop  bc                    ; Ripristina contatore linee B
+    rr   c
+    dec  a
+    jr   nz, .draw16_shift_loop
 
 .draw16_no_shift:
-    push bc                    ; Salva contatore linee B
+    push de                    ; Salva E (X primo blocco) e D (Y)
 
     ; Colonna 0 (X = E):
     ld   a, e
@@ -1029,12 +1026,10 @@ Gfx_DrawPixelSprite16x16:
     ; Colonna 1 (X = E + 8):
     ld   a, e
     add  a, 8
-    push de
     ld   e, a
     call Gfx_GetBackgroundByte
     or   l
     call VDP_WritePixelByte
-    pop  de
 
     ; Colonna 2 (X = E + 16), solo se shift > 0:
     ld   a, (sprite_shift)
@@ -1042,16 +1037,14 @@ Gfx_DrawPixelSprite16x16:
     jr   z, .draw16_line_done
 
     ld   a, e
-    add  a, 16
-    push de
+    add  a, 8
     ld   e, a
     call Gfx_GetBackgroundByte
     or   c                     ; Terzo byte dello sprite
     call VDP_WritePixelByte
-    pop  de
 
 .draw16_line_done:
-    pop  bc                    ; Ripristina contatore linee B
+    pop  de                    ; Ripristina E (X primo blocco) e D (Y)
     inc  d                     ; Prossima riga Y
     inc  ix
     inc  ix                    ; Avanza di 2 byte nello sprite
