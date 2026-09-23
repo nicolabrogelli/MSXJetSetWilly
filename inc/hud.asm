@@ -6,7 +6,7 @@ status_line_template:
     db "Items collected 000 Time  7:00am"
 
 status_line_attrs:
-    db 65, 66, 67, 68, 69, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 70, 69, 68, 67, 66, 65
+    db $51, $81, $D1, $31, $71, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $B1, $71, $31, $D1, $81, $51
 
 ;---------------------------------------------------------------------------
 ; InitHUD
@@ -47,7 +47,6 @@ InitHUD:
     ret
 
 ;---------------------------------------------------------------------------
-;---------------------------------------------------------------------------
 ; Gfx_DrawStatusLineSegment
 ; Disegna una porzione della riga di stato a riga 18 con attributi Spectrum->MSX
 ; Input: C = Colonna iniziale (0..31), B = Numero di caratteri
@@ -63,12 +62,7 @@ Gfx_DrawStatusLineSegment:
 
     ld   hl, status_line_attrs
     add  hl, de
-    ld   d, (hl)                   ; D = Attributo Spectrum
-    push af
-    ld   a, d
-    call VDP_SpectrumAttrToMSXColor
-    ld   d, a                      ; D = Colore MSX
-    pop  af
+    ld   d, (hl)                   ; D = Colore MSX precalcolato
 
     ld   b, 18                     ; Riga 18
     call VDP_PrintChar

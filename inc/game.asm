@@ -6,10 +6,10 @@ title_str_1:        db "JET SET WILLY - MSX1"
 title_str_2:        db "ORIGINALLY BY MATTHEW SMITH"
 title_str_sep:      db "----------------------------"
 title_str_goal:     db "COLLECT ALL ITEMS IN MANSION"
-title_str_start:    db "  > > PRESS ENTER TO START < <  "
+title_str_start:    db "> > PRESS ENTER TO START < <"
 title_str_ctrl_hdr: db "CONTROLS:"
-title_str_ctrl_1:   db "   O: LEFT       P: RIGHT       "
-title_str_ctrl_2:   db "   Z: JUMP   ENTER: START      "
+title_str_ctrl_1:   db "O: LEFT       P: RIGHT"
+title_str_ctrl_2:   db "Z: JUMP   ENTER: START"
 
 game_over_str:      db "GAME OVER"
 play_again_str:     db "PLAY AGAIN? (Y/N)"
@@ -47,6 +47,75 @@ VDP_ClearScreenBlack:
 
 ;---------------------------------------------------------------------------
 ; ShowTitleScreen
+PrintStringTable:
+    ; HL = tabella: db Row, Col, Len, Color, dw StrPtr. Termina con $FF
+.pst_loop:
+    ld   a, (hl)
+    cp   $FF
+    ret  z
+    ld   b, a
+    inc  hl
+    ld   c, (hl)
+    inc  hl
+    ld   e, (hl)
+    inc  hl
+    ld   d, (hl)
+    inc  hl
+    push hl
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a
+    call VDP_PrintString
+    pop  hl
+    inc  hl
+    inc  hl
+    jr   .pst_loop
+
+TitleTable1:
+    db 1, 6, 20, $A1
+    dw title_str_1
+    db 3, 2, 27, $71
+    dw title_str_2
+    db 4, 2, 28, $51
+    dw title_str_sep
+    db $FF
+
+TitleTable2:
+    db 10, 2, 28, $31
+    dw title_str_goal
+    db 12, 2, 28, $B1
+    dw title_str_start
+    db 14, 2, 28, $51
+    dw title_str_sep
+    db 15, 11, 9, $F1
+    dw title_str_ctrl_hdr
+    db 16, 5, 22, $B1
+    dw title_str_ctrl_1
+    db 17, 5, 22, $B1
+    dw title_str_ctrl_2
+    db 19, 2, 28, $51
+    dw title_str_sep
+    db $FF
+
+GameOverTable:
+    db 5, 11, 9, $61
+    dw game_over_str
+    db 8, 7, 17, $B1
+    dw play_again_str
+    db $FF
+
+VictoryTable:
+    db 6, 8, 16, $B1
+    dw victory_str_1
+    db 9, 1, 30, $F1
+    dw victory_str_2
+    db 12, 5, 21, $71
+    dw victory_str_3
+    db $FF
+
+;---------------------------------------------------------------------------
+; ShowTitleScreen
 ; Schermata iniziale: disegna titolo, comandi e attende SPACE o FIRE
 ;---------------------------------------------------------------------------
 ShowTitleScreen:
@@ -56,26 +125,8 @@ ShowTitleScreen:
     call VDP_ClearScreenBlack
 
     ; Disegna banner e informazioni
-    ld   hl, title_str_1
-    ld   b, 1
-    ld   c, 6
-    ld   e, 20
-    ld   d, $A1                ; Giallo su nero
-    call VDP_PrintString
-
-    ld   hl, title_str_2
-    ld   b, 3
-    ld   c, 2
-    ld   e, 27
-    ld   d, $71                ; Ciano su nero
-    call VDP_PrintString
-
-    ld   hl, title_str_sep
-    ld   b, 4
-    ld   c, 2
-    ld   e, 28
-    ld   d, $51                ; Blu chiaro su nero
-    call VDP_PrintString
+    ld   hl, TitleTable1
+    call PrintStringTable
 
     ; Disegna Willy a X=104, Y=56
     ld   bc, $3868
@@ -96,55 +147,8 @@ ShowTitleScreen:
     ld   a, YELLOW | $40
     call Gfx_SetEnemyColorAttributes
 
-    ld   hl, title_str_goal
-    ld   b, 10
-    ld   c, 2
-    ld   e, 28
-    ld   d, $31                ; Verde chiaro su nero
-    call VDP_PrintString
-
-    ld   hl, title_str_start
-    ld   b, 12
-    ld   c, 5
-    ld   e, 22
-    ld   d, $B1                ; Giallo brillante su nero
-    call VDP_PrintString
-
-    ld   hl, title_str_sep
-    ld   b, 14
-    ld   c, 2
-    ld   e, 28
-    ld   d, $51
-    call VDP_PrintString
-
-    ld   hl, title_str_ctrl_hdr
-    ld   b, 15
-    ld   c, 11
-    ld   e, 9
-    ld   d, $F1                ; Bianco su nero
-    call VDP_PrintString
-
-    ld   hl, title_str_ctrl_1
-    ld   b, 16
-    ld   c, 2
-    ld   e, 28
-    ld   d, $B1
-    call VDP_PrintString
-
-    ld   hl, title_str_ctrl_2
-    ld   b, 17
-    ld   c, 2
-    ld   e, 28
-    ld   d, $B1
-    call VDP_PrintString
-
-    ld   hl, title_str_sep
-    ld   b, 19
-    ld   c, 2
-    ld   e, 28
-    ld   d, $51
-    call VDP_PrintString
-
+    ld   hl, TitleTable2
+    call PrintStringTable
 
     ; Ciclo attesa pressione tasto (Space, Return, Joystick Trigger)
 .title_wait_loop:
@@ -152,22 +156,16 @@ ShowTitleScreen:
     halt
 
     ; Lampeggia "PRESS SPACE / FIRE KEY"
+    ld   d, $B1
     ld   a, (counter)
     and  16
     jr   z, .blink_on
-    ld   hl, title_str_start
-    ld   b, 12
-    ld   c, 0
-    ld   e, 32
-    ld   d, $B1
-    call VDP_PrintString
-    jr   .check_start_key
+    ld   d, $71
 .blink_on:
     ld   hl, title_str_start
     ld   b, 12
-    ld   c, 0
-    ld   e, 32
-    ld   d, $71
+    ld   c, 2
+    ld   e, 28
     call VDP_PrintString
 
 .check_start_key:
@@ -638,21 +636,8 @@ TriggerGameOver:
     halt
     djnz .foot_pause
 
-    ; Scritta GAME OVER a riga 5
-    ld   hl, game_over_str
-    ld   b, 5
-    ld   c, 11
-    ld   e, 9
-    ld   d, $61                ; Rosso scuro su nero
-    call VDP_PrintString
-
-    ; Scritta PLAY AGAIN a riga 8
-    ld   hl, play_again_str
-    ld   b, 8
-    ld   c, 7
-    ld   e, 17
-    ld   d, $B1                ; Giallo brillante su nero
-    call VDP_PrintString
+    ld   hl, GameOverTable
+    call PrintStringTable
 
 
     ; Attesa scelta Y / N / Space / Return
@@ -715,11 +700,6 @@ CheckVictoryCondition:
     ; 2. Stanza Master Bedroom?
     ld   a, (current_room)
     cp   ROOM_MASTER_BEDROOM
-    jr   z, .check_conveyor
-    ld   hl, (room_ptr)
-    ld   de, MastreBedRoomLayout
-    or   a
-    sbc  hl, de
     jr   nz, .no_victory
 
 .check_conveyor:
@@ -790,26 +770,8 @@ TriggerVictory:
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
 
-    ld   hl, victory_str_1
-    ld   b, 6
-    ld   c, 8
-    ld   e, 16
-    ld   d, $B1
-    call VDP_PrintString
-
-    ld   hl, victory_str_2
-    ld   b, 9
-    ld   c, 1
-    ld   e, 30
-    ld   d, $F1
-    call VDP_PrintString
-
-    ld   hl, victory_str_3
-    ld   b, 12
-    ld   c, 5
-    ld   e, 21
-    ld   d, $71
-    call VDP_PrintString
+    ld   hl, VictoryTable
+    call PrintStringTable
 
 
     ; Disegna Willy che dorme / immobile

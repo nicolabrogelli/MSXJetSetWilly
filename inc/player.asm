@@ -254,11 +254,9 @@ Gfx_PrintPlayer:
     push hl
     push bc
 
-    ; Controlla se la stanza è The Nightmare Room
-    ld   hl, (room_ptr)
-    ld   de, TheNightmareRoomLayout
-    or   a
-    sbc  hl, de
+    ; Controlla se la stanza è The Nightmare Room (ID 29)
+    ld   a, (current_room)
+    cp   29
     jr   nz, .draw_normal_willy
 
     ; --- THE NIGHTMARE ROOM: Sprite Maiale (16x16) ---

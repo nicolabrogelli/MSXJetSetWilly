@@ -551,15 +551,12 @@ VDP_PrintChar:
     push bc                    ; Salva coordinate B, C sullo stack
 
     ; Recupera il pattern del carattere dal CGROM del BIOS MSX (puntatore a $0004)
-    ld   hl, ($0004)
-    ld   e, a
-    ld   d, 0
-    sla  e
-    rl   d
-    sla  e
-    rl   d
-    sla  e
-    rl   d                     ; DE = A * 8
+    ld   l, a
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; HL = A * 8
+    ld   de, ($0004)
     add  hl, de                ; HL = puntatore pattern a 8 byte nel BIOS
     push hl
 

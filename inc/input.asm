@@ -193,3 +193,52 @@ Input_CheckCtrl:
     ld   (jump_pressed), a
     ld   (jump_prev), a
     ret
+
+    IF ENABLE_ROOM_SKIP_KEYS != 0
+;---------------------------------------------------------------------------
+; PerformRoomChangeNext / PerformRoomChangePrev
+; Scorre ciclicamente alla stanza successiva (Q) o precedente (A)
+;---------------------------------------------------------------------------
+PerformRoomChangeNext:
+    ld   a, (current_room)
+    inc  a
+    cp   61
+    jr   c, PerformRoomChangeApply
+    xor  a
+    jr   PerformRoomChangeApply
+
+PerformRoomChangePrev:
+    ld   a, (current_room)
+    sub  1
+    jr   nc, PerformRoomChangeApply
+    ld   a, 60
+
+PerformRoomChangeApply:
+    ld   (current_room), a
+    ld   e, a
+    ld   d, 0
+    ld   hl, RoomsListTable
+    add  hl, de
+    add  hl, de
+    ld   e, (hl)
+    inc  hl
+    ld   d, (hl)
+    ld   (room_ptr), de
+
+    ; Reset variabili di transizione e fisica
+    xor  a
+    ld   (transition_active), a
+    ld   (velocity_y), a
+    ld   (jump_pressed), a
+    ld   (jump_frame), a
+    ld   (coyote_timer), a
+    ld   (jump_dir), a
+    ld   (ramp_entry_guard), a
+    ld   a, 1
+    ld   (on_ground), a
+    ld   a, RESPAWN_SAFETY_TIME
+    ld   (willy_safety_timer), a
+
+    jp   LoadRoomAndRestart
+    ENDIF
+
