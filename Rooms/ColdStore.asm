@@ -89,7 +89,7 @@ ColdStoreBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 ColdStoreReserved:
-    DEFB YELLOW, WHITE, CYAN, MAGENTA     ; Enemy colors
+    DEFB (BLUE * 8) + YELLOW, (BLUE * 8) + WHITE, (BLUE * 8) + CYAN, (BLUE * 8) + MAGENTA     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 ColdStoreItem:

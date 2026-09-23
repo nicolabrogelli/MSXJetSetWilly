@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-JETSETWILLY/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Jet Set Willy for MSX1
@@ -9293,7 +9294,7 @@
   89++6C9F
   90++6C9F              ;The next two bytes are copied to 32991, but are not used.
   91++6C9F              OnABranchOverTheDriveReserved:
-  92++6C9F 02 03 04 06      DEFB RED, MAGENTA, GREEN, YELLOW     ; Enemy colors
+  92++6C9F 0A 0B 0C 0E      DEFB (BLUE * 8) + RED, (BLUE * 8) + MAGENTA, (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW     ; Enemy colors
   93++6CA3
   94++6CA3              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++6CA3              OnABranchOverTheDriveItem:
@@ -10174,7 +10175,7 @@
   83++7234 01               DEFB 1
   84++7235
   85++7235              RescueEsmereldaReserved:
-  86++7235 06 04 07 07      DEFB YELLOW, GREEN, WHITE, 7     ; Enemy colors
+  86++7235 16 14 17 17      DEFB (RED * 8) + YELLOW, (RED * 8) + GREEN, (RED * 8) + WHITE, (RED * 8) + 7     ; Enemy colors
   87++7239
   88++7239              RescueEsmereldaItem:
   89++7239 FF 49 49 49      DEFB 255,73,73,73,73,73,73,255
@@ -10345,7 +10346,7 @@
   83++7352 03               DEFB 3
   84++7353
   85++7353              IAmSureIHaveSeenThiBeforeReserved:
-  86++7353 07 03 05 05      DEFB WHITE, MAGENTA, CYAN, CYAN     ; Enemy colors
+  86++7353 0F 0B 0D 0D      DEFB (BLUE * 8) + WHITE, (BLUE * 8) + MAGENTA, (BLUE * 8) + CYAN, (BLUE * 8) + CYAN     ; Enemy colors
   87++7357
   88++7357              IAmSureIHaveSeenThiBeforeItem:
   89++7357 18 24 18 2C      DEFB 24,36,24,44,94,94,231,102
@@ -10390,7 +10391,7 @@
  117++738C              IAmSureIHaveSeenThiBeforePosWilly:
  118++738C E6 38            db 230, 56                     ; Posizione di Willy
  119++738E              IAmSureIHaveSeenThiBeforeEnemyColors5_8:
- 120++738E 05 00 00 00      DEFB CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+ 120++738E 0D 00 00 00      DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/IAmSureIHaveSeenThiBefore.asm
   84+ 7392                  include "../rooms/WeMustPerformQuirkafleeg.asm"    ; ID 15
 # file opened: rooms/WeMustPerformQuirkafleeg.asm
@@ -12094,7 +12095,7 @@
   89++7E7F
   90++7E7F              ;The next two bytes are copied to 32991, but are not used.
   91++7E7F              ColdStoreReserved:
-  92++7E7F 06 07 05 03      DEFB YELLOW, WHITE, CYAN, MAGENTA     ; Enemy colors
+  92++7E7F 0E 0F 0D 0B      DEFB (BLUE * 8) + YELLOW, (BLUE * 8) + WHITE, (BLUE * 8) + CYAN, (BLUE * 8) + MAGENTA     ; Enemy colors
   93++7E83
   94++7E83              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++7E83              ColdStoreItem:
@@ -13176,7 +13177,7 @@
   89++8533
   90++8533              ;The next two bytes are copied to 32991, but are not used.
   91++8533              SwimmingPoolReserved:
-  92++8533 06 00 00 00      DEFB YELLOW, NONE, NONE, NONE     ; Enemy colors
+  92++8533 2E 00 00 00      DEFB (CYAN * 8) + YELLOW, NONE, NONE, NONE     ; Enemy colors
   93++8537
   94++8537              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++8537              SwimmingPoolItem:
@@ -14617,7 +14618,7 @@
   89++8E23
   90++8E23              ;The next two bytes are copied to 32991, but are not used.
   91++8E23              EmergencyGeneratorReserved:
-  92++8E23 03 00 00 00      DEFB MAGENTA, NONE, NONE, NONE     ; Enemy colors
+  92++8E23 0B 00 00 00      DEFB (BLUE * 8) + MAGENTA, NONE, NONE, NONE     ; Enemy colors
   93++8E27
   94++8E27              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++8E27              EmergencyGeneratorItem:
@@ -15157,7 +15158,7 @@
   89++917D
   90++917D              ;The next two bytes are copied to 32991, but are not used.
   91++917D              UnderTheRoofReserved:
-  92++917D 05 07 00 00      DEFB CYAN, WHITE, NONE, NONE     ; Enemy colors
+  92++917D 0D 0F 00 00      DEFB (BLUE * 8) + CYAN, (BLUE * 8) + WHITE, NONE, NONE     ; Enemy colors
   93++9181
   94++9181              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++9181              UnderTheRoofItem:
@@ -15517,7 +15518,7 @@
   89++93B9
   90++93B9              ;The next two bytes are copied to 32991, but are not used.
   91++93B9              OnTopOfTheHouseReserved:
-  92++93B9 05 05 02 03      DEFB CYAN, CYAN, RED, MAGENTA     ; Enemy colors
+  92++93B9 0D 05 02 03      DEFB (BLUE * 8) + CYAN, CYAN, RED, MAGENTA     ; Enemy colors
   93++93BD
   94++93BD              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++93BD              OnTopOfTheHouseItem:
@@ -16398,7 +16399,7 @@
   89++994F
   90++994F              ;The next two bytes are copied to 32991, but are not used.
   91++994F              WatchTowerReserved:
-  92++994F 03 07 00 00      DEFB MAGENTA, WHITE, NONE, NONE     ; Enemy colors
+  92++994F 0B 0F 00 00      DEFB (BLUE * 8) + MAGENTA, (BLUE * 8) + WHITE, NONE, NONE     ; Enemy colors
   93++9953
   94++9953              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++9953              WatchTowerItem:

@@ -89,7 +89,7 @@ OnTopOfTheHouseBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 OnTopOfTheHouseReserved:
-    DEFB CYAN, CYAN, RED, MAGENTA     ; Enemy colors
+    DEFB (BLUE * 8) + CYAN, CYAN, RED, MAGENTA     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 OnTopOfTheHouseItem:

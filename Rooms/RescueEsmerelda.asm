@@ -83,7 +83,7 @@ RescueEsmereldaBorderColor:
     DEFB 1
 
 RescueEsmereldaReserved:
-    DEFB YELLOW, GREEN, WHITE, 7     ; Enemy colors
+    DEFB (RED * 8) + YELLOW, (RED * 8) + GREEN, (RED * 8) + WHITE, (RED * 8) + 7     ; Enemy colors
 
 RescueEsmereldaItem:
     DEFB 255,73,73,73,73,73,73,255

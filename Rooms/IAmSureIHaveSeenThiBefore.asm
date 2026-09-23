@@ -83,7 +83,7 @@ IAmSureIHaveSeenThiBeforeBorderColor:
     DEFB 3
 
 IAmSureIHaveSeenThiBeforeReserved:
-    DEFB WHITE, MAGENTA, CYAN, CYAN     ; Enemy colors
+    DEFB (BLUE * 8) + WHITE, (BLUE * 8) + MAGENTA, (BLUE * 8) + CYAN, (BLUE * 8) + CYAN     ; Enemy colors
 
 IAmSureIHaveSeenThiBeforeItem:
     DEFB 24,36,24,44,94,94,231,102
@@ -117,4 +117,4 @@ IAmSureIHaveSeenThiBeforeEnemy8:
 IAmSureIHaveSeenThiBeforePosWilly:
     db 230, 56                     ; Posizione di Willy
 IAmSureIHaveSeenThiBeforeEnemyColors5_8:
-    DEFB CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+    DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8

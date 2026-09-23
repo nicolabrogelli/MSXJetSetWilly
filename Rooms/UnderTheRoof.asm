@@ -89,7 +89,7 @@ UnderTheRoofBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 UnderTheRoofReserved:
-    DEFB CYAN, WHITE, NONE, NONE     ; Enemy colors
+    DEFB (BLUE * 8) + CYAN, (BLUE * 8) + WHITE, NONE, NONE     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 UnderTheRoofItem:

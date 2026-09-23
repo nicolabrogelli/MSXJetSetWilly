@@ -89,7 +89,7 @@ WatchTowerBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 WatchTowerReserved:
-    DEFB MAGENTA, WHITE, NONE, NONE     ; Enemy colors
+    DEFB (BLUE * 8) + MAGENTA, (BLUE * 8) + WHITE, NONE, NONE     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 WatchTowerItem:

@@ -89,7 +89,7 @@ OnABranchOverTheDriveBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 OnABranchOverTheDriveReserved:
-    DEFB RED, MAGENTA, GREEN, YELLOW     ; Enemy colors
+    DEFB (BLUE * 8) + RED, (BLUE * 8) + MAGENTA, (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 OnABranchOverTheDriveItem:
