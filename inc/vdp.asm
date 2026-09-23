@@ -592,9 +592,8 @@ VDP_PrintChar:
     rlca
     and  $F8
     ld   l, a
-    ld   a, b
-    or   $20                   ; Setta bit 5 -> indirizzo in PCT ($2000..$37FF)
-    ld   h, a
+    ld   h, b
+    set  5, h                  ; Setta bit 5 -> indirizzo in PCT ($2000..$37FF)
     call VDP_SetWriteAddress   ; Imposta indirizzo scrittura PCT
 
     ld   c, VDP_DATA
@@ -948,6 +947,7 @@ Gfx_ErasePixelSprite8x8:
     ld   b, 8                  ; 8 linee
 .erase8_loop:
     push bc
+    push de
 
     ; Colonna 0 (X = E):
     ld   a, e
@@ -961,13 +961,12 @@ Gfx_ErasePixelSprite8x8:
 
     ld   a, e
     add  a, 8
-    push de
     ld   e, a
     call Gfx_GetBackgroundByte
     call VDP_WritePixelByte
-    pop  de
 
 .erase8_next_line:
+    pop  de
     pop  bc
     inc  d
     djnz .erase8_loop
@@ -1078,6 +1077,7 @@ Gfx_ErasePixelSprite16x16:
     ld   b, 16                 ; 16 linee
 .erase16_loop:
     push bc
+    push de
 
     ; Colonna 0 (X = E):
     ld   a, e
@@ -1087,11 +1087,9 @@ Gfx_ErasePixelSprite16x16:
     ; Colonna 1 (X = E + 8):
     ld   a, e
     add  a, 8
-    push de
     ld   e, a
     call Gfx_GetBackgroundByte
     call VDP_WritePixelByte
-    pop  de
 
     ; Colonna 2 (X = E + 16):
     ld   a, (sprite_shift)
@@ -1099,14 +1097,13 @@ Gfx_ErasePixelSprite16x16:
     jr   z, .erase16_next_line
 
     ld   a, e
-    add  a, 16
-    push de
+    add  a, 8
     ld   e, a
     call Gfx_GetBackgroundByte
     call VDP_WritePixelByte
-    pop  de
 
 .erase16_next_line:
+    pop  de
     pop  bc
     inc  d
     djnz .erase16_loop
@@ -1125,29 +1122,33 @@ Gfx_ErasePixelSprite16x16:
 ;---------------------------------------------------------------------------
 Calc16x16CellBounds:
     ld   a, c
-    srl  a
-    srl  a
-    srl  a
+    rrca
+    rrca
+    rrca
+    and  31
     ld   e, a                  ; E = ColStart
 
     ld   a, c
     add  a, 15
-    srl  a
-    srl  a
-    srl  a
+    rrca
+    rrca
+    rrca
+    and  31
     ld   c, a                  ; C = ColEnd
 
     ld   a, b
-    srl  a
-    srl  a
-    srl  a
+    rrca
+    rrca
+    rrca
+    and  31
     ld   h, a                  ; H = RowStart
 
     ld   a, b
     add  a, 15
-    srl  a
-    srl  a
-    srl  a
+    rrca
+    rrca
+    rrca
+    and  31
     ld   l, a                  ; L = RowEnd
     ret
 
@@ -1161,28 +1162,38 @@ Gfx_SetEnemyColorAttributes:
     push de
     push bc
 
-    ld   d, a                  ; D = colore Spectrum Ink
+    ld   e, a                  ; E = attributo Spectrum (Paper/Ink)
 
     ld   a, b
     cp   128
     jr   nc, .set_col_done
 
-    ; Converti colore Ink in colore MSX SCREEN 2 (Ink su sfondo nero) prima di calcolare i bounds,
+    ; Converti colore Ink e Paper in colore MSX SCREEN 2 prima di calcolare i bounds,
     ; per non sovrascrivere il registro E (ColStart) restituito da Calc16x16CellBounds
-    ld   a, d
+    ld   a, e
     and  7
-    add  a, 8                  ; Colore bright per il nemico
+    add  a, 8                  ; Colore bright per l'ink del nemico
+    ld   l, a
+    ld   h, 0                  ; HL = Ink offset (8..15)
+    ld   a, e                  ; A = attributo Spectrum originale
+    rrca
+    rrca
+    rrca
+    and  7                     ; A = Paper Spectrum (0..7)
     ld   e, a
-    ld   d, 0
-    ld   hl, SpectrumToMSXColorTable
-    add  hl, de
-    ld   a, (hl)
+    ld   d, h                  ; DE = Paper offset (D = 0)
+    push de                    ; Salva Paper offset
+    ld   de, SpectrumToMSXColorTable
+    add  hl, de                ; HL = &SpectrumToMSXColorTable[Ink]
+    ld   a, (hl)               ; A = Ink MSX (0..15)
     rlca
     rlca
     rlca
-    rlca
-    or   MSX_BLACK             ; Ink nei bit 7..4, Paper nero nel bit 0..3
-    ld   d, a                  ; D = byte colore MSX (preservato da Calc16x16CellBounds)
+    rlca                       ; Ink nei bit 7..4
+    pop  hl                    ; HL = Paper offset
+    add  hl, de                ; HL = &SpectrumToMSXColorTable[Paper]
+    or   (hl)                  ; Combina con Paper MSX (bit 3..0)
+    ld   d, a                  ; D = byte colore MSX completo (preservato da Calc16x16CellBounds)
 
     call Calc16x16CellBounds   ; E = ColStart, C = ColEnd, H = RowStart, L = RowEnd
 
@@ -1212,9 +1223,7 @@ Gfx_SetEnemyColorAttributes:
     rlca
     and  $F8
     ld   l, a
-    ld   a, h
-    or   $20
-    ld   h, a
+    set  5, h
     call VDP_SetWriteAddress
     ld   c, VDP_DATA
     ld   b, 8
@@ -1301,9 +1310,7 @@ Gfx_RestoreEnemyColorAttributes:
     rlca
     and  $F8
     ld   l, a
-    ld   a, h
-    or   $20
-    ld   h, a
+    set  5, h
     call VDP_SetWriteAddress
     ld   c, VDP_DATA
     ld   b, 8

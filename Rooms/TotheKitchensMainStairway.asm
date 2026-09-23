@@ -89,7 +89,7 @@ TotheKitchensMainStairwayBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 TotheKitchensMainStairwayReserved:
-    DEFB NONE, YELLOW, CYAN, MAGENTA     ; Enemy colors
+    DEFB (BLUE * 8) + NONE, (BLUE * 8) + YELLOW, (BLUE * 8) + CYAN, (BLUE * 8) + MAGENTA     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 TotheKitchensMainStairwayItem:
@@ -127,4 +127,4 @@ TotheKitchensMainStairwayPosWilly:
     db 100, 95                     ; Posizione di Willy
     
 TotheKitchensMainStairwayEnemyColors5_8:
-    DEFB GREEN, YELLOW, MAGENTA, WHITE     ; Colori per nemici 5-8
+    DEFB (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW, (BLUE * 8) + MAGENTA, (BLUE * 8) + WHITE     ; Colori per nemici 5-8
