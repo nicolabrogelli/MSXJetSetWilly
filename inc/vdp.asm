@@ -66,21 +66,6 @@ VDP_SetWriteAddress:
     ei
     ret
 
-;---------------------------------------------------------------------------
-; VDP_SetReadAddress
-; Imposta l'indirizzo di lettura VRAM nel VDP in modo atomico
-; Input: HL = indirizzo VRAM (0x0000..0x3FFF)
-; Distrugge: A
-;---------------------------------------------------------------------------
-VDP_SetReadAddress:
-    ld   a, l
-    di
-    out  (VDP_CMD), a
-    ld   a, h
-    and  $3F                   ; Bit 6 = 0 per operazione di lettura
-    out  (VDP_CMD), a
-    ei
-    ret
 
 ;---------------------------------------------------------------------------
 ; VDP_SetBorderColor
@@ -209,9 +194,13 @@ VDP_DrawTile:
     ; 2. Imposta indirizzo di scrittura PGT
     call VDP_SetWriteAddress
 
-    ; 3. Invia gli 8 byte di bitmap a VRAM (porta $98)
+    ; 3. Converti l'attributo Spectrum in colore MSX SCREEN 2
+    ld   a, (ix+0)
+    call VDP_SpectrumAttrToMSXColor
+    ld   d, a                  ; D = byte colore MSX (Ink/Paper)
+
+    ; 4. Invia gli 8 byte di bitmap a VRAM (porta $98)
     push hl                    ; Salva indirizzo PGT
-    push ix
     inc  ix                    ; Salta l'attributo, vai al primo byte bitmap
     ld   c, VDP_DATA
     ld   b, 8
@@ -220,13 +209,7 @@ VDP_DrawTile:
     out  (c), a
     inc  ix
     djnz .pat_loop
-    pop  ix
     pop  hl                    ; Ripristina indirizzo PGT in HL
-
-    ; 4. Converti l'attributo Spectrum in colore MSX SCREEN 2
-    ld   a, (ix+0)
-    call VDP_SpectrumAttrToMSXColor
-    ld   d, a                  ; D = byte colore MSX (Ink/Paper)
 
     ; 5. Calcola indirizzo VRAM PCT: HL = PGT_Addr + $2000
     set  5, h                  ; Bit 13 = 1 -> aggiunge $2000
@@ -434,16 +417,11 @@ VDP_DrawConveyorsAndRamps:
     and  31
     ld   c, a                  ; C = Col Start
     
+    ld   b, 5
+.conv_shift_loop:
     srl  h
     rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
+    djnz .conv_shift_loop
     ld   a, l
     ld   b, a                  ; B = Row Start
     pop  hl
@@ -504,16 +482,11 @@ VDP_DrawConveyorsAndRamps:
     and  31
     ld   c, a                  ; C = Col Start
     
+    ld   b, 5
+.ramp_shift_loop:
     srl  h
     rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
-    srl  h
-    rr   l
+    djnz .ramp_shift_loop
     ld   a, l
     ld   b, a                  ; B = Row Start
     pop  hl
@@ -526,14 +499,15 @@ VDP_DrawConveyorsAndRamps:
     ld   a, (ramp_len)
     or   a
     jr   z, .draw_done
-    ld   d, a                  ; D = contatore lunghezza
-    
+
     ld   hl, (room_ptr)
     ld   de, OFFSET_RAMP
     add  hl, de
     push hl
     pop  ix                    ; IX = ramp tile pointer
-    
+
+    ld   a, (ramp_len)
+    ld   d, a                  ; D = contatore lunghezza (impostato DOPO aver usato DE!)
     ld   a, (ramp_row)
     ld   b, a
     ld   a, (ramp_col)

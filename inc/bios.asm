@@ -3,7 +3,7 @@
 ;===========================================================================
 
 ; --- BIOS Routines ---
-CHGMOD:         EQU $005F       ; Changes screen mode (A = mode: 0, 1, 2, 3)
+ENASLT:         EQU $0024       ; Enable slot (A = slot ID, HL = memory address)
 WRTVDP:         EQU $0047       ; Write to VDP register (B = data, C = reg 0..7)
 VDPTRG:         EQU $0044       ; Read VDP status register (returns in A)
 RDVRM:          EQU $004A       ; Read byte from VRAM (HL = address, returns A)
@@ -13,16 +13,18 @@ SETWRT:         EQU $0053       ; Set VRAM write address (HL = address)
 FILVRM:         EQU $0056       ; Fill VRAM (HL = start address, BC = length, A = byte)
 LDIRMV:         EQU $0059       ; Block transfer VRAM -> RAM (HL = VRAM, DE = RAM, BC = length)
 LDIRVM:         EQU $005C       ; Block transfer RAM -> VRAM (HL = RAM, DE = VRAM, BC = length)
-CHGET:          EQU $009F       ; Get one character from keyboard (waits)
-CHSNS:          EQU $009C       ; Check keyboard buffer status
-SNSMAT:         EQU $0141       ; Read keyboard matrix row (A = row 0..10, returns A)
-GTSTCK:         EQU $00D5       ; Read joystick direction (A = 0: cursor, 1: port 1, 2: port 2)
-GTTRIG:         EQU $00D8       ; Read joystick trigger (A = 0: space, 1: port 1, 2: port 2)
+CHGMOD:         EQU $005F       ; Changes screen mode (A = mode: 0, 1, 2, 3)
 WRTPSG:         EQU $0093       ; Write to PSG register (A = reg 0..15, E = data)
 RDPSG:          EQU $0096       ; Read from PSG register (A = reg 0..15, returns A)
-KILBUF:         EQU $0156       ; Clear keyboard buffer
+CHSNS:          EQU $009C       ; Check keyboard buffer status
+CHGET:          EQU $009F       ; Get one character from keyboard (waits)
 ERAFNK:         EQU $00CC       ; Erase function key display
 TOTEXT:         EQU $00D2       ; Force VDP back to text mode
+GTSTCK:         EQU $00D5       ; Read joystick direction (A = 0: cursor, 1: port 1, 2: port 2)
+GTTRIG:         EQU $00D8       ; Read joystick trigger (A = 0: space, 1: port 1, 2: port 2)
+RSLREG:         EQU $0138       ; Read primary slot register (returns in A)
+SNSMAT:         EQU $0141       ; Read keyboard matrix row (A = row 0..10, returns A)
+KILBUF:         EQU $0156       ; Clear keyboard buffer
 
 ; --- System Variables (MSX Work Area $F380-$FFFF) ---
 CLIKSW:         EQU $F3DB       ; Keyboard click sound (0 = off, 1 = on)
@@ -38,6 +40,8 @@ STATFL:         EQU $F3E7       ; Mirror of VDP status register
 FORCLR:         EQU $F3E9       ; Foreground color
 BAKCLR:         EQU $F3EA       ; Background color
 BDRCLR:         EQU $F3EB       ; Border color
+NEWKEY:         EQU $FBE5       ; Keyboard matrix buffer (11 bytes, rows 0..10)
+EXPTBL:         EQU $FCC1       ; Expanded slot table (4 bytes, 1 per primary slot)
+SLTTBL:         EQU $FCC5       ; Secondary slot register mirrors (4 bytes)
 JIFFY:          EQU $FC9E       ; 2-byte software timer counter (incremented every VBlank)
 HTIMI:          EQU $FD9F       ; 5-byte hook for timer interrupt (VBlank ISR)
-NEWKEY:         EQU $FBE5       ; Keyboard matrix buffer (11 bytes, rows 0..10)

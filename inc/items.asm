@@ -279,18 +279,16 @@ Items_DrawRoom:
     ld   b, (hl)                       ; B = Y (riga 0..15)
     inc  hl
     ld   a, (hl)                       ; A = Colore
-    push de
+    push hl                            ; Salva puntatore ItemsTable sullo stack
+    push de                            ; Salva D = item index sullo stack
     ld   e, a                          ; E = Colore
 
     ; Disegna l'item sullo schermo
-    push hl
     push ix
     pop  hl                            ; HL = bitmap item
     call DrawItemGraphic
-    pop  hl
 
     ; Aggiorna items_grid (Row * 32 + Col)
-    push hl
     ld   h, 0
     ld   l, b                          ; HL = Row
     add  hl, hl
@@ -307,9 +305,10 @@ Items_DrawRoom:
 .no_c_grid:
     ld   de, items_grid
     add  hl, de
-    pop  de                            ; E = Colore, D = item index
-    ld   (hl), e                       ; Salva colore cella
-    pop  hl
+    ld   (hl), e                       ; Salva colore cella (E è ancora il colore)
+
+    pop  de                            ; Ripristina D = item index
+    pop  hl                            ; Ripristina HL = puntatore ItemsTable
 
     ld   a, (num_room_items)
     inc  a

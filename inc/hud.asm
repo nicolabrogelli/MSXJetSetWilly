@@ -356,40 +356,35 @@ Gfx_PrintWillyLives:
 ; Input: C = Colonna (0..31), A = Attributo colore Spectrum
 ;---------------------------------------------------------------------------
 Gfx_DrawWillyLifeIcon:
+    push bc
+    push de
+    push hl
+
     ld   d, a                      ; D = Attributo colore
     ld   e, c                      ; E = Colonna
 
     ; Calcola X pixel = E * 8
     ld   a, e
-    rlca
-    rlca
-    rlca
-    and  $F8
+    add  a, a
+    add  a, a
+    add  a, a
     ld   c, a                      ; C = X pixel
 
-    ; 1. Cancella testa (Row 20, Y=160) e corpo (Row 21, Y=168)
     push de
     push bc
+
+    ; 1. Cancella testa (Row 20, Y=160) e corpo (Row 21, Y=168)
     ld   b, 160
     call Gfx_ClearPixelSprite8x8
     ld   b, 168
     call Gfx_ClearPixelSprite8x8
-    pop  bc
-    pop  de
 
     ; 2. Disegna la testa a Row 20 (Y=160)
-    push de
-    push bc
     ld   b, 160
     ld   ix, Willy + (0 * 8)       ; 1° tile: HEAD_GRAPH_RIGHT
     call Gfx_DrawPixelSprite8x8
-    pop  bc
-    pop  de
 
     ; 3. Disegna il corpo a Row 21 (Y=168)
-    push de
-    push bc
-
     ; Calcola frame animazione
     IF ENABLE_ANIMATE_LIVES != 0
     ld   a, (counter)
@@ -415,6 +410,8 @@ Gfx_DrawWillyLifeIcon:
     ld   ix, Willy
     add  ix, de
 
+    pop  bc
+    push bc                        ; C = X pixel
     ld   b, 168
     call Gfx_DrawPixelSprite8x8
     pop  bc
@@ -432,9 +429,11 @@ Gfx_DrawWillyLifeIcon:
 
     ; Colore corpo: Row 21, Col E
     ld   b, 21
-    ld   c, e
     call VDP_SetCellColor
 
+    pop  hl
+    pop  de
+    pop  bc
     ret
 
 ;---------------------------------------------------------------------------
@@ -447,10 +446,9 @@ Gfx_EraseWillyLifeIcon:
     push de
     ld   e, c
     ld   a, e
-    rlca
-    rlca
-    rlca
-    and  $F8
+    add  a, a
+    add  a, a
+    add  a, a
     ld   c, a                      ; C = X pixel
 
     ld   b, 160                    ; Row 20
@@ -464,7 +462,6 @@ Gfx_EraseWillyLifeIcon:
     ld   c, e
     call VDP_SetCellColor
     ld   b, 21
-    ld   c, e
     call VDP_SetCellColor
 
     pop  de

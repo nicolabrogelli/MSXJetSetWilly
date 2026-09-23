@@ -33,7 +33,34 @@
     include "game.asm"
 
 Begin:
-    ; 0. Azzera tutta la memoria variabili in RAM ($C000..$C000+RAM_VARS_SIZE-1)
+    ; 0. Abilita la seconda meta' della ROM a 32KB in Page 2 ($8000..$BFFF)
+    ;    Il BIOS MSX all'avvio mappa automaticamente solo Page 1 ($4000..$7FFF).
+    call RSLREG                ; A = registro slot primari (porta $A8)
+    rrca
+    rrca
+    and  3                     ; A = slot primario di Page 1 (0..3)
+    ld   c, a
+    ld   b, 0
+    ld   hl, EXPTBL
+    add  hl, bc
+    ld   a, (hl)               ; Bit 7 = 1 se lo slot primario e' espanso
+    and  $80
+    jr   z, .slot_not_exp
+    ld   hl, SLTTBL
+    add  hl, bc
+    ld   a, (hl)               ; Registro mirror dei secondari
+    rrca
+    rrca
+    and  3                     ; Subslot di Page 1 (0..3)
+    rlca
+    rlca                       ; Sposta nei bit 2-3
+    or   $80                   ; Imposta flag slot espanso (bit 7)
+.slot_not_exp:
+    or   c                     ; Combina slot primario (bit 0-1) -> A = Slot ID
+    ld   h, $80                ; HL = $8000 (Page 2)
+    call ENASLT                ; Mappa la cartuccia anche in Page 2
+
+    ; 1. Azzera tutta la memoria variabili in RAM ($C000..$C000+RAM_VARS_SIZE-1)
     ld   hl, $C000
     ld   de, $C001
     ld   bc, RAM_VARS_SIZE - 1
