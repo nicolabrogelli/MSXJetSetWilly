@@ -165,9 +165,9 @@ TOTAL_ITEMS: EQU (ItemsTableEnd - ItemsTable) / 4
 
 ;---------------------------------------------------------------------------
 ; DetermineCurrentRoomID
-; Determina l'indice numerico (0..60) della stanza confrontando
+; Determina l'indice numerico (0..TOTAL_ROOMS-1) della stanza confrontando
 ; room_ptr con gli indirizzi in RoomsListTable.
-; Output: A = current_room (0..60), current_room aggiornata in RAM
+; Output: A = current_room (0..TOTAL_ROOMS-1), current_room aggiornata in RAM
 ;---------------------------------------------------------------------------
 DetermineCurrentRoomID:
     push hl
@@ -175,7 +175,7 @@ DetermineCurrentRoomID:
     push bc
     ld   de, (room_ptr)
     ld   hl, RoomsListTable
-    ld   b, 61
+    ld   b, TOTAL_ROOMS
     ld   c, 0
 .loop:
     ld   a, (hl)

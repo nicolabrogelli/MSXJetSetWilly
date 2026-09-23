@@ -209,13 +209,13 @@ LoadPositionPlayeinRoom:
 
 ; -------------------------------------------------------------------
 ; InitRoomEntryPositions
-; Popola la tabella room_entry_positions (61 stanze) con le coordinate
+; Popola la tabella room_entry_positions (TOTAL_ROOMS stanze) con le coordinate
 ; di default di ciascuna stanza all'avvio del gioco.
 ; -------------------------------------------------------------------
 InitRoomEntryPositions:
     ld   hl, RoomsListTable
     ld   de, room_entry_positions
-    ld   b, 61
+    ld   b, TOTAL_ROOMS
 .loop:
     push bc
     push de
@@ -254,9 +254,9 @@ Gfx_PrintPlayer:
     push hl
     push bc
 
-    ; Controlla se la stanza è The Nightmare Room (ID 29)
+    ; Controlla se la stanza è The Nightmare Room
     ld   a, (current_room)
-    cp   29
+    cp   ROOM_NIGHTMARE_ROOM
     jr   nz, .draw_normal_willy
 
     ; --- THE NIGHTMARE ROOM: Sprite Maiale (16x16) ---

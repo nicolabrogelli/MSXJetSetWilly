@@ -57,9 +57,10 @@ MSX_WHITE:          EQU 15
 
 ; --- Game Settings ---
 INITIAL_LIVES:      EQU 7
-; TOTAL_ITEMS viene calcolato dinamicamente in items.asm: (ItemsTableEnd - ItemsTable) / 5
+TOTAL_ROOMS:        EQU 59
 BLOCK:              EQU $FF
-ROOM_MASTER_BEDROOM: EQU 35
+ROOM_MASTER_BEDROOM: EQU (RoomsListTable.MastreBedRoomLayout - RoomsListTable) / 2
+ROOM_NIGHTMARE_ROOM: EQU (RoomsListTable.TheNightmareRoomLayout - RoomsListTable) / 2
 
 ; Limiti schermo del Player
 PLAYER_MIN_X:       EQU 5

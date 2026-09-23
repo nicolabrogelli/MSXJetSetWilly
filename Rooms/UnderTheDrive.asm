@@ -84,7 +84,7 @@ UnderTheDriveItem:
     DEFB 129,100,205,15,97,218,51,26
 
 UnderTheDriveDirection:
-	ROOM RoomsListTable.EntranceToHadesLayout			    ;Room to the left (Entrance to Hades)
+	DEFB BLOCK                          					;Room to the left (Bloccata)
 	ROOM RoomsListTable.TreeRootLayout						;Room to the right (Tree Root)
 	ROOM RoomsListTable.TheDriveLayout						;Room above (The Drive)
 	DEFB BLOCK                          					;Room below (The Off Licence)

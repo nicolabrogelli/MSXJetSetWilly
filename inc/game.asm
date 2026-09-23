@@ -254,7 +254,7 @@ ResetFullGameState:
 ; Input: A = nuovo Room ID, C = Willy X, B = Willy Y
 ;---------------------------------------------------------------------------
 TriggerRoomChange:
-    cp   61
+    cp   TOTAL_ROOMS
     ret  nc
 
     push bc

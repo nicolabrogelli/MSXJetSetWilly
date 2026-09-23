@@ -83,7 +83,7 @@ Begin:
     ; 5. Mostra la schermata iniziale (Title Screen)
     jp   ShowTitleScreen
 
-    ; --- Risorse Statiche (61 Stanze, Sprite, Font) ---
+    ; --- Risorse Statiche (59 Stanze, Sprite, Font) ---
     include "resources.asm"
 
 ; --- Riempimento Cartuccia ROM a 32 KB ($4000..$BFFF) ---

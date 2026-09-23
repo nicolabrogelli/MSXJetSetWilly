@@ -202,7 +202,7 @@ Input_CheckCtrl:
 PerformRoomChangeNext:
     ld   a, (current_room)
     inc  a
-    cp   61
+    cp   TOTAL_ROOMS
     jr   c, PerformRoomChangeApply
     xor  a
     jr   PerformRoomChangeApply
@@ -211,7 +211,7 @@ PerformRoomChangePrev:
     ld   a, (current_room)
     sub  1
     jr   nc, PerformRoomChangeApply
-    ld   a, 60
+    ld   a, TOTAL_ROOMS - 1
 
 PerformRoomChangeApply:
     ld   (current_room), a

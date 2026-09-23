@@ -101,7 +101,7 @@ TheSecurityGuardDirection:
     ROOM RoomsListTable.TheForgottenAbbeyLayout ;Room to the left (The Forgotten Abbey)
     ROOM RoomsListTable.TheDriveLayout	        ;Room to the right (The Drive)
     ROOM RoomsListTable.TheFrontDoorLayout	    ;Room above (The Front Door)
-    ROOM RoomsListTable.EntranceToHadesLayout	;Room below (Entrance to Hades)
+    DEFB BLOCK                                  ;Room below (Bloccata)
 
 TheSecurityGuardUnused:
     DEFB 0                          ; Padding byte to keep Enemy1 offset at 240

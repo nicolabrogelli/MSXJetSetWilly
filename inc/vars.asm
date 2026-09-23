@@ -93,8 +93,8 @@ OldHook:                EQU Audio_music_frame_counter + 1 ; 5 byte: vecchio hook
 
 ; --- Buffer Dati ---
 current_room_items:     EQU OldHook + 5         ; 80 byte (16 item max * 5 byte per stanza)
-room_entry_positions:   EQU current_room_items + 80 ; 122 byte (61 stanze * 2 byte)
-ActiveEnemies:          EQU room_entry_positions + 122 ; 88 byte (8 nemici * 11 byte)
+room_entry_positions:   EQU current_room_items + 80 ; (TOTAL_ROOMS * 2) byte
+ActiveEnemies:          EQU room_entry_positions + (TOTAL_ROOMS * 2) ; 88 byte (8 nemici * 11 byte)
 unpacked_layout:        EQU ActiveEnemies + 88  ; 512 byte: griglia 16x32 celle (1 byte per cella: 0..3)
 items_grid:             EQU unpacked_layout + 512 ; 512 byte: griglia per collisioni rapide item
 

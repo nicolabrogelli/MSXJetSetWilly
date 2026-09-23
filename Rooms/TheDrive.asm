@@ -99,7 +99,7 @@ TheDriveItem:
 TheDriveDirection:
     ROOM RoomsListTable.TheSecurityGuardLayout          ;Room to the left (The Security Guard)
     ROOM RoomsListTable.AtTheFootTheMegaTreeLayout	    ;Room to the right  (Gfx_At the Foot of the MegaTree)
-    ROOM RoomsListTable.EntranceToHadesLayout	        ;Room above (Entrance to Hades)
+    DEFB BLOCK                                          ;Room above (Bloccata)
     ROOM RoomsListTable.UnderTheDriveLayout             ;Room below (Under the Drive)
 
 TheDriveUnused:
