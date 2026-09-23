@@ -18,8 +18,8 @@ MovePlayer:
     ret  z                  ; Salto verticale -> nessun movimento orizzontale
 
     ; Resetta il flag di aggiornamento movimento
-    ld   ix, flags
-    res  0, (ix)
+    ld   hl, flags
+    res  0, (hl)
 
     ld   bc, (PlayerPos)
     cp   1
@@ -30,11 +30,11 @@ MovePlayer:
 
 .on_ground_check:
     ; Se a terra, muoviti solo se c'è input (bit 0 di flags)
-    ld   ix, flags
-    bit  0, (ix)
+    ld   hl, flags
+    bit  0, (hl)
     ret  z
 
-    res  0, (ix)
+    res  0, (hl)
     ld   bc, (PlayerPos)
 
 .ground_input:

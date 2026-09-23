@@ -226,6 +226,11 @@ ResetFullGameState:
     ld   (willy_safety_timer), a
     ld   a, 1
     ld   (on_ground), a
+    ld   (enemy_update_rate), a
+    ld   a, 3
+    ld   (player_speed), a
+    dec  a
+    ld   (player_air_speed), a
 
     ; Reset item
     call ResetItemsTable

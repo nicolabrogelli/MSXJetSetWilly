@@ -152,8 +152,8 @@ Input_CheckCtrl:
     ld   a, 1
     ld   (direction), a
     ld   (current_input_dir), a
-    ld   ix, flags
-    set  0, (ix)               ; Movimento rilevato
+    ld   hl, flags
+    set  0, (hl)               ; Movimento rilevato
     jr   .check_jump_edge
 
 .not_left:
@@ -162,13 +162,13 @@ Input_CheckCtrl:
     ld   a, 2
     ld   (direction), a
     ld   (current_input_dir), a
-    ld   ix, flags
-    set  0, (ix)               ; Movimento rilevato
+    ld   hl, flags
+    set  0, (hl)               ; Movimento rilevato
     jr   .check_jump_edge
 
 .not_right:
-    ld   ix, flags
-    res  0, (ix)               ; Nessun movimento orizzontale
+    ld   hl, flags
+    res  0, (hl)               ; Nessun movimento orizzontale
 
 .check_jump_edge:
     ; Rilevamento fronte di salita (edge detection) per il salto
