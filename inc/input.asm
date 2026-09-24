@@ -65,43 +65,37 @@ Input_CheckCtrl:
     ; --- Lettura Movimento (Sinistra / Destra / Salto) ---
     ld   d, 0                  ; Azzera maschera output D
 
-    ; 1. Controlla frecce e spazio (Row 8):
+    ; 1. Legge Row 8 (Frecce e Spazio):
     ; Bit 0 = Space, Bit 4 = Left, Bit 7 = Right
     ld   a, 8
     call SNSMAT
     ld   b, a                  ; B = Row 8
 
-    ; Controllo Sinistra (Arrow Left: Bit 4 = 0)
-    bit  4, b
-    jr   nz, .check_o_key
-    set  0, d                  ; Sinistra attivo
-    jr   .check_right
-
-.check_o_key:
-    ; Controlla tasto O (Row 4, Bit 4 = 0)
+    ; 2. Legge Row 4 (Tasti Spectrum: O = Left, P = Right):
+    ; Bit 4 = O, Bit 5 = P
     ld   a, 4
     call SNSMAT
-    bit  4, a
+    ld   c, a                  ; C = Row 4
+
+    ; Controllo Sinistra: Arrow Left (Row 8, Bit 4 = 0) oppure Tasto O (Row 4, Bit 4 = 0)
+    bit  4, b
+    jr   z, .left_active
+    bit  4, c
     jr   nz, .check_right
+.left_active:
     set  0, d                  ; Sinistra attivo
 
 .check_right:
-    ; Controllo Destra (Arrow Right: Bit 7 = 0 in B)
+    ; Controllo Destra: Arrow Right (Row 8, Bit 7 = 0) oppure Tasto P (Row 4, Bit 5 = 0)
     bit  7, b
-    jr   nz, .check_p_key
-    set  1, d                  ; Destra attivo
-    jr   .check_jump
-
-.check_p_key:
-    ; Controlla tasto P (Row 4, Bit 5 = 0)
-    ld   a, 4
-    call SNSMAT
-    bit  5, a
+    jr   z, .right_active
+    bit  5, c
     jr   nz, .check_jump
+.right_active:
     set  1, d                  ; Destra attivo
 
 .check_jump:
-    ; Controllo Salto: Space (Row 8, Bit 0 = 0 in B)
+    ; Controllo Salto: Space (Row 8, Bit 0 = 0)
     bit  0, b
     jr   z, .jump_active
 
@@ -110,10 +104,20 @@ Input_CheckCtrl:
     call SNSMAT
     bit  7, a
     jr   z, .jump_active
+    jr   .check_joystick
 
-    ; 2. Controlla Joystick Port 1
+.jump_active:
+    set  2, d                  ; Salto attivo
+
+.check_joystick:
+    ; 3. Controlla Joystick Port 1
+    push de
     ld   a, 1
     call GTSTCK                ; A = direzione joystick 1 (1=N, 3=E, 5=S, 7=W)
+    ld   c, a
+    pop  de
+
+    ld   a, c
     cp   7                     ; Ovest (Sinistra)
     jr   z, .joy_left
     cp   8                     ; Nord-Ovest
@@ -136,14 +140,16 @@ Input_CheckCtrl:
     set  1, d
 
 .check_joy_trigger:
+    push de
     ld   a, 1
     call GTTRIG                ; Trigger A Joystick 1 (Fire)
+    pop  de
     or   a
-    jr   nz, .jump_active
+    jr   nz, .joy_trigger_active
     jr   .process_direction
 
-.jump_active:
-    set  2, d                  ; Salto attivo
+.joy_trigger_active:
+    set  2, d                  ; Salto attivo da joystick
 
 .process_direction:
     ; Aggiorna direction (1 = Sinistra, 2 = Destra)
