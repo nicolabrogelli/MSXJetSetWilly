@@ -586,24 +586,24 @@ Items_CheckCollision:
     ld   b, (hl)                       ; B = Y
     inc  hl                            ; HL ora punta a Color (4° byte)
 
+    push hl                            ; Preserva puntatore ItemsTable (punta al 4° byte)
+    push de                            ; Preserva D = item index
+
     ; Test collisione
     ld   a, c
     ld   h, b
     call CheckWillyItemCollision
-    jr   nc, .next_after_test          ; Nessuna collisione
+    jr   nc, .no_pickup                ; Nessuna collisione
 
     ; --- ITEM RACCOLTO ---
     ; 1. Marca come raccolto nella tabella in RAM!
-    push de
     ld   hl, item_collected_flags
     ld   e, d
     ld   d, 0
     add  hl, de
     ld   (hl), 1                       ; Flag raccolto = 1 in RAM
-    pop  de
 
     ; 2. Rimuovi da items_grid
-    push de
     ld   h, 0
     ld   l, b                          ; HL = Row
     add  hl, hl
@@ -620,7 +620,6 @@ Items_CheckCollision:
     ld   de, items_grid
     add  hl, de
     ld   (hl), 0                       ; Cella vuota
-    pop  de
 
     ; 3. Incrementa oggetti raccolti
     ld   a, (items_collected)
@@ -642,7 +641,10 @@ Items_CheckCollision:
     ; Suono raccolta
     call Audio_PlayCollectSound
 
-.next_after_test:
+.no_pickup:
+    pop  de                            ; Ripristina D = item index
+    pop  hl                            ; Ripristina HL (punta a Color)
+
     inc  hl                            ; HL punta al prossimo item (Room ID)
     inc  d                             ; D = prossimo item index
     jr   .loop

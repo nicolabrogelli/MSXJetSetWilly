@@ -2926,125 +2926,127 @@
  586+ 4B08 46               ld   b, (hl)                       ; B = Y
  587+ 4B09 23               inc  hl                            ; HL ora punta a Color (4° byte)
  588+ 4B0A
- 589+ 4B0A                  ; Test collisione
- 590+ 4B0A 79               ld   a, c
- 591+ 4B0B 60               ld   h, b
- 592+ 4B0C CD 9D 4A         call CheckWillyItemCollision
- 593+ 4B0F 30 3A            jr   nc, .next_after_test          ; Nessuna collisione
- 594+ 4B11
- 595+ 4B11                  ; --- ITEM RACCOLTO ---
- 596+ 4B11                  ; 1. Marca come raccolto nella tabella in RAM!
- 597+ 4B11 D5               push de
- 598+ 4B12 21 F0 C5         ld   hl, item_collected_flags
- 599+ 4B15 5A               ld   e, d
- 600+ 4B16 16 00            ld   d, 0
- 601+ 4B18 19               add  hl, de
- 602+ 4B19 36 01            ld   (hl), 1                       ; Flag raccolto = 1 in RAM
- 603+ 4B1B D1               pop  de
- 604+ 4B1C
- 605+ 4B1C                  ; 2. Rimuovi da items_grid
- 606+ 4B1C D5               push de
- 607+ 4B1D 26 00            ld   h, 0
- 608+ 4B1F 68               ld   l, b                          ; HL = Row
- 609+ 4B20 29               add  hl, hl
- 610+ 4B21 29               add  hl, hl
- 611+ 4B22 29               add  hl, hl
- 612+ 4B23 29               add  hl, hl
- 613+ 4B24 29               add  hl, hl
- 614+ 4B25 79               ld   a, c
- 615+ 4B26 85               add  a, l
- 616+ 4B27 6F               ld   l, a
- 617+ 4B28 30 01            jr   nc, .no_c_grid2
- 618+ 4B2A 24               inc  h
- 619+ 4B2B              .no_c_grid2:
- 620+ 4B2B 11 70 C3         ld   de, items_grid
- 621+ 4B2E 19               add  hl, de
- 622+ 4B2F 36 00            ld   (hl), 0                       ; Cella vuota
- 623+ 4B31 D1               pop  de
- 624+ 4B32
- 625+ 4B32                  ; 3. Incrementa oggetti raccolti
- 626+ 4B32 3A 0A C0         ld   a, (items_collected)
- 627+ 4B35 3C               inc  a
- 628+ 4B36 32 0A C0         ld   (items_collected), a
- 629+ 4B39
- 630+ 4B39 FE 4D            cp   TOTAL_ITEMS
- 631+ 4B3B 38 05            jr   c, .objective_not_yet
- 632+ 4B3D 3E 01            ld   a, 1
- 633+ 4B3F 32 48 C0         ld   (game_objective_completed), a
- 634+ 4B42
- 635+ 4B42              .objective_not_yet:
- 636+ 4B42                  ; Aggiorna contatore nell'HUD
- 637+ 4B42 CD 0D 4C         call Gfx_UpdateItemsCollectedDisplay
- 638+ 4B45
- 639+ 4B45                  ; Ridisegna sfondo cancellando l'oggetto (C = X, B = Y)
- 640+ 4B45 CD 54 4A         call RestoreBackgroundCell
- 641+ 4B48
- 642+ 4B48                  ; Suono raccolta
- 643+ 4B48 CD C1 42         call Audio_PlayCollectSound
- 644+ 4B4B
- 645+ 4B4B              .next_after_test:
- 646+ 4B4B 23               inc  hl                            ; HL punta al prossimo item (Room ID)
- 647+ 4B4C 14               inc  d                             ; D = prossimo item index
- 648+ 4B4D 18 9C            jr   .loop
- 649+ 4B4F
- 650+ 4B4F              .next_item:
- 651+ 4B4F 23               inc  hl
- 652+ 4B50 23               inc  hl
- 653+ 4B51 23               inc  hl
- 654+ 4B52 23               inc  hl                            ; Salta i 4 byte dell'item
- 655+ 4B53 14               inc  d                             ; D = prossimo item index
- 656+ 4B54 18 95            jr   .loop
- 657+ 4B56
- 658+ 4B56              .done:
- 659+ 4B56 C1               pop  bc
- 660+ 4B57 D1               pop  de
- 661+ 4B58 E1               pop  hl
- 662+ 4B59 C9               ret
- 663+ 4B5A
- 664+ 4B5A
- 665+ 4B5A              ;---------------------------------------------------------------------------
- 666+ 4B5A              ; CheckActiveItemAtCell
- 667+ 4B5A              ; Lookup rapido O(1) in items_grid per verificare se c'è un item attivo
- 668+ 4B5A              ; Input:
- 669+ 4B5A              ;   B = Colonna (0..31)
- 670+ 4B5A              ;   C = Riga (0..15)
- 671+ 4B5A              ; Output:
- 672+ 4B5A              ;   Carry Set   = Item attivo presente
- 673+ 4B5A              ;   Carry Clear = Nessun item
- 674+ 4B5A              ;---------------------------------------------------------------------------
- 675+ 4B5A              CheckActiveItemAtCell:
- 676+ 4B5A D5               push de
- 677+ 4B5B E5               push hl
- 678+ 4B5C
- 679+ 4B5C 26 00            ld   h, 0
- 680+ 4B5E 69               ld   l, c                      ; HL = Row
- 681+ 4B5F 29               add  hl, hl
- 682+ 4B60 29               add  hl, hl
- 683+ 4B61 29               add  hl, hl
- 684+ 4B62 29               add  hl, hl
- 685+ 4B63 29               add  hl, hl                    ; Row * 32
- 686+ 4B64
- 687+ 4B64 58               ld   e, b
- 688+ 4B65 16 00            ld   d, 0
- 689+ 4B67 19               add  hl, de                    ; Row * 32 + Col
- 690+ 4B68
- 691+ 4B68 11 70 C3         ld   de, items_grid
- 692+ 4B6B 19               add  hl, de
- 693+ 4B6C 7E               ld   a, (hl)
- 694+ 4B6D B7               or   a
- 695+ 4B6E 28 04            jr   z, .not_active
- 696+ 4B70
- 697+ 4B70 E1               pop  hl
- 698+ 4B71 D1               pop  de
- 699+ 4B72 37               scf                            ; Carry = 1
- 700+ 4B73 C9               ret
- 701+ 4B74
- 702+ 4B74              .not_active:
- 703+ 4B74 E1               pop  hl
- 704+ 4B75 D1               pop  de
- 705+ 4B76 B7               or   a                         ; Carry = 0
- 706+ 4B77 C9               ret
- 707+ 4B78
+ 589+ 4B0A E5               push hl                            ; Preserva puntatore ItemsTable (punta al 4° byte)
+ 590+ 4B0B D5               push de                            ; Preserva D = item index
+ 591+ 4B0C
+ 592+ 4B0C                  ; Test collisione
+ 593+ 4B0C 79               ld   a, c
+ 594+ 4B0D 60               ld   h, b
+ 595+ 4B0E CD 9D 4A         call CheckWillyItemCollision
+ 596+ 4B11 30 36            jr   nc, .no_pickup                ; Nessuna collisione
+ 597+ 4B13
+ 598+ 4B13                  ; --- ITEM RACCOLTO ---
+ 599+ 4B13                  ; 1. Marca come raccolto nella tabella in RAM!
+ 600+ 4B13 21 F0 C5         ld   hl, item_collected_flags
+ 601+ 4B16 5A               ld   e, d
+ 602+ 4B17 16 00            ld   d, 0
+ 603+ 4B19 19               add  hl, de
+ 604+ 4B1A 36 01            ld   (hl), 1                       ; Flag raccolto = 1 in RAM
+ 605+ 4B1C
+ 606+ 4B1C                  ; 2. Rimuovi da items_grid
+ 607+ 4B1C 26 00            ld   h, 0
+ 608+ 4B1E 68               ld   l, b                          ; HL = Row
+ 609+ 4B1F 29               add  hl, hl
+ 610+ 4B20 29               add  hl, hl
+ 611+ 4B21 29               add  hl, hl
+ 612+ 4B22 29               add  hl, hl
+ 613+ 4B23 29               add  hl, hl
+ 614+ 4B24 79               ld   a, c
+ 615+ 4B25 85               add  a, l
+ 616+ 4B26 6F               ld   l, a
+ 617+ 4B27 30 01            jr   nc, .no_c_grid2
+ 618+ 4B29 24               inc  h
+ 619+ 4B2A              .no_c_grid2:
+ 620+ 4B2A 11 70 C3         ld   de, items_grid
+ 621+ 4B2D 19               add  hl, de
+ 622+ 4B2E 36 00            ld   (hl), 0                       ; Cella vuota
+ 623+ 4B30
+ 624+ 4B30                  ; 3. Incrementa oggetti raccolti
+ 625+ 4B30 3A 0A C0         ld   a, (items_collected)
+ 626+ 4B33 3C               inc  a
+ 627+ 4B34 32 0A C0         ld   (items_collected), a
+ 628+ 4B37
+ 629+ 4B37 FE 4D            cp   TOTAL_ITEMS
+ 630+ 4B39 38 05            jr   c, .objective_not_yet
+ 631+ 4B3B 3E 01            ld   a, 1
+ 632+ 4B3D 32 48 C0         ld   (game_objective_completed), a
+ 633+ 4B40
+ 634+ 4B40              .objective_not_yet:
+ 635+ 4B40                  ; Aggiorna contatore nell'HUD
+ 636+ 4B40 CD 0D 4C         call Gfx_UpdateItemsCollectedDisplay
+ 637+ 4B43
+ 638+ 4B43                  ; Ridisegna sfondo cancellando l'oggetto (C = X, B = Y)
+ 639+ 4B43 CD 54 4A         call RestoreBackgroundCell
+ 640+ 4B46
+ 641+ 4B46                  ; Suono raccolta
+ 642+ 4B46 CD C1 42         call Audio_PlayCollectSound
+ 643+ 4B49
+ 644+ 4B49              .no_pickup:
+ 645+ 4B49 D1               pop  de                            ; Ripristina D = item index
+ 646+ 4B4A E1               pop  hl                            ; Ripristina HL (punta a Color)
+ 647+ 4B4B
+ 648+ 4B4B 23               inc  hl                            ; HL punta al prossimo item (Room ID)
+ 649+ 4B4C 14               inc  d                             ; D = prossimo item index
+ 650+ 4B4D 18 9C            jr   .loop
+ 651+ 4B4F
+ 652+ 4B4F              .next_item:
+ 653+ 4B4F 23               inc  hl
+ 654+ 4B50 23               inc  hl
+ 655+ 4B51 23               inc  hl
+ 656+ 4B52 23               inc  hl                            ; Salta i 4 byte dell'item
+ 657+ 4B53 14               inc  d                             ; D = prossimo item index
+ 658+ 4B54 18 95            jr   .loop
+ 659+ 4B56
+ 660+ 4B56              .done:
+ 661+ 4B56 C1               pop  bc
+ 662+ 4B57 D1               pop  de
+ 663+ 4B58 E1               pop  hl
+ 664+ 4B59 C9               ret
+ 665+ 4B5A
+ 666+ 4B5A
+ 667+ 4B5A              ;---------------------------------------------------------------------------
+ 668+ 4B5A              ; CheckActiveItemAtCell
+ 669+ 4B5A              ; Lookup rapido O(1) in items_grid per verificare se c'è un item attivo
+ 670+ 4B5A              ; Input:
+ 671+ 4B5A              ;   B = Colonna (0..31)
+ 672+ 4B5A              ;   C = Riga (0..15)
+ 673+ 4B5A              ; Output:
+ 674+ 4B5A              ;   Carry Set   = Item attivo presente
+ 675+ 4B5A              ;   Carry Clear = Nessun item
+ 676+ 4B5A              ;---------------------------------------------------------------------------
+ 677+ 4B5A              CheckActiveItemAtCell:
+ 678+ 4B5A D5               push de
+ 679+ 4B5B E5               push hl
+ 680+ 4B5C
+ 681+ 4B5C 26 00            ld   h, 0
+ 682+ 4B5E 69               ld   l, c                      ; HL = Row
+ 683+ 4B5F 29               add  hl, hl
+ 684+ 4B60 29               add  hl, hl
+ 685+ 4B61 29               add  hl, hl
+ 686+ 4B62 29               add  hl, hl
+ 687+ 4B63 29               add  hl, hl                    ; Row * 32
+ 688+ 4B64
+ 689+ 4B64 58               ld   e, b
+ 690+ 4B65 16 00            ld   d, 0
+ 691+ 4B67 19               add  hl, de                    ; Row * 32 + Col
+ 692+ 4B68
+ 693+ 4B68 11 70 C3         ld   de, items_grid
+ 694+ 4B6B 19               add  hl, de
+ 695+ 4B6C 7E               ld   a, (hl)
+ 696+ 4B6D B7               or   a
+ 697+ 4B6E 28 04            jr   z, .not_active
+ 698+ 4B70
+ 699+ 4B70 E1               pop  hl
+ 700+ 4B71 D1               pop  de
+ 701+ 4B72 37               scf                            ; Carry = 1
+ 702+ 4B73 C9               ret
+ 703+ 4B74
+ 704+ 4B74              .not_active:
+ 705+ 4B74 E1               pop  hl
+ 706+ 4B75 D1               pop  de
+ 707+ 4B76 B7               or   a                         ; Carry = 0
+ 708+ 4B77 C9               ret
+ 709+ 4B78
 # file closed: inc/items.asm
   29  4B78                  include "hud.asm"
 # file opened: inc/hud.asm

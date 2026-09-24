@@ -1884,10 +1884,10 @@ status_line_template: EQU 0x00004B78
 CheckActiveItemAtCell.not_active: EQU 0x00004B74
 Gfx_UpdateItemsCollectedDisplay: EQU 0x00004C0D
 game_objective_completed: EQU 0x0000C048
-Items_CheckCollision.objective_not_yet: EQU 0x00004B42
+Items_CheckCollision.objective_not_yet: EQU 0x00004B40
 items_collected: EQU 0x0000C00A
-Items_CheckCollision.no_c_grid2: EQU 0x00004B2B
-Items_CheckCollision.next_after_test: EQU 0x00004B4B
+Items_CheckCollision.no_c_grid2: EQU 0x00004B2A
+Items_CheckCollision.no_pickup: EQU 0x00004B49
 Items_CheckCollision.next_item: EQU 0x00004B4F
 Items_CheckCollision.done: EQU 0x00004B56
 Items_CheckCollision.loop: EQU 0x00004AEB
