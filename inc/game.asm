@@ -388,10 +388,16 @@ LoadRoomAndRestart:
     call Gfx_DrawStatusLineFull
     call Gfx_PrintWillyLives
 
-    ; Disegna Willy
-    ld   a, $FF
-    ld   (player_drawn_pos+1), a
+    ; Disegna Willy e inizializza stato rendering
     call Gfx_PrintPlayer
+    ld   bc, (PlayerPos)
+    ld   (player_drawn_pos), bc
+    ld   a, (direction)
+    ld   (player_old_dir), a
+    ld   a, (body_state)
+    ld   (player_old_body), a
+    xor  a
+    ld   (willy_needs_redraw), a
 
     ; Inizializza sincronizzazione frame counter per il loop
     ld   hl, (counter)

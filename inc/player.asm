@@ -357,89 +357,109 @@ Gfx_UpdatePlayer:
     push de
     push hl
 
-    ; Durante il timer di sicurezza, forza il ridisegno per lampeggiare
+    ; 1. Determina se Willy deve essere visibile in questo frame:
+    ; Se willy_safety_timer == 0 -> sempre visibile
+    ; Se willy_safety_timer > 0 -> visibile solo se (counter & 4) != 0
     ld   a, (willy_safety_timer)
     or   a
-    jr   nz, .player_moved
+    jr   z, .target_visible
 
-    ; Controlla se la posizione o animazione sono cambiate
+    ld   a, (counter)
+    and  4
+    jr   nz, .target_visible
+
+    ; --- TARGET: INVISIBILE (fase off del lampeggio durante safety timer) ---
+    ; Se Willy è attualmente a video (player_drawn_pos+1 != $FF), cancellalo
+    ld   a, (player_drawn_pos+1)
+    cp   $FF
+    jr   z, .invisible_done       ; già cancellato, non fare nulla
+
+    call .erase_player_at_drawn_pos
+    ld   a, $FF
+    ld   (player_drawn_pos+1), a   ; segna come NON a video
+
+.invisible_done:
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+    ; --- TARGET: VISIBILE ---
+.target_visible:
+    ; Se Willy non è a video (player_drawn_pos+1 == $FF), disegnalo subito
+    ld   a, (player_drawn_pos+1)
+    cp   $FF
+    jr   z, .draw_and_update_state
+
+    ; Willy è già a video. Controlla se si è mosso o se l'animazione/direzione è cambiata
     ld   bc, (PlayerPos)
     ld   de, (player_drawn_pos)
     ld   a, b
     cp   d
-    jr   nz, .player_moved
+    jr   nz, .moved_or_changed
     ld   a, c
     cp   e
-    jr   nz, .player_moved
+    jr   nz, .moved_or_changed
 
     ld   a, (direction)
     ld   hl, player_old_dir
     cp   (hl)
-    jr   nz, .player_moved
+    jr   nz, .moved_or_changed
 
     ld   a, (body_state)
     ld   hl, player_old_body
     cp   (hl)
-    jr   nz, .player_moved
+    jr   nz, .moved_or_changed
 
-    ; Willy non si è mosso. Se coperto da un nemico, ridisegnalo
+    ; Willy non si è mosso. Controlla se deve essere ridisegnato per sovrapposizione nemico
     ld   a, (willy_needs_redraw)
     or   a
-    jr   nz, .redraw_overlay_only
-    jr   .player_no_change
+    jr   z, .no_change
 
-.player_moved:
-    ; Cancella lo sprite dalla vecchia posizione
-    ld   a, (player_drawn_pos+1)
-    cp   $FF
-    jr   z, .redraw_overlay_only
+    ; Sovrapposizione nemico: ridisegna Willy sopra al nemico/sfondo (senza cancellare)
+    call Gfx_PrintPlayer
+    xor  a
+    ld   (willy_needs_redraw), a
+    jr   .no_change
 
-    ld   hl, (room_ptr)
-    ld   de, TheNightmareRoomLayout
-    or   a
-    sbc  hl, de
-    jr   nz, .erase_normal_willy
+.moved_or_changed:
+    ; Cancella Willy dalla vecchia posizione
+    call .erase_player_at_drawn_pos
 
-    ; In The Nightmare Room cancella Maiale (16x16)
-    ld   bc, (player_drawn_pos)
-    call Gfx_ErasePixelSprite16x16
-    jr   .redraw_overlay_only
-
-.erase_normal_willy:
-    ld   bc, (player_drawn_pos)
-    call Gfx_ErasePixelSprite8x8    ; Testa
-    ld   bc, (player_drawn_pos)
-    ld   a, b
-    add  a, 8
-    ld   b, a
-    call Gfx_ErasePixelSprite8x8    ; Corpo
-
-.redraw_overlay_only:
-    ; Lampeggio durante il timer di sicurezza al respawn
-    ld   a, (willy_safety_timer)
-    or   a
-    jr   z, .do_print
-
-    ld   a, (counter)
-    and  4
-    jr   z, .skip_print_blink
-
-.do_print:
+.draw_and_update_state:
+    ; Disegna Willy nella posizione corrente
     call Gfx_PrintPlayer
 
-.skip_print_blink:
     ld   bc, (PlayerPos)
     ld   (player_drawn_pos), bc
     ld   a, (direction)
     ld   (player_old_dir), a
     ld   a, (body_state)
     ld   (player_old_body), a
-
     xor  a
     ld   (willy_needs_redraw), a
 
-.player_no_change:
+.no_change:
     pop  hl
     pop  de
     pop  bc
     ret
+
+; Helper interno per cancellare Willy dalla posizione (player_drawn_pos)
+.erase_player_at_drawn_pos:
+    ld   a, (current_room)
+    cp   ROOM_NIGHTMARE_ROOM
+    jr   nz, .erase_normal
+
+    ; In The Nightmare Room cancella Maiale (16x16)
+    ld   bc, (player_drawn_pos)
+    jp   Gfx_ErasePixelSprite16x16
+
+.erase_normal:
+    ld   bc, (player_drawn_pos)
+    call Gfx_ErasePixelSprite8x8    ; Testa
+    ld   bc, (player_drawn_pos)
+    ld   a, b
+    add  a, 8
+    ld   b, a
+    jp   Gfx_ErasePixelSprite8x8    ; Corpo
