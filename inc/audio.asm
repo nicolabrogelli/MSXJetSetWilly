@@ -32,6 +32,12 @@ Audio_Init:
     ld   (Audio_jump_sound_note), a
     xor  a
     ld   (Audio_jump_sound_timer), a
+    IF ENABLE_MUSIC != 0
+    ld   a, 34
+    ld   (Audio_music_note_idx), a
+    ld   a, 1
+    ld   (Audio_music_frame_counter), a
+    ENDIF
     ret
 
 ;---------------------------------------------------------------------------

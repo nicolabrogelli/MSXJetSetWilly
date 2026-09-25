@@ -206,6 +206,8 @@ ShowTitleScreen:
 ; Inizializza tutte le variabili di gioco per l'inizio di una partita
 ;---------------------------------------------------------------------------
 ResetFullGameState:
+    call Audio_Init
+
     ld   a, INITIAL_LIVES
     ld   (willy_lives), a
 
@@ -559,6 +561,9 @@ WillyDies:
 ; Sequenza Monty Python: discesa del Piede gigante sulla Botte, GAME OVER e Play Again
 ;---------------------------------------------------------------------------
 TriggerGameOver:
+    ; Ferma immediatamente la musica e tutti i canali audio PSG
+    call Audio_Init
+
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
@@ -650,10 +655,10 @@ TriggerGameOver:
 .game_over_choice:
     halt
 
-    ; Tasto 'Y' (Row 5, Bit 4)
+    ; Tasto 'Y' (Row 5, Bit 6)
     ld   a, 5
     call SNSMAT
-    bit  4, a
+    bit  6, a
     jr   z, .play_again_yes
 
     ; Tasto 'N' (Row 4, Bit 3)
@@ -772,6 +777,9 @@ CheckVictoryCondition:
 ; Schermata di vittoria
 ;---------------------------------------------------------------------------
 TriggerVictory:
+    ; Ferma la riproduzione audio/musica
+    call Audio_Init
+
     ld   a, MSX_DARK_BLUE
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
