@@ -5812,11 +5812,11 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  264+ 5782 FE 01            cp   1
  265+ 5784 20 05            jr   nz, .maiale_right
  266+ 5786
- 267+ 5786 21 5C AE         ld   hl, MaialeSpriteLeft
+ 267+ 5786 21 DC B0         ld   hl, MaialeSpriteLeft
  268+ 5789 18 03            jr   .calc_maiale_frame
  269+ 578B
  270+ 578B              .maiale_right:
- 271+ 578B 21 DC AE         ld   hl, MaialeSpriteRight
+ 271+ 578B 21 5C B1         ld   hl, MaialeSpriteRight
  272+ 578E
  273+ 578E              .calc_maiale_frame:
  274+ 578E 3A 06 C0         ld   a, (body_state)
@@ -6487,47 +6487,47 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  470+ 5A9C              ; -------------------------------------------------------------------
  471+ 5A9C              EnemySpriteTable:
  472+ 5A9C 9C A5 1C A5      dw LamettaSpriteLeft, LamettaSpriteRight         ; 00 LAMETTA
- 473+ 5AA0 1C AD 9C AD      dw SegaSprite, SegaSprite + 128                 ; 01 SEGA
- 474+ 5AA4 1C A9 9C A9      dw UccelloSpriteLeft, UccelloSpriteRight         ; 02 UCCELLO
- 475+ 5AA8 9C AA 9C AA      dw RadarSprite, RadarSprite                     ; 03 RADAR
- 476+ 5AAC 1C A8 9C A7      dw EggSpriteLeft, EggSpriteRight                 ; 04 UOVO
- 477+ 5AB0 9C A8 9C A8      dw UfoSprite, UfoSprite                         ; 05 UFO
- 478+ 5AB4 1C AA 1C AA      dw FaceSprite, FaceSprite                       ; 06 FACCIA
- 479+ 5AB8 9C AC 9C AC      dw ScimmiaSprite, ScimmiaSprite                 ; 07 SCIMMIA
- 480+ 5ABC 9C A6 9C A6      dw RobotSprite, RobotSprite                     ; 08 ROBOT
- 481+ 5AC0 1C AB 1C AB      dw BallSprite, BallSprite                       ; 09 PALLA
- 482+ 5AC4 1C AC 9C AB      dw DoubleBallSpriteLeft, DoubleBallSpriteRight   ; 10 DOUBLE_BALL
- 483+ 5AC8 1C AE 1C AE      dw SoldatoSprite, SoldatoSprite                 ; 11 SOLDATO
- 484+ 5ACC 5C AE DC AE      dw MaialeSpriteLeft, MaialeSpriteRight           ; 12 MAIALE
- 485+ 5AD0 5C AF 5C B0      dw CanguroSpriteLeft, CanguroSpriteRight         ; 13 CANGURO
- 486+ 5AD4 5C B1 5C B1      dw FioreSprite, FioreSprite                     ; 14 FIORE
- 487+ 5AD8 DC B1 DC B1      dw FacciaPallaSprite, FacciaPallaSprite         ; 15 FACCIA_PALLA
- 488+ 5ADC 5C B2 5C B2      dw CandelabroSprite, CandelabroSprite           ; 16 CANDELABRO
- 489+ 5AE0 1C B3 9C B2      dw FrecciaSpriteLeft, FrecciaSpriteRight         ; 17 FRECCIA
- 490+ 5AE4 9C B3 9C B3      dw TroncheseSprite, TroncheseSprite             ; 18 TRONCHESE
- 491+ 5AE8 1C B4 9C B4      dw PeriscopioSprite, PeriscopioSprite + 128     ; 19 PERISCOPIO
- 492+ 5AEC 1C B5 1C B5      dw NonninoSprite, NonninoSprite                 ; 20 NONNINO
- 493+ 5AF0 5C B5 5C B5      dw ParruccaSprite, ParruccaSprite               ; 21 PARRUCCA
- 494+ 5AF4 9C B5 1C B6      dw FrateSprite, FrateSprite + 128               ; 22 FRATE
- 495+ 5AF8 BC B6 BC B6      dw FaceHellHL, FaceHellHL                       ; 23 FACE_HL
- 496+ 5AFC 9C B6 9C B6      dw FaceHellHR, FaceHellHR                       ; 24 FACE_HR
- 497+ 5B00 FC B6 FC B6      dw FaceHellLL, FaceHellLL                       ; 25 FACE_LL
- 498+ 5B04 DC B6 DC B6      dw FaceHellLR, FaceHellLR                       ; 26 FACE_LR
- 499+ 5B08 1C B7 1C B7      dw PinzaGiaccioSprite, PinzaGiaccioSprite       ; 27 PINZA_GHIACCIO
- 500+ 5B0C 9C B7 9C B7      dw RuotaSprite, RuotaSprite                     ; 28 RUOTA
- 501+ 5B10 1C B8 1C B8      dw SalieraSprite, SalieraSprite                 ; 29 SALIERA
- 502+ 5B14 5C B8 5C B8      dw GelatoSprite, GelatoSprite                   ; 30 GELATO
- 503+ 5B18 DC B8 5C B9      dw PinguinoSprite, PinguinoSprite + 128         ; 31 PINGUINO
- 504+ 5B1C DC B9 DC B9      dw MuroSprite, MuroSprite                       ; 32 MURO
- 505+ 5B20 5C BA 5C BA      dw DiavolettoSprite, DiavolettoSprite           ; 33 DIAVOLETTO
- 506+ 5B24 DC BA DC BA      dw VecchiaSprite, VecchiaSprite                 ; 34 VECCHIA
- 507+ 5B28 5C BB 5C BB      dw PiedeSprite, PiedeSprite                     ; 35 PIEDE
+ 473+ 5AA0 9C AF 1C B0      dw SegaSprite, SegaSprite + 128                 ; 01 SEGA
+ 474+ 5AA4 9C AB 1C AC      dw UccelloSpriteLeft, UccelloSpriteRight         ; 02 UCCELLO
+ 475+ 5AA8 1C AD 1C AD      dw RadarSprite, RadarSprite                     ; 03 RADAR
+ 476+ 5AAC 9C AA 1C AA      dw EggSpriteLeft, EggSpriteRight                 ; 04 UOVO
+ 477+ 5AB0 1C AB 1C AB      dw UfoSprite, UfoSprite                         ; 05 UFO
+ 478+ 5AB4 9C AC 9C AC      dw FaceSprite, FaceSprite                       ; 06 FACCIA
+ 479+ 5AB8 1C AF 1C AF      dw ScimmiaSprite, ScimmiaSprite                 ; 07 SCIMMIA
+ 480+ 5ABC 1C A9 1C A9      dw RobotSprite, RobotSprite                     ; 08 ROBOT
+ 481+ 5AC0 9C AD 9C AD      dw BallSprite, BallSprite                       ; 09 PALLA
+ 482+ 5AC4 9C AE 1C AE      dw DoubleBallSpriteLeft, DoubleBallSpriteRight   ; 10 DOUBLE_BALL
+ 483+ 5AC8 9C B0 9C B0      dw SoldatoSprite, SoldatoSprite                 ; 11 SOLDATO
+ 484+ 5ACC DC B0 5C B1      dw MaialeSpriteLeft, MaialeSpriteRight           ; 12 MAIALE
+ 485+ 5AD0 DC B1 DC B2      dw CanguroSpriteLeft, CanguroSpriteRight         ; 13 CANGURO
+ 486+ 5AD4 DC B3 DC B3      dw FioreSprite, FioreSprite                     ; 14 FIORE
+ 487+ 5AD8 5C B4 5C B4      dw FacciaPallaSprite, FacciaPallaSprite         ; 15 FACCIA_PALLA
+ 488+ 5ADC DC B4 DC B4      dw CandelabroSprite, CandelabroSprite           ; 16 CANDELABRO
+ 489+ 5AE0 9C B5 1C B5      dw FrecciaSpriteLeft, FrecciaSpriteRight         ; 17 FRECCIA
+ 490+ 5AE4 1C B6 1C B6      dw TroncheseSprite, TroncheseSprite             ; 18 TRONCHESE
+ 491+ 5AE8 9C B6 1C B7      dw PeriscopioSprite, PeriscopioSprite + 128     ; 19 PERISCOPIO
+ 492+ 5AEC 9C B7 9C B7      dw NonninoSprite, NonninoSprite                 ; 20 NONNINO
+ 493+ 5AF0 DC B7 DC B7      dw ParruccaSprite, ParruccaSprite               ; 21 PARRUCCA
+ 494+ 5AF4 1C B8 9C B8      dw FrateSprite, FrateSprite + 128               ; 22 FRATE
+ 495+ 5AF8 3C B9 3C B9      dw FaceHellHL, FaceHellHL                       ; 23 FACE_HL
+ 496+ 5AFC 1C B9 1C B9      dw FaceHellHR, FaceHellHR                       ; 24 FACE_HR
+ 497+ 5B00 7C B9 7C B9      dw FaceHellLL, FaceHellLL                       ; 25 FACE_LL
+ 498+ 5B04 5C B9 5C B9      dw FaceHellLR, FaceHellLR                       ; 26 FACE_LR
+ 499+ 5B08 9C B9 9C B9      dw PinzaGiaccioSprite, PinzaGiaccioSprite       ; 27 PINZA_GHIACCIO
+ 500+ 5B0C 1C BA 1C BA      dw RuotaSprite, RuotaSprite                     ; 28 RUOTA
+ 501+ 5B10 9C BA 9C BA      dw SalieraSprite, SalieraSprite                 ; 29 SALIERA
+ 502+ 5B14 DC BA DC BA      dw GelatoSprite, GelatoSprite                   ; 30 GELATO
+ 503+ 5B18 5C BB DC BB      dw PinguinoSprite, PinguinoSprite + 128         ; 31 PINGUINO
+ 504+ 5B1C 5C BC 5C BC      dw MuroSprite, MuroSprite                       ; 32 MURO
+ 505+ 5B20 DC BC DC BC      dw DiavolettoSprite, DiavolettoSprite           ; 33 DIAVOLETTO
+ 506+ 5B24 5C BD 5C BD      dw VecchiaSprite, VecchiaSprite                 ; 34 VECCHIA
+ 507+ 5B28 DC BD DC BD      dw PiedeSprite, PiedeSprite                     ; 35 PIEDE
  508+ 5B2C 1C A6 1C A6      dw ChipSprite, ChipSprite                       ; 36 CHIP
- 509+ 5B30 DC BB DC BB      dw IpnosiSprite, IpnosiSprite                   ; 37 IPNOSI
- 510+ 5B34 1C A7 1C A7      dw SwissArmyKife, SwissArmyKife                 ; 38 SWISSARMKIFE
- 511+ 5B38 5C BC 5C BC      dw BotteSprite, BotteSprite                     ; 39 BOTTE
- 512+ 5B3C DC BC DC BC      dw OndaSprite, OndaSprite                       ; 40 ONDA
- 513+ 5B40 5C BD 5C BD      dw PalazzoSprite, PalazzoSprite                 ; 41 PALAZZO
+ 509+ 5B30 5C BE 5C BE      dw IpnosiSprite, IpnosiSprite                   ; 37 IPNOSI
+ 510+ 5B34 9C A9 9C A9      dw SwissArmyKife, SwissArmyKife                 ; 38 SWISSARMKIFE
+ 511+ 5B38 DC BE DC BE      dw BotteSprite, BotteSprite                     ; 39 BOTTE
+ 512+ 5B3C 5C BF 5C BF      dw OndaSprite, OndaSprite                       ; 40 ONDA
+ 513+ 5B40 DC BF DC BF      dw PalazzoSprite, PalazzoSprite                 ; 41 PALAZZO
  514+ 5B44
  515+ 5B44              Enemy_DrawSingleSlot:
  516+ 5B44 C5               push bc
@@ -6982,7 +6982,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  141+ 5E8D
  142+ 5E8D                  ; Disegna Maria / VecchiaSprite a X=136, Y=56
  143+ 5E8D 01 88 38         ld   bc, $3888
- 144+ 5E90 DD 21 DC BA      ld   ix, VecchiaSprite
+ 144+ 5E90 DD 21 5C BD      ld   ix, VecchiaSprite
  145+ 5E94 CD C8 46         call Gfx_DrawPixelSprite16x16
  146+ 5E97 01 88 38         ld   bc, $3888
  147+ 5E9A 3E 46            ld   a, YELLOW | $40
@@ -7417,7 +7417,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  576+ 60FE
  577+ 60FE                  ; Disegna BotteSprite a X=120, Y=112
  578+ 60FE 01 78 70         ld   bc, $7078
- 579+ 6101 DD 21 5C BC      ld   ix, BotteSprite
+ 579+ 6101 DD 21 DC BE      ld   ix, BotteSprite
  580+ 6105 CD C8 46         call Gfx_DrawPixelSprite16x16
  581+ 6108 01 78 70         ld   bc, $7078
  582+ 610B 3E 42            ld   a, RED | $40
@@ -7463,7 +7463,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  622+ 6141
  623+ 6141              .draw_foot_sprite:
  624+ 6141 0E 78            ld   c, 120
- 625+ 6143 DD 21 5C BB      ld   ix, PiedeSprite
+ 625+ 6143 DD 21 DC BD      ld   ix, PiedeSprite
  626+ 6147 CD C8 46         call Gfx_DrawPixelSprite16x16
  627+ 614A 0E 78            ld   c, 120
  628+ 614C 3E 46            ld   a, YELLOW | $40
@@ -8089,7 +8089,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  106++6500
  107++6500              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
  108++6500              TheBridgeEnemy1:
- 109++6500 80 02 00 50      DEFB $80, UCCELLO, 0, 80, 80
+ 109++6500 90 02 00 50      DEFB $90, UCCELLO, 0, 80, 80
  109++6504 50
  110++6505              TheBridgeEnemy2:
  111++6505 80 02 70 50      DEFB $80, UCCELLO, 112, 80, 232
@@ -8638,7 +8638,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  114++6864 80 02 28 40      DEFB $80, UCCELLO, 40, 64, 232
  114++6868 E8
  115++6869              TheDriveEnemy4:
- 116++6869 B0 02 00 28      DEFB $B0, UCCELLO, 0, 40, 80
+ 116++6869 A0 02 00 28      DEFB $A0, UCCELLO, 0, 40, 80
  116++686D 50
  117++686E              TheDriveEnemy5:
  118++686E 80 04 50 68      DEFB $80, UOVO, 80, 104, 240
@@ -9188,14 +9188,14 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  120++6BCD A0 02 80 58      DEFB $A0, UCCELLO, 128, 88, 232
  120++6BD1 E8
  121++6BD2              InsideTheMegaTrunkEnemy7:
- 122++6BD2 80 0E 88 18      DEFB $80, FIORE, 136, 24, 240         ; Enemy 7 (Fiore)
+ 122++6BD2 B0 0E 88 18      DEFB $B0, FIORE, 136, 24, 240         ; Enemy 7 (Fiore)
  122++6BD6 F0
  123++6BD7              InsideTheMegaTrunkEnemy8:
  124++6BD7 00 00 00 00      DEFB 0, 0, 0, 0, 0
  124++6BDB 00
  125++6BDC
  126++6BDC              InsideTheMegaTrunkPosWilly:
- 127++6BDC AA 58            db 170, 88                     ; Posizione di Willy
+ 127++6BDC 82 58            db 130, 88                     ; Posizione di Willy
  128++6BDE
  129++6BDE              InsideTheMegaTrunkEnemyColors5_8:
  130++6BDE 05 04 06 00      DEFB CYAN, GREEN, YELLOW, NONE     ; Colori per nemici 5-8
@@ -9243,11 +9243,11 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   36++6BF6 00 00 00 00
   37++6BFA 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
   37++6BFE 00 00 00 00
-  38++6C02 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  38++6C02 00 00 18 00  	DEFB 0,0,24,0,0,0,0,0
   38++6C06 00 00 00 00
-  39++6C0A 00 00 3C 00  	DEFB 0,0,60,0,0,0,0,0
+  39++6C0A 00 01 AE 00  	DEFB 0,1,174,0,0,0,0,0
   39++6C0E 00 00 00 00
-  40++6C12 00 00 FD 50  	DEFB 0,0,253,80,0,0,0,0
+  40++6C12 00 03 FD 50  	DEFB 0,3,253,80,0,0,0,0
   40++6C16 00 00 00 00
   41++6C1A 00 00 3F C0  	DEFB 0,0,63,192,5,85,85,85
   41++6C1E 05 55 55 55
@@ -9329,56 +9329,55 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   90++6CC1              ;The next two bytes are copied to 32991, but are not used.
   91++6CC1              OnABranchOverTheDriveReserved:
   92++6CC1 0A 0B 0C 0E      DEFB (BLUE * 8) + RED, (BLUE * 8) + MAGENTA, (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW     ; Enemy colors
-  93++6CC5
-  94++6CC5              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++6CC5              OnABranchOverTheDriveItem:
-  96++6CC5 30 3C 4F 43      DEFB 48,60,79,67,130,134,228,252	         ;Item graphic (unused)
-  96++6CC9 82 86 E4 FC
-  97++6CCD
-  98++6CCD              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++6CCD              OnABranchOverTheDriveDirection:
- 100++6CCD              	ROOM RoomsListTable.TheFrontDoorLayout									;Room to the left (The Front Door)
- 100++6CCD 09          >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2
- 101++6CCE              	ROOM RoomsListTable.InsideTheMegaTrunkLayout									;Room to the right (Inside the MegaTrunk)
- 101++6CCE 07          >        db (RoomsListTable.InsideTheMegaTrunkLayout - RoomsListTable) / 2
- 102++6CCF              	ROOM RoomsListTable.OutALimbLayout									;Room above (Out on a limb)
- 102++6CCF 0C          >        db (RoomsListTable.OutALimbLayout - RoomsListTable) / 2
- 103++6CD0              	ROOM RoomsListTable.TheDriveLayout									;Room below (The Drive)
- 103++6CD0 04          >        db (RoomsListTable.TheDriveLayout - RoomsListTable) / 2
- 104++6CD1
- 105++6CD1              OnABranchOverTheDriveUnused:
- 106++6CD1 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
- 107++6CD2
- 108++6CD2              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++6CD2              OnABranchOverTheDriveEnemy1:
- 110++6CD2 C0 07 F0 40      DEFB $C0, SCIMMIA, 240, 64, 112
- 110++6CD6 70
- 111++6CD7              OnABranchOverTheDriveEnemy2:
- 112++6CD7 C0 0F 38 40      DEFB $C0, FACCIA_PALLA, 56, 64, 104
- 112++6CDB 68
- 113++6CDC              OnABranchOverTheDriveEnemy3:
- 114++6CDC C0 0A 70 00      DEFB $C0, DOUBLE_BALL, 112, 0, 56
- 114++6CE0 38
- 115++6CE1              OnABranchOverTheDriveEnemy4:
- 116++6CE1 80 12 80 28      DEFB $80, TRONCHESE, 128, 40, 240
- 116++6CE5 F0
- 117++6CE6              OnABranchOverTheDriveEnemy5:
- 118++6CE6 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++6CEA 00
- 119++6CEB              OnABranchOverTheDriveEnemy6:
- 120++6CEB 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++6CEF 00
- 121++6CF0              OnABranchOverTheDriveEnemy7:
- 122++6CF0 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++6CF4 00
- 123++6CF5              OnABranchOverTheDriveEnemy8:
- 124++6CF5 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++6CF9 00
- 125++6CFA
- 126++6CFA              OnABranchOverTheDrivePosWilly:
- 127++6CFA C8 28            db 200, 40                   ; Posizione di Willy
- 128++6CFC              OnABranchOverTheDriveEnemyColors5_8:
- 129++6CFC 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+  93++6CC5              ;The next eight bytes are copied to 32993 and define the item graphic.
+  94++6CC5              OnABranchOverTheDriveItem:
+  95++6CC5 30 3C 4F 43      DEFB 48,60,79,67,130,134,228,252	         ;Item graphic (unused)
+  95++6CC9 82 86 E4 FC
+  96++6CCD
+  97++6CCD              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+  98++6CCD              OnABranchOverTheDriveDirection:
+  99++6CCD              	ROOM RoomsListTable.TheFrontDoorLayout									;Room to the left (The Front Door)
+  99++6CCD 09          >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2
+ 100++6CCE              	ROOM RoomsListTable.InsideTheMegaTrunkLayout									;Room to the right (Inside the MegaTrunk)
+ 100++6CCE 07          >        db (RoomsListTable.InsideTheMegaTrunkLayout - RoomsListTable) / 2
+ 101++6CCF              	ROOM RoomsListTable.OutALimbLayout									;Room above (Out on a limb)
+ 101++6CCF 0C          >        db (RoomsListTable.OutALimbLayout - RoomsListTable) / 2
+ 102++6CD0              	ROOM RoomsListTable.TheDriveLayout									;Room below (The Drive)
+ 102++6CD0 04          >        db (RoomsListTable.TheDriveLayout - RoomsListTable) / 2
+ 103++6CD1
+ 104++6CD1              OnABranchOverTheDriveUnused:
+ 105++6CD1 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 106++6CD2
+ 107++6CD2              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 108++6CD2              OnABranchOverTheDriveEnemy1:
+ 109++6CD2 C0 07 F0 40      DEFB $C0, SCIMMIA, 240, 64, 112
+ 109++6CD6 70
+ 110++6CD7              OnABranchOverTheDriveEnemy2:
+ 111++6CD7 C0 0F 38 40      DEFB $C0, FACCIA_PALLA, 56, 64, 104
+ 111++6CDB 68
+ 112++6CDC              OnABranchOverTheDriveEnemy3:
+ 113++6CDC C0 0A 70 00      DEFB $C0, DOUBLE_BALL, 112, 0, 56
+ 113++6CE0 38
+ 114++6CE1              OnABranchOverTheDriveEnemy4:
+ 115++6CE1 80 12 80 28      DEFB $80, TRONCHESE, 128, 40, 240
+ 115++6CE5 F0
+ 116++6CE6              OnABranchOverTheDriveEnemy5:
+ 117++6CE6 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 117++6CEA 00
+ 118++6CEB              OnABranchOverTheDriveEnemy6:
+ 119++6CEB 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 119++6CEF 00
+ 120++6CF0              OnABranchOverTheDriveEnemy7:
+ 121++6CF0 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 121++6CF4 00
+ 122++6CF5              OnABranchOverTheDriveEnemy8:
+ 123++6CF5 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 123++6CF9 00
+ 124++6CFA
+ 125++6CFA              OnABranchOverTheDrivePosWilly:
+ 126++6CFA C8 28            db 200, 40                   ; Posizione di Willy
+ 127++6CFC              OnABranchOverTheDriveEnemyColors5_8:
+ 128++6CFC 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/OnABranchOverTheDrive.asm
   78+ 6D00                  include "../rooms/TheFrontDoor.asm"                ; ID 09
 # file opened: rooms/TheFrontDoor.asm
@@ -9508,7 +9507,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   89++6DDF
   90++6DDF              ;The next two bytes are copied to 32991, but are not used.
   91++6DDF              TheFrontDoorReserved:
-  92++6DDF 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Enemy colors
+  92++6DDF 2A 00 00 00      DEFB (CYAN * 8) + RED, NONE, NONE, NONE     ; Enemy colors
   93++6DE3
   94++6DE3              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++6DE3              TheFrontDoorItem:
@@ -9531,8 +9530,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  107++6DF0
  108++6DF0              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
  109++6DF0              TheFrontDoorEnemy1:
- 110++6DF0 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
- 110++6DF4 00
+ 110++6DF0 80 02 08 32      DEFB $80, UCCELLO, 8, 50, 200
+ 110++6DF4 C8
  111++6DF5              TheFrontDoorEnemy2:
  112++6DF5 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
  112++6DF9 00
@@ -9978,11 +9977,11 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   45++70B6 10 00 00 00
   46++70BA 00 00 01 00  	DEFB 0,0,1,0,74,170,170,170
   46++70BE 4A AA AA AA
-  47++70C2 01 00 00 00  	DEFB 1,0,0,0,0,127,255,0
+  47++70C2 01 00 05 00  	DEFB 1,0,5,0,0,127,255,0
   47++70C6 00 7F FF 00
-  48++70CA 00 00 40 00  	DEFB 0,0,64,0,64,31,252,0
+  48++70CA 00 00 40 05  	DEFB 0,0,64,5,64,31,252,0
   48++70CE 40 1F FC 00
-  49++70D2 00 00 00 40  	DEFB 0,0,0,64,0,1,80,0
+  49++70D2 00 00 00 54  	DEFB 0,0,0,84,0,1,80,0
   49++70D6 00 01 50 00
   50++70DA
   51++70DA              OutALimbTile:
@@ -10410,7 +10409,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  107++7395 F0 0B C8 30      DEFB $F0, SOLDATO, 200, 48, 96
  107++7399 60
  108++739A              IAmSureIHaveSeenThiBeforeEnemy5:
- 109++739A 80 02 00 20      DEFB $80, UCCELLO, 0, 32, 72
+ 109++739A B0 02 00 20      DEFB $B0, UCCELLO, 0, 32, 72
  109++739E 48
  110++739F              IAmSureIHaveSeenThiBeforeEnemy6:
  111++739F 00 00 00 00      DEFB 0, 0, 0, 0, 0
@@ -10425,7 +10424,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  117++73AE              IAmSureIHaveSeenThiBeforePosWilly:
  118++73AE E6 38            db 230, 56                     ; Posizione di Willy
  119++73B0              IAmSureIHaveSeenThiBeforeEnemyColors5_8:
- 120++73B0 0D 00 00 00      DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+ 120++73B0 05 00 00 00      DEFB CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/IAmSureIHaveSeenThiBefore.asm
   84+ 73B4                  include "../rooms/WeMustPerformQuirkafleeg.asm"    ; ID 15
 # file opened: rooms/WeMustPerformQuirkafleeg.asm
@@ -10567,7 +10566,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   97++74A3 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
   98++74A4
   99++74A4              WeMustPerformQuirkafleegEnemy1:
- 100++74A4 80 02 00 20      DEFB $80, UCCELLO, 0, 32, 72
+ 100++74A4 B0 02 00 20      DEFB $B0, UCCELLO, 0, 32, 72
  100++74A8 48
  101++74A9              WeMustPerformQuirkafleegEnemy2:
  102++74A9 00 00 00 00      DEFB 0, 0, 0, 0, 0
@@ -12176,7 +12175,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++7ED9 00
  125++7EDA
  126++7EDA              ColdStorePosWilly:
- 127++7EDA C8 68            db 200, 104                     ; Posizione di Willy
+ 127++7EDA B4 50            db 180, 80
  128++7EDC
  129++7EDC              ColdStoreEnemyColors5_8:
  130++7EDC 03 00 00 00      DEFB MAGENTA, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -12222,7 +12221,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   35++7EEC 00 00 00 00
   36++7EF0 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
   36++7EF4 00 00 00 00
-  37++7EF8 A0 00 0A 00  	DEFB 160,0,10,0,0,0,0,0
+  37++7EF8 A1 00 4A 00  	DEFB 161,0,74,0,0,0,0,0
   37++7EFC 00 00 00 00
   38++7F00 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
   38++7F04 00 00 00 00
@@ -12331,10 +12330,10 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  107++7FD0
  108++7FD0              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
  109++7FD0              EastWallBaseEnemy1:
- 110++7FD0 C0 06 38 00      DEFB $C0, FACCIA, 56, 0, 104
+ 110++7FD0 C0 06 38 14      DEFB $C0, FACCIA, 56, 20, 104
  110++7FD4 68
  111++7FD5              EastWallBaseEnemy2:
- 112++7FD5 D0 20 18 00      DEFB $D0, MURO, 24, 0, 96
+ 112++7FD5 D0 20 18 14      DEFB $D0, MURO, 24, 20, 96
  112++7FD9 60
  113++7FDA              EastWallBaseEnemy3:
  114++7FDA 00 00 00 00      DEFB 0, 0, 0, 0, 0
@@ -12670,7 +12669,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   89++81FB
   90++81FB              ;The next two bytes are copied to 32991, but are not used.
   91++81FB              FirstLandingReserved:
-  92++81FB 06 00 00 00      DEFB YELLOW, NONE, NONE, NONE     ; Enemy colors
+  92++81FB 06 02 00 00      DEFB YELLOW, RED, NONE, NONE     ; Enemy colors
   93++81FF
   94++81FF              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++81FF              FirstLandingItem:
@@ -12696,8 +12695,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  110++820C 80 16 C0 60      DEFB $80, FRATE, 192, 96, 235
  110++8210 EB
  111++8211              FirstLandingEnemy2:
- 112++8211 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 112++8215 00
+ 112++8211 80 02 32 46      DEFB $80, UCCELLO, 50, 70, 120
+ 112++8215 78
  113++8216              FirstLandingEnemy3:
  114++8216 00 00 00 00      DEFB 0, 0, 0, 0, 0
  114++821A 00
@@ -12718,7 +12717,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++8233 00
  125++8234
  126++8234              FirstLandingPosWilly:
- 127++8234 C8 5F            db 200, 95                     ; Posizione di Willy
+ 127++8234 96 5F            db 150, 95                     ; Posizione di Willy
  128++8236
  129++8236              FirstLandingEnemyColors5_8:
  130++8236 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -13211,7 +13210,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   89++8555
   90++8555              ;The next two bytes are copied to 32991, but are not used.
   91++8555              SwimmingPoolReserved:
-  92++8555 2E 00 00 00      DEFB (CYAN * 8) + YELLOW, NONE, NONE, NONE     ; Enemy colors
+  92++8555 2E 16 00 00      DEFB (CYAN * 8) + YELLOW, (RED * 8) + YELLOW, NONE, NONE     ; Enemy colors
   93++8559
   94++8559              ;The next eight bytes are copied to 32993 and define the item graphic.
   95++8559              SwimmingPoolItem:
@@ -13237,8 +13236,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  110++8566 80 16 28 68      DEFB $80, FRATE, 40, 104, 96
  110++856A 60
  111++856B              SwimmingPoolEnemy2:
- 112++856B 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 112++856F 00
+ 112++856B 80 16 28 68      DEFB $80, FRATE, 40, 104, 96
+ 112++856F 60
  113++8570              SwimmingPoolEnemy3:
  114++8570 00 00 00 00      DEFB 0, 0, 0, 0, 0
  114++8574 00
@@ -13439,7 +13438,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++86AB 00
  125++86AC
  126++86AC              HalfwayUpTheEastWallPosWilly:
- 127++86AC 19 23            db 25, 35                     ; Posizione di Willy
+ 127++86AC 14 14            db 20, 20                     ; Posizione di Willy
  128++86AE
  129++86AE              HalfwayUpTheEastWallEnemyColors5_8:
  130++86AE 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -13590,7 +13589,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  102++87A2
  103++87A2              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
  104++87A2              TheBathroomEnemy1:
- 105++87A2 80 0A 08 17      DEFB $80, DOUBLE_BALL, 8, 23, 200
+ 105++87A2 B0 02 08 17      DEFB $B0, UCCELLO, 8, 23, 200
  105++87A6 C8
  106++87A7              TheBathroomEnemy2:
  107++87A7 00 00 00 00      DEFB 0, 0, 0, 0, 0
@@ -14879,7 +14878,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  125++8F9B 00
  126++8F9C
  127++8F9C              DrJonesWillNeverBelieveThisPosWilly:
- 128++8F9C 14 68            db 20, 104                     ; Posizione sicura di Willy sul pavimento
+ 128++8F9C E1 68            db 225, 104                     ; Posizione sicura di Willy sul pavimento
  129++8F9E
  130++8F9E              DrJonesWillNeverBelieveThisEnemyColors5_8:
  131++8F9E 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -16300,7 +16299,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++988B 00
  125++988C
  126++988C              TheWineCellarPosWilly:
- 127++988C 14 14            db 20, 20                     ; Posizione di Willy
+ 127++988C C8 14            db 200, 20                      ; Posizione di Willy
  128++988E
  129++988E              TheWineCellarEnemyColors5_8:
  130++988E 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -16478,7 +16477,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++99A9 00
  125++99AA
  126++99AA              WatchTowerPosWilly:
- 127++99AA 64 46            db 100, 70                     ; Posizione di Willy
+ 127++99AA 78 46            db 120, 70                    ; Posizione di Willy
  128++99AC
  129++99AC              WatchTowerEnemyColors5_8:
  130++99AC 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -16839,7 +16838,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++9BE5 00
  125++9BE6
  126++9BE6              BackStairwayPosWilly:
- 127++9BE6 64 65            db 100, 101                     ; Posizione di Willy
+ 127++9BE6 AA 65            db 170, 101                     ; Posizione di Willy
  128++9BE8
  129++9BE8              BackStairwayEnemyColors5_8:
  130++9BE8 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -17200,7 +17199,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++9E21 00
  125++9E22
  126++9E22              WestWingPosWilly:
- 127++9E22 50 3C            db 80, 60                     ; Posizione di Willy
+ 127++9E22 0F 3C            db 15, 60                      ; Posizione di Willy
  128++9E24
  129++9E24              WestWingEnemyColors5_8:
  130++9E24 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -18098,7 +18097,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  124++A3B7 00
  125++A3B8
  126++A3B8              TheYachtPosWilly:
- 127++A3B8 3C 65            db 60, 101                     ; Posizione di Willy
+ 127++A3B8 0F 65            db 15, 101                     ; Posizione di Willy
  128++A3BA
  129++A3BA              TheYachtEnemyColors5_8:
  130++A3BA 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
@@ -18415,1629 +18414,2059 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   49++A694 0A 4C 02 90
   49++A698 00 A0 00 20
   50++A69C
-  51++A69C
-  52++A69C
-  53++A69C              RobotSprite: ; appears in Under the Drive.
-  54++A69C 0C 00 12 00      db 12,0,18,0,33,16,18,32,140,64,82,128,47,0,47,0
-  54++A6A0 21 10 12 20
-  54++A6A4 8C 40 52 80
-  54++A6A8 2F 00 2F 00
-  55++A6AC 5F 80 5F 80      db 95,128,95,128,95,128,0,0,255,192,93,128,93,128,255,192
-  55++A6B0 5F 80 00 00
-  55++A6B4 FF C0 5D 80
-  55++A6B8 5D 80 FF C0
-  56++A6BC 00 01 00 02      db 0,1,0,2,131,4,76,200,35,16,20,160,11,192,11,192
-  56++A6C0 83 04 4C C8
-  56++A6C4 23 10 14 A0
-  56++A6C8 0B C0 0B C0
-  57++A6CC 17 E0 17 E0      db 23,224,23,224,23,224,0,0,63,240,27,176,27,176,63,240
-  57++A6D0 17 E0 00 00
-  57++A6D4 3F F0 1B B0
-  57++A6D8 1B B0 3F F0
-  58++A6DC 80 00 40 00      db 128,0,64,0,32,1,17,226,8,196,5,40,2,240,2,240
-  58++A6E0 20 01 11 E2
-  58++A6E4 08 C4 05 28
-  58++A6E8 02 F0 02 F0
-  59++A6EC 05 F8 05 F8      db 5,248,5,248,5,248,0,0,15,252,11,116,11,116,15,252
-  59++A6F0 05 F8 00 00
-  59++A6F4 0F FC 0B 74
-  59++A6F8 0B 74 0F FC
-  60++A6FC 00 00 00 00      db 0,0,0,0,8,48,4,204,2,49,1,74,0,188,0,188
-  60++A700 08 30 04 CC
-  60++A704 02 31 01 4A
-  60++A708 00 BC 00 BC
-  61++A70C 01 7E 01 7E      db 1,126,1,126,1,126,0,0,3,255,2,237,2,237,3,255
-  61++A710 01 7E 00 00
-  61++A714 03 FF 02 ED
-  61++A718 02 ED 03 FF
-  62++A71C
-  63++A71C              SwissArmyKife: ; appears in Top Landing, Under the Roof and Tool  Shed.
-  64++A71C 38 00 7C 00      db 56,0,124,0,126,0,109,128,68,64,108,64,124,32,124,0
-  64++A720 7E 00 6D 80
-  64++A724 44 40 6C 40
-  64++A728 7C 20 7C 00
-  65++A72C 7C 0C 7C 32      db 124,12,124,50,252,204,255,48,252,192,127,0,108,0,56,0
-  65++A730 FC CC FF 30
-  65++A734 FC C0 7F 00
-  65++A738 6C 00 38 00
-  66++A73C 0E 60 1F 94      db 14,96,31,148,31,8,27,32,17,80,27,80,31,160,31,160
-  66++A740 1F 08 1B 20
-  66++A744 11 50 1B 50
-  66++A748 1F A0 1F A0
-  67++A74C 7F 40 DF 40      db 127,64,223,64,223,128,159,128,127,0,31,0,27,0,14,0
-  67++A750 DF 80 9F 80
-  67++A754 7F 00 1F 00
-  67++A758 1B 00 0E 00
-  68++A75C 03 80 07 C0      db 3,128,7,192,7,224,6,216,4,68,14,196,127,194,239,192
-  68++A760 07 E0 06 D8
-  68++A764 04 44 0E C4
-  68++A768 7F C2 EF C0
-  69++A76C EF C0 8F C0      db 239,192,143,192,119,192,7,192,7,192,7,192,6,192,3,128
-  69++A770 77 C0 07 C0
-  69++A774 07 C0 07 C0
-  69++A778 06 C0 03 80
-  70++A77C 00 E0 01 F0      db 0,224,1,240,1,240,1,178,1,21,1,181,1,250,1,250
-  70++A780 01 F0 01 B2
-  70++A784 01 15 01 B5
-  70++A788 01 FA 01 FA
-  71++A78C 07 F4 0D F4      db 7,244,13,244,13,248,9,248,7,240,1,240,1,176,0,224
-  71++A790 0D F8 09 F8
-  71++A794 07 F0 01 F0
-  71++A798 01 B0 00 E0
-  72++A79C
-  73++A79C              EggSpriteRight: ; appears in The Drive, Cuckoo's Nest, To the Kitchens    Main Stairway and Back Stairway.
-  74++A79C 0C 00 16 00      db 12,0,22,0,47,0,47,0,79,128,95,128,95,128,159,192
-  74++A7A0 2F 00 2F 00
-  74++A7A4 4F 80 5F 80
-  74++A7A8 5F 80 9F C0
-  75++A7AC BF C0 BD C0      db 191,192,189,192,186,192,189,64,90,128,93,128,63,0,12,0
-  75++A7B0 BA C0 BD 40
-  75++A7B4 5A 80 5D 80
-  75++A7B8 3F 00 0C 00
-  76++A7BC 00 00 00 00      db 0,0,0,0,0,0,0,112,3,152,12,120,51,248,71,240
-  76++A7C0 00 00 00 70
-  76++A7C4 03 98 0C 78
-  76++A7C8 33 F8 47 F0
-  77++A7CC 5F F0 BF F0      db 95,240,191,240,190,160,189,96,90,192,93,64,63,128,14,0
-  77++A7D0 BE A0 BD 60
-  77++A7D4 5A C0 5D 40
-  77++A7D8 3F 80 0E 00
-  78++A7DC 00 00 00 00      db 0,0,0,0,0,0,0,0,3,192,28,120,33,252,79,254
-  78++A7E0 00 00 00 00
-  78++A7E4 03 C0 1C 78
-  78++A7E8 21 FC 4F FE
-  79++A7EC 5F FE 9F FF      db 95,254,159,255,191,239,95,86,95,174,35,84,31,248,3,192
-  79++A7F0 BF EF 5F 56
-  79++A7F4 5F AE 23 54
-  79++A7F8 1F F8 03 C0
-  80++A7FC 00 00 00 00      db 0,0,0,0,0,0,14,0,23,192,23,240,19,252,11,254
-  80++A800 00 00 0E 00
-  80++A804 17 C0 17 F0
-  80++A808 13 FC 0B FE
-  81++A80C 0B FE 0B D7      db 11,254,11,215,5,235,5,215,2,234,2,126,1,140,0,112
-  81++A810 05 EB 05 D7
-  81++A814 02 EA 02 7E
-  81++A818 01 8C 00 70
-  82++A81C
-  83++A81C              EggSpriteLeft:
-  84++A81C 0C 00 16 00      db 12,0,22,0,47,0,47,0,79,128,95,128,95,128,159,192
-  84++A820 2F 00 2F 00
-  84++A824 4F 80 5F 80
-  84++A828 5F 80 9F C0
-  85++A82C BF C0 BD C0      db 191,192,189,192,186,192,189,64,90,128,93,128,63,0,12,0
-  85++A830 BA C0 BD 40
-  85++A834 5A 80 5D 80
-  85++A838 3F 00 0C 00
-  86++A83C 00 00 00 00      db 0,0,0,0,0,0,14,0,23,192,23,240,19,252,11,254
-  86++A840 00 00 0E 00
-  86++A844 17 C0 17 F0
-  86++A848 13 FC 0B FE
-  87++A84C 0B FE 0B D7      db 11,254,11,215,5,235,5,215,2,234,2,126,1,140,0,112
-  87++A850 05 EB 05 D7
-  87++A854 02 EA 02 7E
-  87++A858 01 8C 00 70
-  88++A85C 00 00 00 00      db 0,0,0,0,0,0,0,0,3,192,28,120,33,252,79,254
-  88++A860 00 00 00 00
-  88++A864 03 C0 1C 78
-  88++A868 21 FC 4F FE
-  89++A86C 5F FE 9F FF      db 95,254,159,255,191,239,95,86,95,174,35,84,31,248,3,192
-  89++A870 BF EF 5F 56
-  89++A874 5F AE 23 54
-  89++A878 1F F8 03 C0
-  90++A87C 00 00 00 00      db 0,0,0,0,0,0,0,112,3,152,12,120,51,248,71,240
-  90++A880 00 00 00 70
-  90++A884 03 98 0C 78
-  90++A888 33 F8 47 F0
-  91++A88C 5F F0 BF F0      db 95,240,191,240,190,160,189,96,90,192,93,64,63,128,14,0
-  91++A890 BE A0 BD 60
-  91++A894 5A C0 5D 40
-  91++A898 3F 80 0E 00
-  92++A89C
-  93++A89C
-  94++A89C              UfoSprite ;This guardian (page 185, sprites 4-7) appears in The Bridge.
-  95++A89C 03 C0 06 60      db 3,192,6,96,13,240,26,216,53,92,32,4,127,254,215,117
-  95++A8A0 0D F0 1A D8
-  95++A8A4 35 5C 20 04
-  95++A8A8 7F FE D7 75
-  96++A8AC B2 27 D7 75      db 178,39,215,117,127,254,21,120,37,164,2,64,17,136,0,0
-  96++A8B0 7F FE 15 78
-  96++A8B4 25 A4 02 40
-  96++A8B8 11 88 00 00
-  97++A8BC 03 C0 06 60      db 3,192,6,96,13,240,26,184,53,92,32,4,127,254,174,235
-  97++A8C0 0D F0 1A B8
-  97++A8C4 35 5C 20 04
-  97++A8C8 7F FE AE EB
-  98++A8CC E4 4D AE EB      db 228,77,174,235,127,254,21,120,10,80,1,128,4,32,1,0
-  98++A8D0 7F FE 15 78
-  98++A8D4 0A 50 01 80
-  98++A8D8 04 20 01 00
-  99++A8DC 03 C0 06 60      db 3,192,6,96,13,240,26,216,53,92,32,4,127,254,237,219
-  99++A8E0 0D F0 1A D8
-  99++A8E4 35 5C 20 04
-  99++A8E8 7F FE ED DB
- 100++A8EC A8 93 ED DB      db 168,147,237,219,127,254,21,120,37,164,2,64,17,136,4,32
- 100++A8F0 7F FE 15 78
- 100++A8F4 25 A4 02 40
- 100++A8F8 11 88 04 20
- 101++A8FC 03 C0 06 60      db 3,192,6,96,13,240,26,232,53,92,32,4,127,254,219,183
- 101++A900 0D F0 1A E8
- 101++A904 35 5C 20 04
- 101++A908 7F FE DB B7
- 102++A90C C9 15 DB B7      db 201,21,219,183,127,254,21,120,10,66,65,144,4,0,17,68
- 102++A910 7F FE 15 78
- 102++A914 0A 42 41 90
- 102++A918 04 00 11 44
- 103++A91C
- 104++A91C              UccelloSpriteLeft: ; This guardian (page 188, sprites 0-7) appears in The Bridge
- 105++A91C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,111,64,187,128,117,64
- 105++A920 00 00 00 00
- 105++A924 00 00 6F 40
- 105++A928 BB 80 75 40
- 106++A92C 1A 80 05 00      db 26,128,5,0,0,128,0,0,0,0,0,0,0,0,0,0
- 106++A930 00 80 00 00
- 106++A934 00 00 00 00
- 106++A938 00 00 00 00
- 107++A93C 00 00 00 00      db 0,0,0,0,0,160,1,64,2,128,1,80,54,160,93,112
- 107++A940 00 A0 01 40
- 107++A944 02 80 01 50
- 107++A948 36 A0 5D 70
- 108++A94C 37 E0 03 C0      db 55,224,3,192,0,0,0,0,0,0,0,0,0,0,0,0
- 108++A950 00 00 00 00
- 108++A954 00 00 00 00
- 108++A958 00 00 00 00
- 109++A95C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,244,25,184,47,84
- 109++A960 00 00 00 00
- 109++A964 00 00 00 F4
- 109++A968 19 B8 2F 54
- 110++A96C 19 A8 00 50      db 25,168,0,80,0,8,0,0,0,0,0,0,0,0,0,0
- 110++A970 00 08 00 00
- 110++A974 00 00 00 00
- 110++A978 00 00 00 00
- 111++A97C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,61,3,126,5,215
- 111++A980 00 00 00 00
- 111++A984 00 00 00 3D
- 111++A988 03 7E 05 D7
- 112++A98C 03 6A 00 14      db 3,106,0,20,0,40,0,20,0,10,0,0,0,0,0,0
- 112++A990 00 28 00 14
- 112++A994 00 0A 00 00
- 112++A998 00 00 00 00
- 113++A99C
- 114++A99C              UccelloSpriteRight:
- 115++A99C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,188,0,126,192,235,160
- 115++A9A0 00 00 00 00
- 115++A9A4 00 00 BC 00
- 115++A9A8 7E C0 EB A0
- 116++A9AC 56 C0 28 00      db 86,192,40,0,20,0,40,0,80,0,0,0,0,0,0,0
- 116++A9B0 14 00 28 00
- 116++A9B4 50 00 00 00
- 116++A9B8 00 00 00 00
- 117++A9BC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,47,0,29,152,42,244
- 117++A9C0 00 00 00 00
- 117++A9C4 00 00 2F 00
- 117++A9C8 1D 98 2A F4
- 118++A9CC 15 98 0A 00      db 21,152,10,0,16,0,0,0,0,0,0,0,0,0,0,0
- 118++A9D0 10 00 00 00
- 118++A9D4 00 00 00 00
- 118++A9D8 00 00 00 00
- 119++A9DC 00 00 00 00      db 0,0,0,0,5,0,2,128,1,64,10,128,5,108,14,186
- 119++A9E0 05 00 02 80
- 119++A9E4 01 40 0A 80
- 119++A9E8 05 6C 0E BA
- 120++A9EC 07 EC 03 C0      db 7,236,3,192,0,0,0,0,0,0,0,0,0,0,0,0
- 120++A9F0 00 00 00 00
- 120++A9F4 00 00 00 00
- 120++A9F8 00 00 00 00
- 121++A9FC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,2,246,1,221,2,174
- 121++AA00 00 00 00 00
- 121++AA04 00 00 02 F6
- 121++AA08 01 DD 02 AE
- 122++AA0C 01 58 00 A0      db 1,88,0,160,1,0,0,0,0,0,0,0,0,0,0,0
- 122++AA10 01 00 00 00
- 122++AA14 00 00 00 00
- 122++AA18 00 00 00 00
- 123++AA1C
- 124++AA1C              FaceSprite: ;This guardian (page 186, sprites 0-3) appears in The Off Licence, Under the MegaTree, Inside the MegaTrunk, Out on a limb, Ballroom East, Ballroom West, East Wall Base and Tree Root.
- 125++AA1C 07 E0 0F F0      db 7,224,15,240,223,251,63,252,31,248,31,248,49,140,106,86
- 125++AA20 DF FB 3F FC
- 125++AA24 1F F8 1F F8
- 125++AA28 31 8C 6A 56
- 126++AA2C B1 8D 9E F9      db 177,141,158,249,13,240,29,184,54,108,89,154,140,49,7,224
- 126++AA30 0D F0 1D B8
- 126++AA34 36 6C 59 9A
- 126++AA38 8C 31 07 E0
- 127++AA3C 07 E0 0F F0      db 7,224,15,240,31,248,255,255,31,248,31,248,49,140,42,84
- 127++AA40 1F F8 FF FF
- 127++AA44 1F F8 1F F8
- 127++AA48 31 8C 2A 54
- 128++AA4C 71 8E 9E F9      db 113,142,158,249,141,241,29,184,50,76,88,26,76,50,7,224
- 128++AA50 8D F1 1D B8
- 128++AA54 32 4C 58 1A
- 128++AA58 4C 32 07 E0
- 129++AA5C 07 E0 0F F0      db 7,224,15,240,31,248,223,251,63,252,31,248,49,140,42,84
- 129++AA60 1F F8 DF FB
- 129++AA64 3F FC 1F F8
- 129++AA68 31 8C 2A 54
- 130++AA6C 30 8C 5D FA      db 48,140,93,250,141,177,154,89,18,72,24,24,44,52,199,227
- 130++AA70 8D B1 9A 59
- 130++AA74 12 48 18 18
- 130++AA78 2C 34 C7 E3
- 131++AA7C 07 E0 8F F1      db 7,224,143,241,95,250,63,252,31,248,17,136,46,116,42,84
- 131++AA80 5F FA 3F FC
- 131++AA84 1F F8 11 88
- 131++AA88 2E 74 2A 54
- 132++AA8C 71 8E 5E FA      db 113,142,94,250,141,241,29,184,18,72,120,30,140,49,7,224
- 132++AA90 8D F1 1D B8
- 132++AA94 12 48 78 1E
- 132++AA98 8C 31 07 E0
- 133++AA9C
- 134++AA9C
- 135++AA9C              RadarSprite: ; This guardian (page 190, sprites 0-3) appears in The Off Licence, To the Kitchens    Main Stairway, Nomen Luni and The Bow.
- 136++AA9C 0C 00 12 00      db 12,0,18,0,33,0,45,0,33,0,18,0,12,0,12,0
- 136++AAA0 21 00 2D 00
- 136++AAA4 21 00 12 00
- 136++AAA8 0C 00 0C 00
- 137++AAAC 1E 00 00 00      db 30,0,0,0,55,0,64,0,13,64,172,64,64,128,46,0
- 137++AAB0 37 00 40 00
- 137++AAB4 0D 40 AC 40
- 137++AAB8 40 80 2E 00
- 138++AABC 0E C0 1D A0      db 14,192,29,160,31,0,31,224,31,0,29,160,14,192,3,0
- 138++AAC0 1F 00 1F E0
- 138++AAC4 1F 00 1D A0
- 138++AAC8 0E C0 03 00
- 139++AACC 07 80 00 00      db 7,128,0,0,14,192,0,32,43,0,35,80,16,96,7,0
- 139++AAD0 0E C0 00 20
- 139++AAD4 2B 00 23 50
- 139++AAD8 10 60 07 00
- 140++AADC 04 08 06 18      db 4,8,6,24,7,56,15,252,7,56,6,216,4,200,0,192
- 140++AAE0 07 38 0F FC
- 140++AAE4 07 38 06 D8
- 140++AAE8 04 C8 00 C0
- 141++AAEC 01 E0 00 00      db 1,224,0,0,1,208,4,8,8,212,10,192,0,8,3,176
- 141++AAF0 01 D0 04 08
- 141++AAF4 08 D4 0A C0
- 141++AAF8 00 08 03 B0
- 142++AAFC 00 DC 01 6E      db 0,220,1,110,0,62,1,254,0,62,1,110,0,220,0,48
- 142++AB00 00 3E 01 FE
- 142++AB04 00 3E 01 6E
- 142++AB08 00 DC 00 30
- 143++AB0C 00 78 00 00      db 0,120,0,0,0,184,1,2,2,177,0,53,1,0,0,220
- 143++AB10 00 B8 01 02
- 143++AB14 02 B1 00 35
- 143++AB18 01 00 00 DC
- 144++AB1C
- 145++AB1C              BallSprite: ;This guardian (page 190, sprites 4-7) appears in The Off Licence.
- 146++AB1C 00 00 00 00      db 0,0,0,0,7,224,31,184,61,236,127,254,125,246,251,247
- 146++AB20 07 E0 1F B8
- 146++AB24 3D EC 7F FE
- 146++AB28 7D F6 FB F7
- 147++AB2C FB F7 7F EE      db 251,247,127,238,127,222,63,252,31,248,7,224,0,0,0,0
- 147++AB30 7F DE 3F FC
- 147++AB34 1F F8 07 E0
- 147++AB38 00 00 00 00
- 148++AB3C 00 00 01 80      db 0,0,1,128,7,224,13,112,31,248,63,252,63,244,125,254
- 148++AB40 07 E0 0D 70
- 148++AB44 1F F8 3F FC
- 148++AB48 3F F4 7D FE
- 149++AB4C 7B F6 3B EC      db 123,246,59,236,63,220,31,56,15,240,7,224,1,128,0,0
- 149++AB50 3F DC 1F 38
- 149++AB54 0F F0 07 E0
- 149++AB58 01 80 00 00
- 150++AB5C 01 80 07 E0      db 1,128,7,224,15,240,30,248,31,120,63,124,59,252,55,244
- 150++AB60 0F F0 1E F8
- 150++AB64 1F 78 3F 7C
- 150++AB68 3B FC 37 F4
- 151++AB6C 37 FC 3F EC      db 55,252,63,236,63,236,31,216,31,56,15,240,7,224,1,128
- 151++AB70 3F EC 1F D8
- 151++AB74 1F 38 0F F0
- 151++AB78 07 E0 01 80
- 152++AB7C 00 00 01 80      db 0,0,1,128,7,224,15,240,30,184,63,252,63,244,123,254
- 152++AB80 07 E0 0F F0
- 152++AB84 1E B8 3F FC
- 152++AB88 3F F4 7B FE
- 153++AB8C 77 F6 37 EC      db 119,246,55,236,63,220,31,56,15,240,7,224,1,128,0,0
- 153++AB90 3F DC 1F 38
- 153++AB94 0F F0 07 E0
- 153++AB98 01 80 00 00
- 154++AB9C
- 155++AB9C              DoubleBallSpriteRight: ;This guardian (page 185, sprites 0-3) appears in On a Branch Over the Drive, To the Kitchens    Main Stairway and The Bathroom.
- 156++AB9C 3C 00 6E 00      db 60,0,110,0,167,0,165,0,119,0,163,0,98,0,44,0
- 156++ABA0 A7 00 A5 00
- 156++ABA4 77 00 A3 00
- 156++ABA8 62 00 2C 00
- 157++ABAC 34 00 46 00      db 52,0,70,0,197,0,238,0,165,0,229,0,118,0,60,0
- 157++ABB0 C5 00 EE 00
- 157++ABB4 A5 00 E5 00
- 157++ABB8 76 00 3C 00
- 158++ABBC 00 00 00 00      db 0,0,0,0,0,176,1,72,3,252,0,68,2,12,2,124
- 158++ABC0 00 B0 01 48
- 158++ABC4 03 FC 00 44
- 158++ABC8 02 0C 02 7C
- 159++ABCC 35 D8 46 F0      db 53,216,70,240,197,0,238,0,165,0,229,0,118,0,60,0
- 159++ABD0 C5 00 EE 00
- 159++ABD4 A5 00 E5 00
- 159++ABD8 76 00 3C 00
- 160++ABDC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
- 160++ABE0 00 00 00 00
- 160++ABE4 00 00 00 00
- 160++ABE8 00 00 00 00
- 161++ABEC 34 34 46 46      db 52,52,70,70,197,197,238,238,165,165,229,229,118,118,60,60
- 161++ABF0 C5 C5 EE EE
- 161++ABF4 A5 A5 E5 E5
- 161++ABF8 76 76 3C 3C
- 162++ABFC 00 00 00 00      db 0,0,0,0,15,0,27,128,62,64,48,64,34,0,63,192
- 162++AC00 0F 00 1B 80
- 162++AC04 3E 40 30 40
- 162++AC08 22 00 3F C0
- 163++AC0C 12 B4 0D 46      db 18,180,13,70,0,197,0,238,0,165,0,229,0,118,0,60
- 163++AC10 00 C5 00 EE
- 163++AC14 00 A5 00 E5
- 163++AC18 00 76 00 3C
- 164++AC1C
- 165++AC1C              DoubleBallSpriteLeft:
- 166++AC1C 00 3C 00 76      db 0,60,0,118,0,229,0,165,0,238,0,197,0,70,0,52
- 166++AC20 00 E5 00 A5
- 166++AC24 00 EE 00 C5
- 166++AC28 00 46 00 34
- 167++AC2C 00 2C 00 62      db 0,44,0,98,0,163,0,119,0,165,0,167,0,110,0,60
- 167++AC30 00 A3 00 77
- 167++AC34 00 A5 00 A7
- 167++AC38 00 6E 00 3C
- 168++AC3C 00 00 0D 00      db 0,0,13,0,18,128,63,192,34,0,48,64,62,64,27,172
- 168++AC40 12 80 3F C0
- 168++AC44 22 00 30 40
- 168++AC48 3E 40 1B AC
- 169++AC4C 1B AC 0F 62      db 27,172,15,98,0,163,0,119,0,165,0,167,0,110,0,60
- 169++AC50 00 A3 00 77
- 169++AC54 00 A5 00 A7
- 169++AC58 00 6E 00 3C
- 170++AC5C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
- 170++AC60 00 00 00 00
- 170++AC64 00 00 00 00
- 170++AC68 00 00 00 00
- 171++AC6C 2C 2C 62 62      db 44,44,98,98,163,163,119,119,165,165,167,167,110,110,60,60
- 171++AC70 A3 A3 77 77
- 171++AC74 A5 A5 A7 A7
- 171++AC78 6E 6E 3C 3C
- 172++AC7C 00 00 00 00      db 0,0,0,0,0,240,1,216,2,124,2,12,0,68,3,252
- 172++AC80 00 F0 01 D8
- 172++AC84 02 7C 02 0C
- 172++AC88 00 44 03 FC
- 173++AC8C 2D 48 62 B0      db 45,72,98,176,163,0,119,0,165,0,167,0,110,0,60,0
- 173++AC90 A3 00 77 00
- 173++AC94 A5 00 A7 00
- 173++AC98 6E 00 3C 00
- 174++AC9C
- 175++AC9C              ScimmiaSprite: ; This guardian (page 191, sprites 0-3) appears in Gfx_At the Foot of the MegaTree, Inside the MegaTrunk, On a Branch Over the Drive, Dr Jones will never believe this and Nomen Luni.
- 176++AC9C 80 00 40 00      db 128,0,64,0,163,96,83,96,41,192,22,160,11,224,7,112
- 176++ACA0 A3 60 53 60
- 176++ACA4 29 C0 16 A0
- 176++ACA8 0B E0 07 70
- 177++ACAC 02 A8 05 D4      db 2,168,5,212,2,42,3,229,3,226,3,97,3,98,7,112
- 177++ACB0 02 2A 03 E5
- 177++ACB4 03 E2 03 61
- 177++ACB8 03 62 07 70
- 178++ACBC 00 00 00 00      db 0,0,0,0,6,48,86,48,169,192,86,160,11,224,6,48
- 178++ACC0 06 30 56 30
- 178++ACC4 A9 C0 56 A0
- 178++ACC8 0B E0 06 30
- 179++ACCC 03 E8 05 D4      db 3,232,5,212,2,42,3,228,3,234,23,100,14,96,4,112
- 179++ACD0 02 2A 03 E4
- 179++ACD4 03 EA 17 64
- 179++ACD8 0E 60 04 70
- 180++ACDC 00 00 00 00      db 0,0,0,0,3,96,3,96,1,192,30,160,43,224,86,180
- 180++ACE0 03 60 03 60
- 180++ACE4 01 C0 1E A0
- 180++ACE8 2B E0 56 B4
- 181++ACEC A3 6A 45 D5      db 163,106,69,213,130,34,3,225,3,226,3,96,3,96,7,112
- 181++ACF0 82 22 03 E1
- 181++ACF4 03 E2 03 60
- 181++ACF8 03 60 07 70
- 182++ACFC 00 00 00 00      db 0,0,0,0,6,48,86,48,169,192,86,160,11,224,7,244
- 182++AD00 06 30 56 30
- 182++AD04 A9 C0 56 A0
- 182++AD08 0B E0 07 F4
- 183++AD0C 02 2A 05 D5      db 2,42,5,213,2,34,3,225,3,224,3,116,3,56,7,16
- 183++AD10 02 22 03 E1
- 183++AD14 03 E0 03 74
- 183++AD18 03 38 07 10
- 184++AD1C
- 185++AD1C
- 186++AD1C              SegaSprite: ; This guardian (page 181, sprites 0-7) appears in Gfx_At the Foot of the MegaTree, Cuckoo's Nest, Out on a limb, The Banyan Tree, The Wine Cellar, Tool  Shed, West Wing Roof and The Yacht.
- 187++AD1C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
- 187++AD20 00 00 00 00
- 187++AD24 00 00 00 00
- 187++AD28 00 00 00 00
- 188++AD2C 00 00 00 00      db 0,0,0,0,0,0,0,0,6,0,63,0,31,0,13,0
- 188++AD30 00 00 00 00
- 188++AD34 06 00 3F 00
- 188++AD38 1F 00 0D 00
- 189++AD3C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,128
- 189++AD40 00 00 00 00
- 189++AD44 00 00 00 00
- 189++AD48 00 00 01 80
- 190++AD4C 0F C0 07 40      db 15,192,7,64,3,64,79,64,7,64,3,32,15,32,135,32
- 190++AD50 03 40 4F 40
- 190++AD54 07 40 03 20
- 190++AD58 0F 20 87 20
- 191++AD5C 00 60 03 F0      db 0,96,3,240,1,208,0,208,3,208,1,208,0,200,3,200
- 191++AD60 01 D0 00 D0
- 191++AD64 03 D0 01 D0
- 191++AD68 00 C8 03 C8
- 192++AD6C 01 C8 00 C8      db 1,200,0,200,11,200,33,200,0,200,11,196,1,196,32,196
- 192++AD70 0B C8 21 C8
- 192++AD74 00 C8 0B C4
- 192++AD78 01 C4 20 C4
- 193++AD7C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,24,0,252,0,116
- 193++AD80 00 00 00 00
- 193++AD84 00 00 00 18
- 193++AD88 00 FC 00 74
- 194++AD8C 00 34 00 F4      db 0,52,0,244,0,116,1,54,0,250,2,122,0,58,4,250
- 194++AD90 00 74 01 36
- 194++AD94 00 FA 02 7A
- 194++AD98 00 3A 04 FA
- 195++AD9C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
- 195++ADA0 00 00 00 00
- 195++ADA4 00 00 00 00
- 195++ADA8 00 00 00 00
- 196++ADAC 00 00 00 00      db 0,0,0,0,0,0,0,0,48,0,126,0,124,0,88,0
- 196++ADB0 00 00 00 00
- 196++ADB4 30 00 7E 00
- 196++ADB8 7C 00 58 00
- 197++ADBC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0
- 197++ADC0 00 00 00 00
- 197++ADC4 00 00 00 00
- 197++ADC8 00 00 0C 00
- 198++ADCC 1F 80 17 00      db 31,128,23,0,22,0,23,128,23,0,38,16,39,128,39,8
- 198++ADD0 16 00 17 80
- 198++ADD4 17 00 26 10
- 198++ADD8 27 80 27 08
- 199++ADDC 03 00 07 E0      db 3,0,7,224,5,192,5,128,5,224,5,192,9,128,9,224
- 199++ADE0 05 C0 05 80
- 199++ADE4 05 E0 05 C0
- 199++ADE8 09 80 09 E0
- 200++ADEC 09 D0 09 80      db 9,208,9,128,9,232,9,194,9,128,17,232,17,192,17,130
- 200++ADF0 09 E8 09 C2
- 200++ADF4 09 80 11 E8
- 200++ADF8 11 C0 11 82
- 201++ADFC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,192,1,248,1,112
- 201++AE00 00 00 00 00
- 201++AE04 00 00 00 C0
- 201++AE08 01 F8 01 70
- 202++AE0C 01 60 01 78      db 1,96,1,120,1,112,2,96,2,120,2,112,2,97,2,120
- 202++AE10 01 70 02 60
- 202++AE14 02 78 02 70
- 202++AE18 02 61 02 78
- 203++AE1C
- 204++AE1C              SoldatoSprite: ; This guardian (page 191, sprites 4-5) appears in The Security Guard, I'm sure I've seen this before.. and Up on the Battlements.
- 205++AE1C 02 04 05 0E      db 2,4,5,14,10,132,21,196,23,68,43,228,47,224,18,68
- 205++AE20 0A 84 15 C4
- 205++AE24 17 44 2B E4
- 205++AE28 2F E0 12 44
- 206++AE2C 08 82 07 2C      db 8,130,7,44,21,80,42,164,85,68,170,132,69,0,29,192
- 206++AE30 15 50 2A A4
- 206++AE34 55 44 AA 84
- 206++AE38 45 00 1D C0
- 207++AE3C 02 00 05 00      db 2,0,5,0,10,132,21,206,23,68,43,228,47,228,18,68
- 207++AE40 0A 84 15 CE
- 207++AE44 17 44 2B E4
- 207++AE48 2F E4 12 44
- 208++AE4C 08 80 07 04      db 8,128,7,4,21,82,42,172,85,64,170,132,69,4,29,196
- 208++AE50 15 52 2A AC
- 208++AE54 55 40 AA 84
- 208++AE58 45 04 1D C4
- 209++AE5C
- 210++AE5C
- 211++AE5C              MaialeSpriteLeft: ; This guardian (page 182, sprites 0-7) appears in Under the MegaTree, The Hall, Tree Top and Emergency Generator.
- 212++AE5C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,19,64,23,128,63,192
- 212++AE60 00 00 00 00
- 212++AE64 00 00 13 40
- 212++AE68 17 80 3F C0
- 213++AE6C 55 40 FA A0      db 85,64,250,160,253,64,31,160,8,128,5,0,0,0,0,0
- 213++AE70 FD 40 1F A0
- 213++AE74 08 80 05 00
- 213++AE78 00 00 00 00
- 214++AE7C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,8,208,5,224,15,240
- 214++AE80 00 00 00 00
- 214++AE84 00 00 08 D0
- 214++AE88 05 E0 0F F0
- 215++AE8C 16 B0 3D 50      db 22,176,61,80,62,168,7,80,2,168,2,84,0,40,0,20
- 215++AE90 3E A8 07 50
- 215++AE94 02 A8 02 54
- 215++AE98 00 28 00 14
- 216++AE9C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,2,52,1,120,3,252
- 216++AEA0 00 00 00 00
- 216++AEA4 00 00 02 34
- 216++AEA8 01 78 03 FC
- 217++AEAC 05 54 0F AA      db 5,84,15,170,15,212,1,250,0,136,1,4,0,0,0,0
- 217++AEB0 0F D4 01 FA
- 217++AEB4 00 88 01 04
- 217++AEB8 00 00 00 00
- 218++AEBC 00 03 00 0A      db 0,3,0,10,0,21,0,10,0,21,0,171,0,86,0,235
- 218++AEC0 00 15 00 0A
- 218++AEC4 00 15 00 AB
- 218++AEC8 00 56 00 EB
- 219++AECC 01 55 03 EB      db 1,85,3,235,3,255,0,126,0,34,0,34,0,0,0,0
- 219++AED0 03 FF 00 7E
- 219++AED4 00 22 00 22
- 219++AED8 00 00 00 00
- 220++AEDC              MaialeSpriteRight: ; This guardian (page 182, sprites 0-7) appears in Under the MegaTree, The Hall, Tree Top and Emergency Generator.
- 221++AEDC 80 00 50 00      db 128,0,80,0,168,0,80,0,168,0,213,0,106,0,215,0
- 221++AEE0 A8 00 50 00
- 221++AEE4 A8 00 D5 00
- 221++AEE8 6A 00 D7 00
- 222++AEEC AA 80 D7 C0      db 170,128,215,192,255,192,126,0,68,0,68,0,0,0,0,0
- 222++AEF0 FF C0 7E 00
- 222++AEF4 44 00 44 00
- 222++AEF8 00 00 00 00
- 223++AEFC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,44,64,30,128,63,192
- 223++AF00 00 00 00 00
- 223++AF04 00 00 2C 40
- 223++AF08 1E 80 3F C0
- 224++AF0C 2A A0 55 F0      db 42,160,85,240,43,240,95,128,17,0,32,128,0,0,0,0
- 224++AF10 2B F0 5F 80
- 224++AF14 11 00 20 80
- 224++AF18 00 00 00 00
- 225++AF1C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,11,16,7,160,15,240
- 225++AF20 00 00 00 00
- 225++AF24 00 00 0B 10
- 225++AF28 07 A0 0F F0
- 226++AF2C 0D 68 0A BC      db 13,104,10,188,21,124,10,224,21,64,42,64,20,0,40,0
- 226++AF30 15 7C 0A E0
- 226++AF34 15 40 2A 40
- 226++AF38 14 00 28 00
- 227++AF3C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,2,200,1,232,3,252
- 227++AF40 00 00 00 00
- 227++AF44 00 00 02 C8
- 227++AF48 01 E8 03 FC
- 228++AF4C 02 AA 05 5F      db 2,170,5,95,2,191,5,248,1,16,0,160,0,0,0,0
- 228++AF50 02 BF 05 F8
- 228++AF54 01 10 00 A0
- 228++AF58 00 00 00 00
- 229++AF5C
- 230++AF5C
- 231++AF5C              CanguroSpriteLeft: ; This guardian (page 184, sprites 0-7) appears in Under the MegaTree, On the Roof, Ballroom West and Tree Root.
- 232++AF5C 00 00 06 00      db 0,0,6,0,8,0,56,0,80,0,240,0,248,0,60,0
- 232++AF60 08 00 38 00
- 232++AF64 50 00 F0 00
- 232++AF68 F8 00 3C 00
- 233++AF6C 3E 00 7E 00      db 62,0,126,0,159,0,31,0,31,192,14,192,24,0,96,0
- 233++AF70 9F 00 1F 00
- 233++AF74 1F C0 0E C0
- 233++AF78 18 00 60 00
- 234++AF7C 00 00 00 00      db 0,0,0,0,15,0,20,128,60,0,14,0,63,0,15,128
- 234++AF80 0F 00 14 80
- 234++AF84 3C 00 0E 00
- 234++AF88 3F 00 0F 80
- 235++AF8C 1F 80 2F C0      db 31,128,47,192,15,192,7,240,3,176,1,0,2,0,4,0
- 235++AF90 0F C0 07 F0
- 235++AF94 03 B0 01 00
- 235++AF98 02 00 04 00
- 236++AF9C 00 00 00 60      db 0,0,0,96,0,128,3,128,13,0,7,0,3,128,7,192
- 236++AFA0 00 80 03 80
- 236++AFA4 0D 00 07 00
- 236++AFA8 03 80 07 C0
- 237++AFAC 0B E0 07 E0      db 11,224,7,224,9,240,1,240,1,252,0,236,1,128,6,0
- 237++AFB0 09 F0 01 F0
- 237++AFB4 01 FC 00 EC
- 237++AFB8 01 80 06 00
- 238++AFBC 00 00 00 00      db 0,0,0,0,0,4,0,8,0,112,0,160,1,224,0,112
- 238++AFC0 00 04 00 08
- 238++AFC4 00 70 00 A0
- 238++AFC8 01 E0 00 70
- 239++AFCC 01 F8 00 78      db 1,248,0,120,1,252,0,124,0,124,0,127,0,59,0,240
- 239++AFD0 01 FC 00 7C
- 239++AFD4 00 7C 00 7F
- 239++AFD8 00 3B 00 F0
- 240++AFDC 04 00 04 00      db 4,0,4,0,12,0,12,0,22,0,30,0,62,0,108,0
- 240++AFE0 0C 00 0C 00
- 240++AFE4 16 00 1E 00
- 240++AFE8 3E 00 6C 00
- 241++AFEC 9E 00 3F 00      db 158,0,63,0,63,0,63,0,127,0,86,0,28,0,6,0
- 241++AFF0 3F 00 3F 00
- 241++AFF4 7F 00 56 00
- 241++AFF8 1C 00 06 00
- 242++AFFC 04 80 08 40      db 4,128,8,64,19,32,19,32,23,160,19,32,31,224,27,96
- 242++B000 13 20 13 20
- 242++B004 17 A0 13 20
- 242++B008 1F E0 1B 60
- 243++B00C 27 90 0F C0      db 39,144,15,192,15,192,15,192,15,192,29,128,3,128,1,0
- 243++B010 0F C0 0F C0
- 243++B014 0F C0 1D 80
- 243++B018 03 80 01 00
- 244++B01C 00 80 00 80      db 0,128,0,128,0,192,0,192,1,160,1,224,1,240,0,216
- 244++B020 00 C0 00 C0
- 244++B024 01 A0 01 E0
- 244++B028 01 F0 00 D8
- 245++B02C 01 E4 03 F0      db 1,228,3,240,3,240,3,240,3,248,1,168,0,224,1,128
- 245++B030 03 F0 03 F0
- 245++B034 03 F8 01 A8
- 245++B038 00 E0 01 80
- 246++B03C 00 48 00 84      db 0,72,0,132,1,50,1,2,1,122,1,122,1,254,1,182
- 246++B040 01 32 01 02
- 246++B044 01 7A 01 7A
- 246++B048 01 FE 01 B6
- 247++B04C 02 79 00 FC      db 2,121,0,252,0,252,0,252,0,252,0,110,0,112,0,32
- 247++B050 00 FC 00 FC
- 247++B054 00 FC 00 6E
- 247++B058 00 70 00 20
- 248++B05C
- 249++B05C              CanguroSpriteRight:
- 250++B05C 00 00 00 60      db 0,0,0,96,0,16,0,28,0,10,0,15,0,31,0,60
- 250++B060 00 10 00 1C
- 250++B064 00 0A 00 0F
- 250++B068 00 1F 00 3C
- 251++B06C 00 7C 00 7E      db 0,124,0,126,0,249,0,248,3,248,3,112,0,24,0,6
- 251++B070 00 F9 00 F8
- 251++B074 03 F8 03 70
- 251++B078 00 18 00 06
- 252++B07C 00 00 00 00      db 0,0,0,0,0,240,1,40,0,60,0,112,0,252,1,240
- 252++B080 00 F0 01 28
- 252++B084 00 3C 00 70
- 252++B088 00 FC 01 F0
- 253++B08C 01 F8 03 F4      db 1,248,3,244,3,240,15,224,13,192,0,128,0,64,0,32
- 253++B090 03 F0 0F E0
- 253++B094 0D C0 00 80
- 253++B098 00 40 00 20
- 254++B09C 00 00 06 00      db 0,0,6,0,1,0,1,192,0,176,0,224,1,192,3,224
- 254++B0A0 01 00 01 C0
- 254++B0A4 00 B0 00 E0
- 254++B0A8 01 C0 03 E0
- 255++B0AC 07 D0 07 E0      db 7,208,7,224,15,144,15,128,63,128,55,0,1,128,0,96
- 255++B0B0 0F 90 0F 80
- 255++B0B4 3F 80 37 00
- 255++B0B8 01 80 00 60
- 256++B0BC 00 00 00 00      db 0,0,0,0,32,0,16,0,14,0,5,0,7,128,14,0
- 256++B0C0 20 00 10 00
- 256++B0C4 0E 00 05 00
- 256++B0C8 07 80 0E 00
- 257++B0CC 1F 80 1E 00      db 31,128,30,0,63,128,62,0,62,0,254,0,220,0,15,0
- 257++B0D0 3F 80 3E 00
- 257++B0D4 3E 00 FE 00
- 257++B0D8 DC 00 0F 00
- 258++B0DC 00 20 00 20      db 0,32,0,32,0,48,0,48,0,104,0,120,0,124,0,54
- 258++B0E0 00 30 00 30
- 258++B0E4 00 68 00 78
- 258++B0E8 00 7C 00 36
- 259++B0EC 00 79 00 FC      db 0,121,0,252,0,252,0,252,0,254,0,106,0,56,0,96
- 259++B0F0 00 FC 00 FC
- 259++B0F4 00 FE 00 6A
- 259++B0F8 00 38 00 60
- 260++B0FC 01 20 02 10      db 1,32,2,16,4,200,4,200,5,232,4,200,7,248,6,216
- 260++B100 04 C8 04 C8
- 260++B104 05 E8 04 C8
- 260++B108 07 F8 06 D8
- 261++B10C 09 E4 03 F0      db 9,228,3,240,3,240,3,240,3,240,1,184,1,192,0,128
- 261++B110 03 F0 03 F0
- 261++B114 03 F0 01 B8
- 261++B118 01 C0 00 80
- 262++B11C 01 00 01 00      db 1,0,1,0,3,0,3,0,5,128,7,128,15,128,27,0
- 262++B120 03 00 03 00
- 262++B124 05 80 07 80
- 262++B128 0F 80 1B 00
- 263++B12C 27 80 0F C0      db 39,128,15,192,15,192,15,192,31,192,21,128,7,0,1,128
- 263++B130 0F C0 0F C0
- 263++B134 1F C0 15 80
- 263++B138 07 00 01 80
- 264++B13C 12 00 21 00      db 18,0,33,0,76,128,64,128,94,128,94,128,127,128,109,128
- 264++B140 4C 80 40 80
- 264++B144 5E 80 5E 80
- 264++B148 7F 80 6D 80
- 265++B14C 9E 40 3F 00      db 158,64,63,0,63,0,63,0,63,0,118,0,14,0,4,0
- 265++B150 3F 00 3F 00
- 265++B154 3F 00 76 00
- 265++B158 0E 00 04 00
- 266++B15C
- 267++B15C              FioreSprite:
- 268++B15C 04 00 2A 80      db 4,0,42,128,85,64,43,128,68,64,175,160,95,64,32,128
- 268++B160 55 40 2B 80
- 268++B164 44 40 AF A0
- 268++B168 5F 40 20 80
- 269++B16C 55 40 2A 80      db 85,64,42,128,4,0,4,0,8,0,62,0,65,0,129,0
- 269++B170 04 00 04 00
- 269++B174 08 00 3E 00
- 269++B178 41 00 81 00
- 270++B17C 02 00 15 40      db 2,0,21,64,42,160,21,192,34,32,95,80,42,160,16,64
- 270++B180 2A A0 15 C0
- 270++B184 22 20 5F 50
- 270++B188 2A A0 10 40
- 271++B18C 2A A0 15 40      db 42,160,21,64,2,0,2,0,14,0,17,128,32,64,0,0
- 271++B190 02 00 02 00
- 271++B194 0E 00 11 80
- 271++B198 20 40 00 00
- 272++B19C 00 40 02 A8      db 0,64,2,168,5,84,3,168,4,68,11,234,5,244,2,8
- 272++B1A0 05 54 03 A8
- 272++B1A4 04 44 0B EA
- 272++B1A8 05 F4 02 08
- 273++B1AC 05 54 02 A8      db 5,84,2,168,0,64,0,64,0,112,1,136,2,4,0,0
- 273++B1B0 00 40 00 40
- 273++B1B4 00 70 01 88
- 273++B1B8 02 04 00 00
- 274++B1BC 00 20 01 54      db 0,32,1,84,2,170,1,212,2,34,5,125,2,250,1,84
- 274++B1C0 02 AA 01 D4
- 274++B1C4 02 22 05 7D
- 274++B1C8 02 FA 01 54
- 275++B1CC 02 AA 01 54      db 2,170,1,84,0,32,0,32,0,16,0,124,0,130,0,129
- 275++B1D0 00 20 00 20
- 275++B1D4 00 10 00 7C
- 275++B1D8 00 82 00 81
- 276++B1DC
- 277++B1DC              FacciaPallaSprite: ; This guardian (page 178, sprites 4-7) appears in On a Branch Over the Drive, Orangery, Dr Jones will never believe this, Under the Drive, Nomen Luni and Back Stairway.
- 278++B1DC 03 C0 0E F0      db 3,192,14,240,29,248,62,252,83,206,101,166,164,39,113,143
- 278++B1E0 1D F8 3E FC
- 278++B1E4 53 CE 65 A6
- 278++B1E8 A4 27 71 8F
- 279++B1EC BF F7 55 EF      db 191,247,85,239,110,118,83,202,56,28,22,120,11,240,2,192
- 279++B1F0 6E 76 53 CA
- 279++B1F4 38 1C 16 78
- 279++B1F8 0B F0 02 C0
- 280++B1FC 03 C0 0D F0      db 3,192,13,240,26,248,63,252,81,140,100,38,197,167,179,207
- 280++B200 1A F8 3F FC
- 280++B204 51 8C 64 26
- 280++B208 C5 A7 B3 CF
- 281++B20C 5D BB AA 77      db 93,187,170,119,95,250,114,78,56,28,28,56,11,240,2,192
- 281++B210 5F FA 72 4E
- 281++B214 38 1C 1C 38
- 281++B218 0B F0 02 C0
- 282++B21C 03 C0 0B F0      db 3,192,11,240,21,120,63,252,80,12,101,166,199,231,241,143
- 282++B220 15 78 3F FC
- 282++B224 50 0C 65 A6
- 282++B228 C7 E7 F1 8F
- 283++B22C BE 7F DD F7      db 190,127,221,247,44,58,90,94,44,60,22,120,11,240,3,192
- 283++B230 2C 3A 5A 5E
- 283++B234 2C 3C 16 78
- 283++B238 0B F0 03 C0
- 284++B23C 03 C0 0D F0      db 3,192,13,240,26,248,63,252,81,140,100,38,197,167,179,207
- 284++B240 1A F8 3F FC
- 284++B244 51 8C 64 26
- 284++B248 C5 A7 B3 CF
- 285++B24C 5D BB AA 77      db 93,187,170,119,95,250,114,78,56,28,28,56,11,240,2,192
- 285++B250 5F FA 72 4E
- 285++B254 38 1C 1C 38
- 285++B258 0B F0 02 C0
- 286++B25C
- 287++B25C              CandelabroSprite: ;This guardian (page 176, sprites 6-7) appears in The Hall and West  Wing.
- 288++B25C 01 80 00 00      db 1,128,0,0,1,128,69,145,1,128,137,162,69,145,1,128
- 288++B260 01 80 45 91
- 288++B264 01 80 89 A2
- 288++B268 45 91 01 80
- 289++B26C CD B3 CD B3      db 205,179,205,179,205,179,205,179,35,196,18,72,13,176,0,0
- 289++B270 CD B3 CD B3
- 289++B274 23 C4 12 48
- 289++B278 0D B0 00 00
- 290++B27C 01 80 00 00      db 1,128,0,0,1,128,137,162,1,128,69,145,137,162,1,128
- 290++B280 01 80 89 A2
- 290++B284 01 80 45 91
- 290++B288 89 A2 01 80
- 291++B28C CD B3 CD B3      db 205,179,205,179,205,179,205,179,35,196,18,72,13,176,0,0
- 291++B290 CD B3 CD B3
- 291++B294 23 C4 12 48
- 291++B298 0D B0 00 00
- 292++B29C
- 293++B29C              FrecciaSpriteRight:
- 294++B29C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 294++B2A0 00 00 00 00
- 294++B2A4 00 00 00 00
- 294++B2A8 01 00 01 80
- 294++B2AC 01 00 00 00
- 294++B2B0 00 00 00 00
- 294++B2B4 00 00 00 00
- 294++B2B8 00 00 00 00
- 295++B2BC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 295++B2C0 00 00 00 00
- 295++B2C4 00 00 00 00
- 295++B2C8 01 00 01 80
- 295++B2CC 01 00 00 00
- 295++B2D0 00 00 00 00
- 295++B2D4 00 00 00 00
- 295++B2D8 00 00 00 00
- 296++B2DC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 296++B2E0 00 00 00 00
- 296++B2E4 00 00 00 00
- 296++B2E8 01 00 01 80
- 296++B2EC 01 00 00 00
- 296++B2F0 00 00 00 00
- 296++B2F4 00 00 00 00
- 296++B2F8 00 00 00 00
- 297++B2FC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 297++B300 00 00 00 00
- 297++B304 00 00 00 00
- 297++B308 01 00 01 80
- 297++B30C 01 00 00 00
- 297++B310 00 00 00 00
- 297++B314 00 00 00 00
- 297++B318 00 00 00 00
- 298++B31C
- 299++B31C              FrecciaSpriteLeft:
- 300++B31C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 300++B320 00 00 00 00
- 300++B324 00 00 00 00
- 300++B328 00 80 01 80
- 300++B32C 00 80 00 00
- 300++B330 00 00 00 00
- 300++B334 00 00 00 00
- 300++B338 00 00 00 00
- 301++B33C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 301++B340 00 00 00 00
- 301++B344 00 00 00 00
- 301++B348 00 80 01 80
- 301++B34C 00 80 00 00
- 301++B350 00 00 00 00
- 301++B354 00 00 00 00
- 301++B358 00 00 00 00
- 302++B35C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 302++B360 00 00 00 00
- 302++B364 00 00 00 00
- 302++B368 00 80 01 80
- 302++B36C 00 80 00 00
- 302++B370 00 00 00 00
- 302++B374 00 00 00 00
- 302++B378 00 00 00 00
- 303++B37C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 303++B380 00 00 00 00
- 303++B384 00 00 00 00
- 303++B388 00 80 01 80
- 303++B38C 00 80 00 00
- 303++B390 00 00 00 00
- 303++B394 00 00 00 00
- 303++B398 00 00 00 00
- 304++B39C
- 305++B39C              ;    FrecciaSpriteRight:
- 306++B39C              ;    ; Frame 0
- 307++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 308++B39C              ;    ; Frame 1
- 309++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 310++B39C              ;    ; Frame 2
- 311++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
- 312++B39C              ;    ; Frame 3
- 313++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0;
- 314++B39C
- 315++B39C              ;FrecciaSpriteLeft:
- 316++B39C              ;    ; Frame 0
- 317++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
- 318++B39C              ;    ; Frame 1
- 319++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
- 320++B39C              ;    ; Frame 2
- 321++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
- 322++B39C              ;    ; Frame 3
- 323++B39C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
- 324++B39C
- 325++B39C              TroncheseSprite: ;This guardian (page 173, sprites 0-3) appears in On a Branch Over the Drive, Conservatory Roof and Tool  Shed.
- 326++B39C 0C 00 0C 00      db 12,0,12,0,12,0,12,0,12,0,30,0,18,0,51,0
- 326++B3A0 0C 00 0C 00
- 326++B3A4 0C 00 1E 00
- 326++B3A8 12 00 33 00
- 327++B3AC 3F 00 73 80      db 63,0,115,128,97,128,97,128,192,192,192,192,128,64,128,64
- 327++B3B0 61 80 61 80
- 327++B3B4 C0 C0 C0 C0
- 327++B3B8 80 40 80 40
- 328++B3BC 08 40 08 40      db 8,64,8,64,12,192,4,128,7,128,7,128,12,192,28,224
- 328++B3C0 0C C0 04 80
- 328++B3C4 07 80 07 80
- 328++B3C8 0C C0 1C E0
- 329++B3CC 3B 70 30 30      db 59,112,48,48,96,24,96,24,64,8,192,12,128,4,128,4
- 329++B3D0 60 18 60 18
- 329++B3D4 40 08 C0 0C
- 329++B3D8 80 04 80 04
- 330++B3DC 02 10 02 10      db 2,16,2,16,3,48,1,32,1,224,1,224,3,48,7,56
- 330++B3E0 03 30 01 20
- 330++B3E4 01 E0 01 E0
- 330++B3E8 03 30 07 38
- 331++B3EC 0E DC 0C 0C      db 14,220,12,12,24,6,24,6,16,2,48,3,32,1,32,1
- 331++B3F0 18 06 18 06
- 331++B3F4 10 02 30 03
- 331++B3F8 20 01 20 01
- 332++B3FC 00 30 00 30      db 0,48,0,48,0,48,0,48,0,48,0,120,0,72,0,204
- 332++B400 00 30 00 30
- 332++B404 00 30 00 78
- 332++B408 00 48 00 CC
- 333++B40C 00 FC 01 CE      db 0,252,1,206,1,134,1,134,3,3,3,3,2,1,2,1
- 333++B410 01 86 01 86
- 333++B414 03 03 03 03
- 333++B418 02 01 02 01
- 334++B41C
- 335++B41C              PeriscopioSprite: ;: This guardian (page 177, sprites 0-7) is not used.
- 336++B41C 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
- 336++B420 16 00 16 00
- 336++B424 16 00 16 00
- 336++B428 16 00 16 00
- 337++B42C FF C0 00 00      db 255,192,0,0,82,128,192,192,51,0,179,64,8,0,45,0
- 337++B430 52 80 C0 C0
- 337++B434 33 00 B3 40
- 337++B438 08 00 2D 00
- 338++B43C 05 80 05 80      db 5,128,5,128,5,128,5,128,5,128,5,128,5,128,5,128
- 338++B440 05 80 05 80
- 338++B444 05 80 05 80
- 338++B448 05 80 05 80
- 339++B44C 3F F0 00 00      db 63,240,0,0,13,32,36,0,12,208,12,240,40,0,13,32
- 339++B450 0D 20 24 00
- 339++B454 0C D0 0C F0
- 339++B458 28 00 0D 20
- 340++B45C 01 60 01 60      db 1,96,1,96,1,96,1,96,1,96,1,96,1,96,1,96
- 340++B460 01 60 01 60
- 340++B464 01 60 01 60
- 340++B468 01 60 01 60
- 341++B46C 0F FC 00 00      db 15,252,0,0,2,208,0,64,11,52,3,48,12,12,5,40
- 341++B470 02 D0 00 40
- 341++B474 0B 34 03 30
- 341++B478 0C 0C 05 28
- 342++B47C 00 58 00 58      db 0,88,0,88,0,88,0,88,0,88,0,88,0,88,0,88
- 342++B480 00 58 00 58
- 342++B484 00 58 00 58
- 342++B488 00 58 00 58
- 343++B48C 03 FF 00 00      db 3,255,0,0,1,44,0,5,3,204,2,204,0,9,1,44
- 343++B490 01 2C 00 05
- 343++B494 03 CC 02 CC
- 343++B498 00 09 01 2C
- 344++B49C 00 40 01 80      db 0,64,1,128,2,64,5,192,11,192,11,192,23,192,23,192
- 344++B4A0 02 40 05 C0
- 344++B4A4 0B C0 0B C0
- 344++B4A8 17 C0 17 C0
- 345++B4AC 16 40 16 00      db 22,64,22,0,22,0,22,0,22,0,22,0,22,0,22,0
- 345++B4B0 16 00 16 00
- 345++B4B4 16 00 16 00
- 345++B4B8 16 00 16 00
- 346++B4BC 03 00 0F C0      db 3,0,15,192,8,64,19,32,19,32,8,64,15,192,7,128
- 346++B4C0 08 40 13 20
- 346++B4C4 13 20 08 40
- 346++B4C8 0F C0 07 80
- 347++B4CC 05 80 05 80      db 5,128,5,128,5,128,5,128,5,128,5,128,5,128,5,128
- 347++B4D0 05 80 05 80
- 347++B4D4 05 80 05 80
- 347++B4D8 05 80 05 80
- 348++B4DC 08 00 0E 00      db 8,0,14,0,11,0,11,128,11,192,11,192,11,224,15,224
- 348++B4E0 0B 00 0B 80
- 348++B4E4 0B C0 0B C0
- 348++B4E8 0B E0 0F E0
- 349++B4EC 09 60 01 60      db 9,96,1,96,1,96,1,96,1,96,1,96,1,96,1,96
- 349++B4F0 01 60 01 60
- 349++B4F4 01 60 01 60
- 349++B4F8 01 60 01 60
- 350++B4FC 00 30 00 DC      db 0,48,0,220,0,188,1,126,1,126,0,188,0,188,0,88
- 350++B500 00 BC 01 7E
- 350++B504 01 7E 00 BC
- 350++B508 00 BC 00 58
- 351++B50C 00 58 00 58      db 0,88,0,88,0,88,0,88,0,88,0,88,0,88,0,88
- 351++B510 00 58 00 58
- 351++B514 00 58 00 58
- 351++B518 00 58 00 58
- 352++B51C
- 353++B51C              NonninoSprite: ; This guardian (page 191, sprites 6-7) appears in Rescue Esmerelda and Above the West Bedroom.
- 354++B51C 00 04 07 06      db 0,4,7,6,47,164,95,212,48,100,66,20,50,96,31,196
- 354++B520 2F A4 5F D4
- 354++B524 30 64 42 14
- 354++B528 32 60 1F C4
- 355++B52C 08 82 07 2C      db 8,130,7,44,21,80,42,164,85,68,170,132,69,0,12,192
- 355++B530 15 50 2A A4
- 355++B534 55 44 AA 84
- 355++B538 45 00 0C C0
- 356++B53C 00 00 07 00      db 0,0,7,0,47,164,80,86,34,36,82,84,63,228,23,68
- 356++B540 2F A4 50 56
- 356++B544 22 24 52 54
- 356++B548 3F E4 17 44
- 357++B54C 08 80 07 04      db 8,128,7,4,21,82,42,172,85,64,170,132,69,4,25,132
- 357++B550 15 52 2A AC
- 357++B554 55 40 AA 84
- 357++B558 45 04 19 84
- 358++B55C
- 359++B55C              ParruccaSprite: ; This guardian (page 176, sprites 4-5) appears in Rescue Esmerelda.
- 360++B55C 07 C0 08 20      db 7,192,8,32,10,160,8,32,11,160,16,16,37,72,10,160
- 360++B560 0A A0 08 20
- 360++B564 0B A0 10 10
- 360++B568 25 48 0A A0
- 361++B56C 3D 78 46 C4      db 61,120,70,196,7,192,2,128,5,64,15,224,20,128,8,192
- 361++B570 07 C0 02 80
- 361++B574 05 40 0F E0
- 361++B578 14 80 08 C0
- 362++B57C 07 C0 08 20      db 7,192,8,32,10,160,8,32,57,56,0,0,5,64,10,160
- 362++B580 0A A0 08 20
- 362++B584 39 38 00 00
- 362++B588 05 40 0A A0
- 363++B58C 1D 70 16 D0      db 29,112,22,208,23,208,10,160,5,64,15,224,2,80,6,32
- 363++B590 17 D0 0A A0
- 363++B594 05 40 0F E0
- 363++B598 02 50 06 20
- 364++B59C
- 365++B59C              FrateSprite:
- 366++B59C 0E 00 15 00      db 14,0,21,0,42,128,23,0,255,0,22,0,12,0,31,128
- 366++B5A0 2A 80 17 00
- 366++B5A4 FF 00 16 00
- 366++B5A8 0C 00 1F 80
- 367++B5AC 3F 80 7F 00      db 63,128,127,0,42,0,127,0,111,0,127,0,24,0,56,0
- 367++B5B0 2A 00 7F 00
- 367++B5B4 6F 00 7F 00
- 367++B5B8 18 00 38 00
- 368++B5BC 03 80 05 40      db 3,128,5,64,10,160,5,192,127,192,5,128,3,0,7,224
- 368++B5C0 0A A0 05 C0
- 368++B5C4 7F C0 05 80
- 368++B5C8 03 00 07 E0
- 369++B5CC 0F E0 1F C0      db 15,224,31,192,10,128,31,192,27,192,31,192,24,128,56,0
- 369++B5D0 0A 80 1F C0
- 369++B5D4 1B C0 1F C0
- 369++B5D8 18 80 38 00
- 370++B5DC 00 E0 01 50      db 0,224,1,80,2,168,1,112,15,240,1,96,0,192,1,248
- 370++B5E0 02 A8 01 70
- 370++B5E4 0F F0 01 60
- 370++B5E8 00 C0 01 F8
- 371++B5EC 03 F8 07 F0      db 3,248,7,240,2,160,7,240,6,240,7,240,6,48,0,96
- 371++B5F0 02 A0 07 F0
- 371++B5F4 06 F0 07 F0
- 371++B5F8 06 30 00 60
- 372++B5FC 00 38 00 54      db 0,56,0,84,0,170,0,92,1,252,0,88,0,48,0,126
- 372++B600 00 AA 00 5C
- 372++B604 01 FC 00 58
- 372++B608 00 30 00 7E
- 373++B60C 00 FE 01 FC      db 0,254,1,252,0,168,1,252,1,188,1,252,1,24,0,56
- 373++B610 00 A8 01 FC
- 373++B614 01 BC 01 FC
- 373++B618 01 18 00 38
- 374++B61C 1C 00 2A 00      db 28,0,42,0,85,0,58,0,63,128,26,0,12,0,126,0
- 374++B620 55 00 3A 00
- 374++B624 3F 80 1A 00
- 374++B628 0C 00 7E 00
- 375++B62C 7F 00 3F 80      db 127,0,63,128,21,0,63,128,61,128,63,128,24,128,28,0
- 375++B630 15 00 3F 80
- 375++B634 3D 80 3F 80
- 375++B638 18 80 1C 00
- 376++B63C 07 00 0A 80      db 7,0,10,128,21,64,14,128,15,240,6,128,3,0,31,128
- 376++B640 15 40 0E 80
- 376++B644 0F F0 06 80
- 376++B648 03 00 1F 80
- 377++B64C 1F C0 0F E0      db 31,192,15,224,5,64,15,224,15,96,15,224,12,96,6,0
- 377++B650 05 40 0F E0
- 377++B654 0F 60 0F E0
- 377++B658 0C 60 06 00
- 378++B65C 01 C0 02 A0      db 1,192,2,160,5,80,3,160,3,254,1,160,0,192,7,224
- 378++B660 05 50 03 A0
- 378++B664 03 FE 01 A0
- 378++B668 00 C0 07 E0
- 379++B66C 07 F0 03 F8      db 7,240,3,248,1,80,3,248,3,216,3,248,1,24,0,28
- 379++B670 01 50 03 F8
- 379++B674 03 D8 03 F8
- 379++B678 01 18 00 1C
- 380++B67C 00 70 00 A8      db 0,112,0,168,1,84,0,232,0,255,0,104,0,48,1,248
- 380++B680 01 54 00 E8
- 380++B684 00 FF 00 68
- 380++B688 00 30 01 F8
- 381++B68C 01 FC 00 FE      db 1,252,0,254,0,84,0,254,0,246,0,254,0,24,0,28
- 381++B690 00 54 00 FE
- 381++B694 00 F6 00 FE
- 381++B698 00 18 00 1C
- 382++B69C
- 383++B69C              FaceHellHR:
- 384++B69C 15 03 2A BE      db 21,3,42,190,21,94,74,168,53,92,138,174,109,92,153,249
- 384++B6A0 15 5E 4A A8
- 384++B6A4 35 5C 8A AE
- 384++B6A8 6D 5C 99 F9
- 385++B6AC 6E BF DD 63      db 110,191,221,99,46,73,89,129,4,130,43,198,18,252,12,253
- 385++B6B0 2E 49 59 81
- 385++B6B4 04 82 2B C6
- 385++B6B8 12 FC 0C FD
- 386++B6BC              FaceHellHL:
- 387++B6BC 40 A8 FD 54      db 64,168,253,84,122,168,21,82,58,172,117,81,58,182,159,153
- 387++B6C0 7A A8 15 52
- 387++B6C4 3A AC 75 51
- 387++B6C8 3A B6 9F 99
- 388++B6CC FD 76 C6 BB      db 253,118,198,187,146,116,129,154,65,32,99,212,63,72,191,48
- 388++B6D0 92 74 81 9A
- 388++B6D4 41 20 63 D4
- 388++B6D8 3F 48 BF 30
- 389++B6DC              FaceHellLR:
- 390++B6DC FD BF BF EF      db 253,191,191,239,234,215,170,69,104,212,72,132,64,4,64,1
- 390++B6E0 EA D7 AA 45
- 390++B6E4 68 D4 48 84
- 390++B6E8 40 04 40 01
- 391++B6EC 50 00 12 0A      db 80,0,18,10,64,12,42,34,20,168,32,132,20,40,5,32
- 391++B6F0 40 0C 2A 22
- 391++B6F4 14 A8 20 84
- 391++B6F8 14 28 05 20
- 392++B6FC              FaceHellLL:
- 393++B6FC FD BF FF FB      db 253,191,255,251,172,215,170,209,42,84,130,68,66,1,8,4
- 393++B700 AC D7 AA D1
- 393++B704 2A 54 82 44
- 393++B708 42 01 08 04
- 394++B70C 4A 10 22 82      db 74,16,34,130,8,168,20,4,10,144,1,64,0,0,0,0
- 394++B710 08 A8 14 04
- 394++B714 0A 90 01 40
- 394++B718 00 00 00 00
- 395++B71C
- 396++B71C              PinzaGiaccioSprite: ; This guardian (page 174, sprites 0-3) appears in To the Kitchens    Main Stairway, Halfway up the East Wall, Conservatory Roof and The Bow.
- 397++B71C 7E 00 99 00      db 126,0,153,0,255,0,129,0,126,0,24,0,36,0,36,0
- 397++B720 FF 00 81 00
- 397++B724 7E 00 18 00
- 397++B728 24 00 24 00
- 398++B72C 42 00 42 00      db 66,0,66,0,129,0,231,0,165,0,195,0,165,0,231,0
- 398++B730 81 00 E7 00
- 398++B734 A5 00 C3 00
- 398++B738 A5 00 E7 00
- 399++B73C 00 00 1F 80      db 0,0,31,128,38,64,57,192,48,192,31,128,9,0,16,128
- 399++B740 26 40 39 C0
- 399++B744 30 C0 1F 80
- 399++B748 09 00 10 80
- 400++B74C 20 40 40 20      db 32,64,64,32,128,16,224,112,160,80,192,48,160,80,224,112
- 400++B750 80 10 E0 70
- 400++B754 A0 50 C0 30
- 400++B758 A0 50 E0 70
- 401++B75C 00 00 00 00      db 0,0,0,0,0,0,7,224,9,144,14,112,14,112,6,96
- 401++B760 00 00 07 E0
- 401++B764 09 90 0E 70
- 401++B768 0E 70 06 60
- 402++B76C 1B D8 60 06      db 27,216,96,6,128,1,224,7,160,5,192,3,160,5,224,7
- 402++B770 80 01 E0 07
- 402++B774 A0 05 C0 03
- 402++B778 A0 05 E0 07
- 403++B77C 00 00 01 F8      db 0,0,1,248,2,100,3,156,3,12,1,248,0,144,1,8
- 403++B780 02 64 03 9C
- 403++B784 03 0C 01 F8
- 403++B788 00 90 01 08
- 404++B78C 02 04 04 02      db 2,4,4,2,8,1,14,7,10,5,12,3,10,5,14,7
- 404++B790 08 01 0E 07
- 404++B794 0A 05 0C 03
- 404++B798 0A 05 0E 07
- 405++B79C
- 406++B79C              RuotaSprite: ;The following entity definition (92) is used in To the Kitchens    Main Stairway and Back Stairway.
- 407++B79C 76 00 00 00      db 118,0,0,0,110,0,118,0,110,0,0,0,118,0,110,0
- 407++B7A0 6E 00 76 00
- 407++B7A4 6E 00 00 00
- 407++B7A8 76 00 6E 00
- 408++B7AC 00 00 76 00      db 0,0,118,0,0,0,0,0,110,0,118,0,0,0,110,0
- 408++B7B0 00 00 00 00
- 408++B7B4 6E 00 76 00
- 408++B7B8 00 00 6E 00
- 409++B7BC 1D 80 2A 00      db 29,128,42,0,39,96,81,176,75,208,144,128,170,232,148,184
- 409++B7C0 27 60 51 B0
- 409++B7C4 4B D0 90 80
- 409++B7C8 AA E8 94 B8
- 410++B7CC 91 80 AA D8      db 145,128,170,216,145,0,85,0,75,176,43,96,36,0,29,128
- 410++B7D0 91 00 55 00
- 410++B7D4 4B B0 2B 60
- 410++B7D8 24 00 1D 80
- 411++B7DC 03 C0 0C 30      db 3,192,12,48,16,152,50,20,104,130,64,42,181,17,200,69
- 411++B7E0 10 98 32 14
- 411++B7E4 68 82 40 2A
- 411++B7E8 B5 11 C8 45
- 412++B7EC A4 91 9A 05      db 164,145,154,5,72,66,85,10,40,84,18,136,13,112,3,192
- 412++B7F0 48 42 55 0A
- 412++B7F4 28 54 12 88
- 412++B7F8 0D 70 03 C0
- 413++B7FC 01 B8 00 54      db 1,184,0,84,6,228,13,138,11,210,1,9,23,85,29,41
- 413++B800 06 E4 0D 8A
- 413++B804 0B D2 01 09
- 413++B808 17 55 1D 29
- 414++B80C 01 89 1B 55      db 1,137,27,85,0,137,0,170,13,210,6,212,0,36,1,184
- 414++B810 00 89 00 AA
- 414++B814 0D D2 06 D4
- 414++B818 00 24 01 B8
- 415++B81C
- 416++B81C              SalieraSprite: ;This guardian (page 183, sprites 0-1) appears in The Kitchen and West of Kitchen.
- 417++B81C 0A A0 15 50      db 10,160,21,80,10,160,5,66,5,69,5,69,7,194,13,98
- 417++B820 0A A0 05 42
- 417++B824 05 45 05 45
- 417++B828 07 C2 0D 62
- 418++B82C 0F E3 3C 7F      db 15,227,60,127,123,191,239,227,174,226,71,194,206,192,192,224
- 418++B830 7B BF EF E3
- 418++B834 AE E2 47 C2
- 418++B838 CE C0 C0 E0
- 419++B83C C0 00 CA A0      db 192,0,202,160,213,80,202,160,69,64,69,66,167,197,205,101
- 419++B840 D5 50 CA A0
- 419++B844 45 40 45 42
- 419++B848 A7 C5 CD 65
- 420++B84C 6F E2 7C 7A      db 111,226,124,122,58,191,15,239,14,227,7,194,6,226,14,2
- 420++B850 3A BF 0F EF
- 420++B854 0E E3 07 C2
- 420++B858 06 E2 0E 02
- 421++B85C
- 422++B85C
- 423++B85C              GelatoSprite:
- 424++B85C 0C 00 36 80      db 12,0,54,128,127,64,126,128,253,0,254,128,255,128,255,0
- 424++B860 7F 40 7E 80
- 424++B864 FD 00 FE 80
- 424++B868 FF 80 FF 00
- 425++B86C 55 00 2A 00      db 85,0,42,0,20,0,42,0,20,0,8,0,20,0,8,0
- 425++B870 14 00 2A 00
- 425++B874 14 00 08 00
- 425++B878 14 00 08 00
- 426++B87C 03 00 0D A0      db 3,0,13,160,31,208,31,160,63,64,63,160,63,224,63,192
- 426++B880 1F D0 1F A0
- 426++B884 3F 40 3F A0
- 426++B888 3F E0 3F C0
- 427++B88C 35 40 2A 80      db 53,64,42,128,5,0,10,128,5,0,2,0,5,0,2,0
- 427++B890 05 00 0A 80
- 427++B894 05 00 02 00
- 427++B898 05 00 02 00
- 428++B89C 00 C0 03 68      db 0,192,3,104,7,244,7,232,15,208,15,232,15,248,15,240
- 428++B8A0 07 F4 07 E8
- 428++B8A4 0F D0 0F E8
- 428++B8A8 0F F8 0F F0
- 429++B8AC 05 50 0A A0      db 5,80,10,160,1,64,2,160,9,64,0,128,1,64,0,128
- 429++B8B0 01 40 02 A0
- 429++B8B4 09 40 00 80
- 429++B8B8 01 40 00 80
- 430++B8BC 00 30 00 DA      db 0,48,0,218,1,253,1,250,3,244,3,250,3,254,3,252
- 430++B8C0 01 FD 01 FA
- 430++B8C4 03 F4 03 FA
- 430++B8C8 03 FE 03 FC
- 431++B8CC 03 54 02 A8      db 3,84,2,168,0,80,0,168,0,80,0,32,0,80,0,32
- 431++B8D0 00 50 00 A8
- 431++B8D4 00 50 00 20
- 431++B8D8 00 50 00 20
- 432++B8DC
- 433++B8DC
- 434++B8DC              PinguinoSprite:
- 435++B8DC 18 00 3C 00      db 24,0,60,0,212,0,46,0,58,0,58,0,90,0,93,0
- 435++B8E0 D4 00 2E 00
- 435++B8E4 3A 00 3A 00
- 435++B8E8 5A 00 5D 00
- 436++B8EC 4F 00 43 00      db 79,0,67,0,33,128,34,0,30,0,20,0,19,0,60,0
- 436++B8F0 21 80 22 00
- 436++B8F4 1E 00 14 00
- 436++B8F8 13 00 3C 00
- 437++B8FC 06 00 0F 00      db 6,0,15,0,63,0,11,128,14,128,14,128,31,0,23,128
- 437++B900 3F 00 0B 80
- 437++B904 0E 80 0E 80
- 437++B908 1F 00 17 80
- 438++B90C 11 C0 10 60      db 17,192,16,96,8,64,8,128,7,128,2,0,2,0,7,0
- 438++B910 08 40 08 80
- 438++B914 07 80 02 00
- 438++B918 02 00 07 00
- 439++B91C 01 80 0B C0      db 1,128,11,192,5,64,10,224,3,160,3,160,5,160,5,208
- 439++B920 05 40 0A E0
- 439++B924 03 A0 03 A0
- 439++B928 05 A0 05 D0
- 440++B92C 04 F0 04 30      db 4,240,4,48,2,24,2,32,1,224,1,64,6,48,1,64
- 440++B930 02 18 02 20
- 440++B934 01 E0 01 40
- 440++B938 06 30 01 40
- 441++B93C 00 60 00 B0      db 0,96,0,176,3,80,0,184,0,232,0,232,1,104,1,116
- 441++B940 03 50 00 B8
- 441++B944 00 E8 00 E8
- 441++B948 01 68 01 74
- 442++B94C 01 3C 01 0C      db 1,60,1,12,0,134,0,136,0,120,0,37,0,34,0,116
- 442++B950 00 86 00 88
- 442++B954 00 78 00 25
- 442++B958 00 22 00 74
- 443++B95C 06 00 0D 00      db 6,0,13,0,10,192,29,0,23,0,23,0,22,128,46,128
- 443++B960 0A C0 1D 00
- 443++B964 17 00 17 00
- 443++B968 16 80 2E 80
- 444++B96C 3C 80 30 80      db 60,128,48,128,97,0,17,0,30,0,164,0,68,0,46,0
- 444++B970 61 00 11 00
- 444++B974 1E 00 A4 00
- 444++B978 44 00 2E 00
- 445++B97C 01 80 03 D0      db 1,128,3,208,2,160,7,80,5,192,5,192,5,160,11,160
- 445++B980 02 A0 07 50
- 445++B984 05 C0 05 C0
- 445++B988 05 A0 0B A0
- 446++B98C 0F 20 0C 20      db 15,32,12,32,24,64,4,64,7,128,2,128,12,96,2,128
- 446++B990 18 40 04 40
- 446++B994 07 80 02 80
- 446++B998 0C 60 02 80
- 447++B99C 00 60 00 F0      db 0,96,0,240,0,252,1,208,1,112,1,112,0,248,1,232
- 447++B9A0 00 FC 01 D0
- 447++B9A4 01 70 01 70
- 447++B9A8 00 F8 01 E8
- 448++B9AC 03 88 06 08      db 3,136,6,8,2,16,1,16,1,224,0,64,0,64,0,224
- 448++B9B0 02 10 01 10
- 448++B9B4 01 E0 00 40
- 448++B9B8 00 40 00 E0
- 449++B9BC 00 18 00 3C      db 0,24,0,60,0,43,0,116,0,92,0,92,0,90,0,186
- 449++B9C0 00 2B 00 74
- 449++B9C4 00 5C 00 5C
- 449++B9C8 00 5A 00 BA
- 450++B9CC 00 F2 00 C2      db 0,242,0,194,1,132,0,68,0,120,0,80,1,144,0,120
- 450++B9D0 01 84 00 44
- 450++B9D4 00 78 00 50
- 450++B9D8 01 90 00 78
- 451++B9DC
- 452++B9DC              MuroSprite:
- 453++B9DC 20 04 AE EC      db 32,4,174,236,187,125,224,7,189,181,160,4,59,124,0,0
- 453++B9E0 BB 7D E0 07
- 453++B9E4 BD B5 A0 04
- 453++B9E8 3B 7C 00 00
- 454++B9EC 1D B0 20 04      db 29,176,32,4,59,124,162,68,253,183,160,4,59,220,32,4
- 454++B9F0 3B 7C A2 44
- 454++B9F4 FD B7 A0 04
- 454++B9F8 3B DC 20 04
- 455++B9FC 20 04 37 B4      db 32,4,55,180,160,4,251,127,160,4,61,180,32,4,27,120
- 455++BA00 A0 04 FB 7F
- 455++BA04 A0 04 3D B4
- 455++BA08 20 04 1B 78
- 456++BA0C 00 00 3D B4      db 0,0,61,180,162,68,187,125,224,7,189,181,183,236,32,4
- 456++BA10 A2 44 BB 7D
- 456++BA14 E0 07 BD B5
- 456++BA18 B7 EC 20 04
- 457++BA1C 20 04 3A DC      db 32,4,58,220,61,189,224,7,59,117,32,4,61,188,0,0
- 457++BA20 3D BD E0 07
- 457++BA24 3B 75 20 04
- 457++BA28 3D BC 00 00
- 458++BA2C 1B 70 20 04      db 27,112,32,4,61,189,162,69,251,119,160,5,61,237,32,4
- 458++BA30 3D BD A2 45
- 458++BA34 FB 77 A0 05
- 458++BA38 3D ED 20 04
- 459++BA3C 20 04 3B 75      db 32,4,59,117,160,5,253,191,160,5,59,117,32,4,29,184
- 459++BA40 A0 05 FD BF
- 459++BA44 A0 05 3B 75
- 459++BA48 20 04 1D B8
- 460++BA4C 00 00 3B 74      db 0,0,59,116,36,132,61,189,224,7,59,117,46,236,32,4
- 460++BA50 24 84 3D BD
- 460++BA54 E0 07 3B 75
- 460++BA58 2E EC 20 04
- 461++BA5C
- 462++BA5C              DiavolettoSprite:
- 463++BA5C 00 00 00 00      db 0,0,0,0,0,0,2,2,34,2,169,84,168,216,113,116
- 463++BA60 00 00 02 02
- 463++BA64 22 02 A9 54
- 463++BA68 A8 D8 71 74
- 464++BA6C 22 DA 3B AE      db 34,218,59,174,46,171,36,249,32,219,32,216,1,84,2,138
- 464++BA70 2E AB 24 F9
- 464++BA74 20 DB 20 D8
- 464++BA78 01 54 02 8A
- 465++BA7C 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
- 465++BA80 02 02 01 74
- 465++BA84 00 D8 51 54
- 465++BA88 52 FA 23 DE
- 466++BA8C E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
- 466++BA90 18 D9 08 D9
- 466++BA94 09 54 06 8A
- 466++BA98 04 00 00 00
- 467++BA9C 02 02 03 8E      db 2,2,3,142,0,248,1,84,2,218,3,254,17,139,75,169
- 467++BAA0 00 F8 01 54
- 467++BAA4 02 DA 03 FE
- 467++BAA8 11 8B 4B A9
- 468++BAAC 2B FB 96 F8      db 43,251,150,248,108,216,5,84,2,138,1,0,0,128,0,64
- 468++BAB0 6C D8 05 54
- 468++BAB4 02 8A 01 00
- 468++BAB8 00 80 00 40
- 469++BABC 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
- 469++BAC0 02 02 01 74
- 469++BAC4 00 D8 51 54
- 469++BAC8 52 FA 23 DE
- 470++BACC E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
- 470++BAD0 18 D9 08 D9
- 470++BAD4 09 54 06 8A
- 470++BAD8 04 00 00 00
- 471++BADC
- 472++BADC              VecchiaSprite:
- 473++BADC                  ; Frame 1
- 474++BADC 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,248,63,252
- 474++BAE0 01 E0 01 40
- 474++BAE4 01 E0 07 80
- 474++BAE8 1F F8 3F FC
- 475++BAEC 37 6C 14 98      db 55,108,20,152,15,240,15,240,15,240,2,64,2,64,6,96
- 475++BAF0 0F F0 0F F0
- 475++BAF4 0F F0 02 40
- 475++BAF8 02 40 06 60
- 476++BAFC                  ; Frame 2
- 477++BAFC 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,248,63,252
- 477++BB00 01 E0 01 40
- 477++BB04 01 E0 07 80
- 477++BB08 1F F8 3F FC
- 478++BB0C 37 6C 14 98      db 55,108,20,152,15,240,15,240,15,240,2,64,6,64,2,96
- 478++BB10 0F F0 0F F0
- 478++BB14 0F F0 02 40
- 478++BB18 06 40 02 60
- 479++BB1C                  ; Frame 3
- 480++BB1C 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,252,63,254
- 480++BB20 01 E0 01 40
- 480++BB24 01 E0 07 80
- 480++BB28 1F FC 3F FE
- 481++BB2C 37 66 14 92      db 55,102,20,146,15,240,15,240,15,240,2,64,2,64,6,96
- 481++BB30 0F F0 0F F0
- 481++BB34 0F F0 02 40
- 481++BB38 02 40 06 60
- 482++BB3C                  ; Frame 4
- 483++BB3C 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,254,63,254
- 483++BB40 01 E0 01 40
- 483++BB44 01 E0 07 80
- 483++BB48 1F FE 3F FE
- 484++BB4C 37 60 14 90      db 55,96,20,144,15,240,15,240,15,240,2,64,2,64,6,96
- 484++BB50 0F F0 0F F0
- 484++BB54 0F F0 02 40
- 484++BB58 02 40 06 60
- 485++BB5C
- 486++BB5C              PiedeSprite:
- 487++BB5C                  ; Frame 1
- 488++BB5C 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
- 488++BB60 10 80 10 80
- 488++BB64 10 80 10 80
- 488++BB68 10 80 20 80
- 489++BB6C 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
- 489++BB70 88 35 84 09
- 489++BB74 80 01 80 02
- 489++BB78 43 8D 3C 76
- 490++BB7C                  ; Frame 2
- 491++BB7C 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
- 491++BB80 10 80 10 80
- 491++BB84 10 80 10 80
- 491++BB88 10 80 20 80
- 492++BB8C 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
- 492++BB90 88 35 84 09
- 492++BB94 80 01 80 02
- 492++BB98 43 8D 3C 76
- 493++BB9C                  ; Frame 3
- 494++BB9C 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
- 494++BBA0 10 80 10 80
- 494++BBA4 10 80 10 80
- 494++BBA8 10 80 20 80
- 495++BBAC 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
- 495++BBB0 88 35 84 09
- 495++BBB4 80 01 80 02
- 495++BBB8 43 8D 3C 76
- 496++BBBC                  ; Frame 4
- 497++BBBC 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
- 497++BBC0 10 80 10 80
- 497++BBC4 10 80 10 80
- 497++BBC8 10 80 20 80
- 498++BBCC 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
- 498++BBD0 88 35 84 09
- 498++BBD4 80 01 80 02
- 498++BBD8 43 8D 3C 76
- 499++BBDC
- 500++BBDC              IpnosiSprite:
- 501++BBDC 0F F0 17 E8      db 15,240,23,232,24,24,55,204,40,36,83,146,100,74,169,43
- 501++BBE0 18 18 37 CC
- 501++BBE4 28 24 53 92
- 501++BBE8 64 4A A9 2B
- 502++BBEC AA 2B 6A 4A      db 170,43,106,74,105,146,36,36,51,204,24,24,23,232,15,240
- 502++BBF0 69 92 24 24
- 502++BBF4 33 CC 18 18
- 502++BBF8 17 E8 0F F0
- 503++BBFC 00 E0 07 F0      db 0,224,7,240,56,24,115,204,100,38,73,147,82,75,212,43
- 503++BC00 38 18 73 CC
- 503++BC04 64 26 49 93
- 503++BC08 52 4B D4 2B
- 504++BC0C D5 2A D4 CA      db 213,42,212,202,210,18,73,228,36,12,19,244,8,120,7,128
- 504++BC10 D2 12 49 E4
- 504++BC14 24 0C 13 F4
- 504++BC18 08 78 07 80
- 505++BC1C 01 80 07 E0      db 1,128,7,224,24,24,115,206,164,37,201,149,210,85,212,85
- 505++BC20 18 18 73 CE
- 505++BC24 A4 25 C9 95
- 505++BC28 D2 55 D4 55
- 506++BC2C D4 95 D2 25      db 212,149,210,37,201,201,228,19,115,230,24,24,7,224,1,128
- 506++BC30 C9 C9 E4 13
- 506++BC34 73 E6 18 18
- 506++BC38 07 E0 01 80
- 507++BC3C 07 00 08 E0      db 7,0,8,224,31,220,48,38,103,146,200,74,211,42,212,171
- 507++BC40 1F DC 30 26
- 507++BC44 67 92 C8 4A
- 507++BC48 D3 2A D4 AB
- 508++BC4C 54 2B 52 4B      db 84,43,82,75,73,147,36,38,51,204,40,24,31,240,1,224
- 508++BC50 49 93 24 26
- 508++BC54 33 CC 28 18
- 508++BC58 1F F0 01 E0
- 509++BC5C
- 510++BC5C              BotteSprite:
- 511++BC5C                  ; Frame 1
- 512++BC5C 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
- 512++BC60 00 00 6F F6
- 512++BC64 EF F7 EF F7
- 512++BC68 D5 5B DB BB
- 513++BC6C D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
- 513++BC70 ED 77 EE F7
- 513++BC74 6D 76 00 00
- 513++BC78 77 EE 37 EC
- 514++BC7C                  ; Frame 2
- 515++BC7C 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
- 515++BC80 00 00 6F F6
- 515++BC84 EF F7 EF F7
- 515++BC88 D5 5B DB BB
- 516++BC8C D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
- 516++BC90 ED 77 EE F7
- 516++BC94 6D 76 00 00
- 516++BC98 77 EE 37 EC
- 517++BC9C                  ; Frame 3
- 518++BC9C 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
- 518++BCA0 00 00 6F F6
- 518++BCA4 EF F7 EF F7
- 518++BCA8 D5 5B DB BB
- 519++BCAC D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
- 519++BCB0 ED 77 EE F7
- 519++BCB4 6D 76 00 00
- 519++BCB8 77 EE 37 EC
- 520++BCBC                  ; Frame 4
- 521++BCBC 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
- 521++BCC0 00 00 6F F6
- 521++BCC4 EF F7 EF F7
- 521++BCC8 D5 5B DB BB
- 522++BCCC D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
- 522++BCD0 ED 77 EE F7
- 522++BCD4 6D 76 00 00
- 522++BCD8 77 EE 37 EC
- 523++BCDC
- 524++BCDC              OndaSprite:
- 525++BCDC 00 03 00 0F      db 0,3,0,15,0,31,128,63,192,127,209,255,95,255,159,255
- 525++BCE0 00 1F 80 3F
- 525++BCE4 C0 7F D1 FF
- 525++BCE8 5F FF 9F FF
- 526++BCEC CF FF D3 FF      db 207,255,211,255,223,252,255,240,255,224,127,192,63,128,14,0
- 526++BCF0 DF FC FF F0
- 526++BCF4 FF E0 7F C0
- 526++BCF8 3F 80 0E 00
- 527++BCFC 00 00 00 00      db 0,0,0,0,80,1,216,3,156,7,79,31,215,255,219,255
- 527++BD00 50 01 D8 03
- 527++BD04 9C 07 4F 1F
- 527++BD08 D7 FF DB FF
- 528++BD0C FF FF FF FF      db 255,255,255,255,255,255,255,255,143,254,7,252,3,248,0,224
- 528++BD10 FF FF FF FF
- 528++BD14 8F FE 07 FC
- 528++BD18 03 F8 00 E0
- 529++BD1C 00 00 03 80      db 0,0,3,128,7,192,143,192,223,224,219,241,87,255,143,255
- 529++BD20 07 C0 8F C0
- 529++BD24 DF E0 DB F1
- 529++BD28 57 FF 8F FF
- 530++BD2C DF FF DF FF      db 223,255,223,255,255,255,252,127,248,63,112,63,0,31,0,14
- 530++BD30 FF FF FC 7F
- 530++BD34 F8 3F 70 3F
- 530++BD38 00 1F 00 0E
- 531++BD3C 00 38 00 FE      db 0,56,0,254,1,255,131,255,199,255,223,255,95,255,155,255
- 531++BD40 01 FF 83 FF
- 531++BD44 C7 FF DF FF
- 531++BD48 5F FF 9B FF
- 532++BD4C C7 FF DF FF      db 199,255,223,255,223,199,255,1,254,0,124,0,56,0,0,0
- 532++BD50 DF C7 FF 01
- 532++BD54 FE 00 7C 00
- 532++BD58 38 00 00 00
- 533++BD5C
- 534++BD5C              PalazzoSprite:
- 535++BD5C 03 00 04 80      db 3,0,4,128,5,192,11,160,21,64,23,96,23,96,31,224
- 535++BD60 05 C0 0B A0
- 535++BD64 15 40 17 60
- 535++BD68 17 60 1F E0
- 536++BD6C 13 90 2D 68      db 19,144,45,104,47,120,47,120,47,120,47,120,175,121,127,254
- 536++BD70 2F 78 2F 78
- 536++BD74 2F 78 2F 78
- 536++BD78 AF 79 7F FE
- 537++BD7C 00 C0 01 20      db 0,192,1,32,1,112,2,232,5,80,5,216,5,216,7,248
- 537++BD80 01 70 02 E8
- 537++BD84 05 50 05 D8
- 537++BD88 05 D8 07 F8
- 538++BD8C 09 C8 16 B4      db 9,200,22,180,23,188,23,188,23,188,23,188,151,189,127,254
- 538++BD90 17 BC 17 BC
- 538++BD94 17 BC 17 BC
- 538++BD98 97 BD 7F FE
- 539++BD9C 03 00 04 80      db 3,0,4,128,5,192,11,160,21,64,23,96,23,96,31,224
- 539++BDA0 05 C0 0B A0
- 539++BDA4 15 40 17 60
- 539++BDA8 17 60 1F E0
- 540++BDAC 13 90 2D 68      db 19,144,45,104,47,120,47,120,47,120,47,120,175,121,127,254
- 540++BDB0 2F 78 2F 78
- 540++BDB4 2F 78 2F 78
- 540++BDB8 AF 79 7F FE
- 541++BDBC 00 C0 01 20      db 0,192,1,32,1,112,2,232,5,80,5,216,5,216,7,248
- 541++BDC0 01 70 02 E8
- 541++BDC4 05 50 05 D8
- 541++BDC8 05 D8 07 F8
- 542++BDCC 09 C8 16 B4      db 9,200,22,180,23,188,23,188,23,188,23,188,151,189,127,254
- 542++BDD0 17 BC 17 BC
- 542++BDD4 17 BC 17 BC
- 542++BDD8 97 BD 7F FE
+  51++A69C              TheChapelSprite: ;appears in The Chapel and The Banyan Tree.
+  52++A69C 00 00 00 00      db  0,0,0,0,0,0,2,2,34,2,169,84,168,216,113,116
+  52++A6A0 00 00 02 02
+  52++A6A4 22 02 A9 54
+  52++A6A8 A8 D8 71 74
+  53++A6AC 22 DA 3B AE      db 34,218,59,174,46,171,36,249,32,219,32,216,1,84,2,138
+  53++A6B0 2E AB 24 F9
+  53++A6B4 20 DB 20 D8
+  53++A6B8 01 54 02 8A
+  54++A6BC 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
+  54++A6C0 02 02 01 74
+  54++A6C4 00 D8 51 54
+  54++A6C8 52 FA 23 DE
+  55++A6CC E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
+  55++A6D0 18 D9 08 D9
+  55++A6D4 09 54 06 8A
+  55++A6D8 04 00 00 00
+  56++A6DC 02 02 03 8E      db 2,2,3,142,0,248,1,84,2,218,3,254,17,139,75,169
+  56++A6E0 00 F8 01 54
+  56++A6E4 02 DA 03 FE
+  56++A6E8 11 8B 4B A9
+  57++A6EC 2B FB 96 F8      db 43,251,150,248,108,216,5,84,2,138,1,0,0,128,0,64
+  57++A6F0 6C D8 05 54
+  57++A6F4 02 8A 01 00
+  57++A6F8 00 80 00 40
+  58++A6FC 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
+  58++A700 02 02 01 74
+  58++A704 00 D8 51 54
+  58++A708 52 FA 23 DE
+  59++A70C E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
+  59++A710 18 D9 08 D9
+  59++A714 09 54 06 8A
+  59++A718 04 00 00 00
+  60++A71C
+  61++A71C              WallBaseSprite: ; appears in East Wall Base, The Chapel and West  Wing.
+  62++A71C 20 04 AE EC      db 32,4,174,236,187,125,224,7,189,181,160,4,59,124,0,0
+  62++A720 BB 7D E0 07
+  62++A724 BD B5 A0 04
+  62++A728 3B 7C 00 00
+  63++A72C 1D B0 20 04      db 29,176,32,4,59,124,162,68,253,183,160,4,59,220,32,4
+  63++A730 3B 7C A2 44
+  63++A734 FD B7 A0 04
+  63++A738 3B DC 20 04
+  64++A73C 20 04 37 B4      db 32,4,55,180,160,4,251,127,160,4,61,180,32,4,27,120
+  64++A740 A0 04 FB 7F
+  64++A744 A0 04 3D B4
+  64++A748 20 04 1B 78
+  65++A74C 00 00 3D B4      db 0,0,61,180,162,68,187,125,224,7,189,181,183,236,32,4
+  65++A750 A2 44 BB 7D
+  65++A754 E0 07 BD B5
+  65++A758 B7 EC 20 04
+  66++A75C 20 04 3A DC      db 32,4,58,220,61,189,224,7,59,117,32,4,61,188,0,0
+  66++A760 3D BD E0 07
+  66++A764 3B 75 20 04
+  66++A768 3D BC 00 00
+  67++A76C 1B 70 20 04      db 27,112,32,4,61,189,162,69,251,119,160,5,61,237,32,4
+  67++A770 3D BD A2 45
+  67++A774 FB 77 A0 05
+  67++A778 3D ED 20 04
+  68++A77C 20 04 3B 75      db 32,4,59,117,160,5,253,191,160,5,59,117,32,4,29,184
+  68++A780 A0 05 FD BF
+  68++A784 A0 05 3B 75
+  68++A788 20 04 1D B8
+  69++A78C 00 00 3B 74      db 0,0,59,116,36,132,61,189,224,7,59,117,46,236,32,4
+  69++A790 24 84 3D BD
+  69++A794 E0 07 3B 75
+  69++A798 2E EC 20 04
+  70++A79C
+  71++A79C              SpirlaSprite: ;  appears in The Banyan Tree and Orangery.
+  72++A79C 0F F0 17 E8      db 15,240,23,232,24,24,55,204,40,36,83,146,100,74,169,43
+  72++A7A0 18 18 37 CC
+  72++A7A4 28 24 53 92
+  72++A7A8 64 4A A9 2B
+  73++A7AC AA 2B 6A 4A      db 170,43,106,74,105,146,36,36,51,204,24,24,23,232,15,240
+  73++A7B0 69 92 24 24
+  73++A7B4 33 CC 18 18
+  73++A7B8 17 E8 0F F0
+  74++A7BC 00 E0 07 F0      db 0,224,7,240,56,24,115,204,100,38,73,147,82,75,212,43
+  74++A7C0 38 18 73 CC
+  74++A7C4 64 26 49 93
+  74++A7C8 52 4B D4 2B
+  75++A7CC D5 2A D4 CA      db 213,42,212,202,210,18,73,228,36,12,19,244,8,120,7,128
+  75++A7D0 D2 12 49 E4
+  75++A7D4 24 0C 13 F4
+  75++A7D8 08 78 07 80
+  76++A7DC 01 80 07 E0      db 1,128,7,224,24,24,115,206,164,37,201,149,210,85,212,85
+  76++A7E0 18 18 73 CE
+  76++A7E4 A4 25 C9 95
+  76++A7E8 D2 55 D4 55
+  77++A7EC D4 95 D2 25      db 212,149,210,37,201,201,228,19,115,230,24,24,7,224,1,128
+  77++A7F0 C9 C9 E4 13
+  77++A7F4 73 E6 18 18
+  77++A7F8 07 E0 01 80
+  78++A7FC 07 00 08 E0      db 7,0,8,224,31,220,48,38,103,146,200,74,211,42,212,171
+  78++A800 1F DC 30 26
+  78++A804 67 92 C8 4A
+  78++A808 D3 2A D4 AB
+  79++A80C 54 2B 52 4B      db 84,43,82,75,73,147,36,38,51,204,40,24,31,240,1,224
+  79++A810 49 93 24 26
+  79++A814 33 CC 28 18
+  79++A818 1F F0 01 E0
+  80++A81C
+  81++A81C              CutSprite: ; appears in On a Branch Over the Drive, Conservatory Roof and Tool  Shed.
+  82++A81C 0C 00 0C 00      db 12,0,12,0,12,0,12,0,12,0,30,0,18,0,51,0
+  82++A820 0C 00 0C 00
+  82++A824 0C 00 1E 00
+  82++A828 12 00 33 00
+  83++A82C 3F 00 73 80      db 63,0,115,128,97,128,97,128,192,192,192,192,128,64,128,64
+  83++A830 61 80 61 80
+  83++A834 C0 C0 C0 C0
+  83++A838 80 40 80 40
+  84++A83C 08 40 08 40      db 8,64,8,64,12,192,4,128,7,128,7,128,12,192,28,224
+  84++A840 0C C0 04 80
+  84++A844 07 80 07 80
+  84++A848 0C C0 1C E0
+  85++A84C 3B 70 30 30      db 59,112,48,48,96,24,96,24,64,8,192,12,128,4,128,4
+  85++A850 60 18 60 18
+  85++A854 40 08 C0 0C
+  85++A858 80 04 80 04
+  86++A85C 08 40 08 40      db 8,64,8,64,12,192,4,128,7,128,7,128,12,192,28,224
+  86++A860 0C C0 04 80
+  86++A864 07 80 07 80
+  86++A868 0C C0 1C E0
+  87++A86C 3B 70 30 30      db 59,112,48,48,96,24,96,24,64,8,192,12,128,4,128,4
+  87++A870 60 18 60 18
+  87++A874 40 08 C0 0C
+  87++A878 80 04 80 04
+  88++A87C 0C 00 0C 00      db 12,0,12,0,12,0,12,0,12,0,30,0,18,0,51,0
+  88++A880 0C 00 0C 00
+  88++A884 0C 00 1E 00
+  88++A888 12 00 33 00
+  89++A88C 3F 00 73 80      db 63,0,115,128,97,128,97,128,192,192,192,192,128,64,128,64
+  89++A890 61 80 61 80
+  89++A894 C0 C0 C0 C0
+  89++A898 80 40 80 40
+  90++A89C
+  91++A89C              PliersSprite: ; appears in To the Kitchens    Main Stairway, Halfway up the East Wall, Conservatory Roof and The Bow.
+  92++A89C 7E 00 99 00      db 126,0,153,0,255,0,129,0,126,0,24,0,36,0,36,0
+  92++A8A0 FF 00 81 00
+  92++A8A4 7E 00 18 00
+  92++A8A8 24 00 24 00
+  93++A8AC 42 00 42 00      db 66,0,66,0,129,0,231,0,165,0,195,0,165,0,231,0
+  93++A8B0 81 00 E7 00
+  93++A8B4 A5 00 C3 00
+  93++A8B8 A5 00 E7 00
+  94++A8BC 00 00 1F 80      db 0,0,31,128,38,64,57,192,48,192,31,128,9,0,16,128
+  94++A8C0 26 40 39 C0
+  94++A8C4 30 C0 1F 80
+  94++A8C8 09 00 10 80
+  95++A8CC 20 40 40 20      db 32,64,64,32,128,16,224,112,160,80,192,48,160,80,224,112
+  95++A8D0 80 10 E0 70
+  95++A8D4 A0 50 C0 30
+  95++A8D8 A0 50 E0 70
+  96++A8DC 00 00 00 00      db 0,0,0,0,0,0,7,224,9,144,14,112,14,112,6,96
+  96++A8E0 00 00 07 E0
+  96++A8E4 09 90 0E 70
+  96++A8E8 0E 70 06 60
+  97++A8EC 1B D8 60 06      db 27,216,96,6,128,1,224,7,160,5,192,3,160,5,224,7
+  97++A8F0 80 01 E0 07
+  97++A8F4 A0 05 C0 03
+  97++A8F8 A0 05 E0 07
+  98++A8FC 00 00 1F 80      db 0,0,31,128,38,64,57,192,48,192,31,128,9,0,16,128
+  98++A900 26 40 39 C0
+  98++A904 30 C0 1F 80
+  98++A908 09 00 10 80
+  99++A90C 20 40 40 20      db 32,64,64,32,128,16,224,112,160,80,192,48,160,80,224,112
+  99++A910 80 10 E0 70
+  99++A914 A0 50 C0 30
+  99++A918 A0 50 E0 70
+ 100++A91C
+ 101++A91C              RobotSprite: ; appears in Under the Drive.
+ 102++A91C 0C 00 12 00      db 12,0,18,0,33,16,18,32,140,64,82,128,47,0,47,0
+ 102++A920 21 10 12 20
+ 102++A924 8C 40 52 80
+ 102++A928 2F 00 2F 00
+ 103++A92C 5F 80 5F 80      db 95,128,95,128,95,128,0,0,255,192,93,128,93,128,255,192
+ 103++A930 5F 80 00 00
+ 103++A934 FF C0 5D 80
+ 103++A938 5D 80 FF C0
+ 104++A93C 00 01 00 02      db 0,1,0,2,131,4,76,200,35,16,20,160,11,192,11,192
+ 104++A940 83 04 4C C8
+ 104++A944 23 10 14 A0
+ 104++A948 0B C0 0B C0
+ 105++A94C 17 E0 17 E0      db 23,224,23,224,23,224,0,0,63,240,27,176,27,176,63,240
+ 105++A950 17 E0 00 00
+ 105++A954 3F F0 1B B0
+ 105++A958 1B B0 3F F0
+ 106++A95C 80 00 40 00      db 128,0,64,0,32,1,17,226,8,196,5,40,2,240,2,240
+ 106++A960 20 01 11 E2
+ 106++A964 08 C4 05 28
+ 106++A968 02 F0 02 F0
+ 107++A96C 05 F8 05 F8      db 5,248,5,248,5,248,0,0,15,252,11,116,11,116,15,252
+ 107++A970 05 F8 00 00
+ 107++A974 0F FC 0B 74
+ 107++A978 0B 74 0F FC
+ 108++A97C 00 00 00 00      db 0,0,0,0,131,0,76,192,35,16,20,160,11,192,11,192
+ 108++A980 83 00 4C C0
+ 108++A984 23 10 14 A0
+ 108++A988 0B C0 0B C0
+ 109++A98C 17 E0 17 E0      db 23,224,23,224,23,224,0,0,63,240,46,208,46,208,63,240
+ 109++A990 17 E0 00 00
+ 109++A994 3F F0 2E D0
+ 109++A998 2E D0 3F F0
+ 110++A99C
+ 111++A99C              SwissArmyKife: ; appears in Top Landing, Under the Roof and Tool  Shed.
+ 112++A99C 38 00 7C 00      db 56,0,124,0,126,0,109,128,68,64,108,64,124,32,124,0
+ 112++A9A0 7E 00 6D 80
+ 112++A9A4 44 40 6C 40
+ 112++A9A8 7C 20 7C 00
+ 113++A9AC 7C 0C 7C 32      db 124,12,124,50,252,204,255,48,252,192,127,0,108,0,56,0
+ 113++A9B0 FC CC FF 30
+ 113++A9B4 FC C0 7F 00
+ 113++A9B8 6C 00 38 00
+ 114++A9BC 0E 60 1F 94      db 14,96,31,148,31,8,27,32,17,80,27,80,31,160,31,160
+ 114++A9C0 1F 08 1B 20
+ 114++A9C4 11 50 1B 50
+ 114++A9C8 1F A0 1F A0
+ 115++A9CC 7F 40 DF 40      db 127,64,223,64,223,128,159,128,127,0,31,0,27,0,14,0
+ 115++A9D0 DF 80 9F 80
+ 115++A9D4 7F 00 1F 00
+ 115++A9D8 1B 00 0E 00
+ 116++A9DC 03 80 07 C0      db 3,128,7,192,7,224,6,216,4,68,14,196,127,194,239,192
+ 116++A9E0 07 E0 06 D8
+ 116++A9E4 04 44 0E C4
+ 116++A9E8 7F C2 EF C0
+ 117++A9EC EF C0 8F C0      db 239,192,143,192,119,192,7,192,7,192,7,192,6,192,3,128
+ 117++A9F0 77 C0 07 C0
+ 117++A9F4 07 C0 07 C0
+ 117++A9F8 06 C0 03 80
+ 118++A9FC 0E 00 1F 00      db 14,0,31,0,31,0,27,32,17,80,27,80,31,160,31,160
+ 118++AA00 1F 00 1B 20
+ 118++AA04 11 50 1B 50
+ 118++AA08 1F A0 1F A0
+ 119++AA0C 7F 40 DF 40      db 127,64,223,64,223,128,159,128,127,0,31,0,27,0,14,0
+ 119++AA10 DF 80 9F 80
+ 119++AA14 7F 00 1F 00
+ 119++AA18 1B 00 0E 00
+ 120++AA1C
+ 121++AA1C              EggSpriteRight: ; appears in The Drive, Cuckoo's Nest, To the Kitchens    Main Stairway and Back Stairway.
+ 122++AA1C 0C 00 16 00      db 12,0,22,0,47,0,47,0,79,128,95,128,95,128,159,192
+ 122++AA20 2F 00 2F 00
+ 122++AA24 4F 80 5F 80
+ 122++AA28 5F 80 9F C0
+ 123++AA2C BF C0 BD C0      db 191,192,189,192,186,192,189,64,90,128,93,128,63,0,12,0
+ 123++AA30 BA C0 BD 40
+ 123++AA34 5A 80 5D 80
+ 123++AA38 3F 00 0C 00
+ 124++AA3C 00 00 00 00      db 0,0,0,0,0,0,0,112,3,152,12,120,51,248,71,240
+ 124++AA40 00 00 00 70
+ 124++AA44 03 98 0C 78
+ 124++AA48 33 F8 47 F0
+ 125++AA4C 5F F0 BF F0      db 95,240,191,240,190,160,189,96,90,192,93,64,63,128,14,0
+ 125++AA50 BE A0 BD 60
+ 125++AA54 5A C0 5D 40
+ 125++AA58 3F 80 0E 00
+ 126++AA5C 00 00 00 00      db 0,0,0,0,0,0,0,0,3,192,28,120,33,252,79,254
+ 126++AA60 00 00 00 00
+ 126++AA64 03 C0 1C 78
+ 126++AA68 21 FC 4F FE
+ 127++AA6C 5F FE 9F FF      db 95,254,159,255,191,239,95,86,95,174,35,84,31,248,3,192
+ 127++AA70 BF EF 5F 56
+ 127++AA74 5F AE 23 54
+ 127++AA78 1F F8 03 C0
+ 128++AA7C 00 00 00 00      db 0,0,0,0,0,0,112,0,190,0,191,128,159,224,95,240
+ 128++AA80 00 00 70 00
+ 128++AA84 BE 00 BF 80
+ 128++AA88 9F E0 5F F0
+ 129++AA8C 5F F0 5E B8      db 95,240,94,184,47,88,46,184,23,80,19,240,12,96,3,128
+ 129++AA90 2F 58 2E B8
+ 129++AA94 17 50 13 F0
+ 129++AA98 0C 60 03 80
+ 130++AA9C
+ 131++AA9C              EggSpriteLeft:
+ 132++AA9C 0C 00 16 00      db 12,0,22,0,47,0,47,0,79,128,95,128,95,128,159,192
+ 132++AAA0 2F 00 2F 00
+ 132++AAA4 4F 80 5F 80
+ 132++AAA8 5F 80 9F C0
+ 133++AAAC BF C0 BD C0      db 191,192,189,192,186,192,189,64,90,128,93,128,63,0,12,0
+ 133++AAB0 BA C0 BD 40
+ 133++AAB4 5A 80 5D 80
+ 133++AAB8 3F 00 0C 00
+ 134++AABC 00 00 00 00      db 0,0,0,0,0,0,112,0,190,0,191,128,159,224,95,240
+ 134++AAC0 00 00 70 00
+ 134++AAC4 BE 00 BF 80
+ 134++AAC8 9F E0 5F F0
+ 135++AACC 5F F0 5E B8      db 95,240,94,184,47,88,46,184,23,80,19,240,12,96,3,128
+ 135++AAD0 2F 58 2E B8
+ 135++AAD4 17 50 13 F0
+ 135++AAD8 0C 60 03 80
+ 136++AADC 00 00 00 00      db 0,0,0,0,0,0,0,0,3,192,28,120,33,252,79,254
+ 136++AAE0 00 00 00 00
+ 136++AAE4 03 C0 1C 78
+ 136++AAE8 21 FC 4F FE
+ 137++AAEC 5F FE 9F FF      db 95,254,159,255,191,239,95,86,95,174,35,84,31,248,3,192
+ 137++AAF0 BF EF 5F 56
+ 137++AAF4 5F AE 23 54
+ 137++AAF8 1F F8 03 C0
+ 138++AAFC 00 00 00 00      db 0,0,0,0,0,0,0,112,3,152,12,120,51,248,71,240
+ 138++AB00 00 00 00 70
+ 138++AB04 03 98 0C 78
+ 138++AB08 33 F8 47 F0
+ 139++AB0C 5F F0 BF F0      db 95,240,191,240,190,160,189,96,90,192,93,64,63,128,14,0
+ 139++AB10 BE A0 BD 60
+ 139++AB14 5A C0 5D 40
+ 139++AB18 3F 80 0E 00
+ 140++AB1C
+ 141++AB1C              UfoSprite ;This guardian (page 185, sprites 4-7) appears in The Bridge.
+ 142++AB1C 03 C0 06 60      db 3,192,6,96,13,240,26,216,53,92,32,4,127,254,215,117
+ 142++AB20 0D F0 1A D8
+ 142++AB24 35 5C 20 04
+ 142++AB28 7F FE D7 75
+ 143++AB2C B2 27 D7 75      db 178,39,215,117,127,254,21,120,37,164,2,64,17,136,0,0
+ 143++AB30 7F FE 15 78
+ 143++AB34 25 A4 02 40
+ 143++AB38 11 88 00 00
+ 144++AB3C 03 C0 06 60      db 3,192,6,96,13,240,26,184,53,92,32,4,127,254,174,235
+ 144++AB40 0D F0 1A B8
+ 144++AB44 35 5C 20 04
+ 144++AB48 7F FE AE EB
+ 145++AB4C E4 4D AE EB      db 228,77,174,235,127,254,21,120,10,80,1,128,4,32,1,0
+ 145++AB50 7F FE 15 78
+ 145++AB54 0A 50 01 80
+ 145++AB58 04 20 01 00
+ 146++AB5C 03 C0 06 60      db 3,192,6,96,13,240,26,216,53,92,32,4,127,254,237,219
+ 146++AB60 0D F0 1A D8
+ 146++AB64 35 5C 20 04
+ 146++AB68 7F FE ED DB
+ 147++AB6C A8 93 ED DB      db 168,147,237,219,127,254,21,120,37,164,2,64,17,136,4,32
+ 147++AB70 7F FE 15 78
+ 147++AB74 25 A4 02 40
+ 147++AB78 11 88 04 20
+ 148++AB7C 03 C0 06 60      db 3,192,6,96,13,240,26,232,53,92,32,4,127,254,219,183
+ 148++AB80 0D F0 1A E8
+ 148++AB84 35 5C 20 04
+ 148++AB88 7F FE DB B7
+ 149++AB8C C9 15 DB B7      db 201,21,219,183,127,254,21,120,10,66,65,144,4,0,17,68
+ 149++AB90 7F FE 15 78
+ 149++AB94 0A 42 41 90
+ 149++AB98 04 00 11 44
+ 150++AB9C
+ 151++AB9C              UccelloSpriteLeft: ; This guardian (page 188, sprites 0-7) appears in The Bridge
+ 152++AB9C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,111,64,187,128,117,64
+ 152++ABA0 00 00 00 00
+ 152++ABA4 00 00 6F 40
+ 152++ABA8 BB 80 75 40
+ 153++ABAC 1A 80 05 00      db 26,128,5,0,0,128,0,0,0,0,0,0,0,0,0,0
+ 153++ABB0 00 80 00 00
+ 153++ABB4 00 00 00 00
+ 153++ABB8 00 00 00 00
+ 154++ABBC 00 00 00 00      db 0,0,0,0,1,64,2,128,5,0,2,160,109,64,186,224
+ 154++ABC0 01 40 02 80
+ 154++ABC4 05 00 02 A0
+ 154++ABC8 6D 40 BA E0
+ 155++ABCC 6F C0 07 80      db 111,192,7,128,0,0,0,0,0,0,0,0,0,0,0,0
+ 155++ABD0 00 00 00 00
+ 155++ABD4 00 00 00 00
+ 155++ABD8 00 00 00 00
+ 156++ABDC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,3,208,102,224,189,80
+ 156++ABE0 00 00 00 00
+ 156++ABE4 00 00 03 D0
+ 156++ABE8 66 E0 BD 50
+ 157++ABEC 66 A0 01 40      db 102,160,1,64,0,32,0,0,0,0,0,0,0,0,0,0
+ 157++ABF0 00 20 00 00
+ 157++ABF4 00 00 00 00
+ 157++ABF8 00 00 00 00
+ 158++ABFC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,7,160,111,192,186,224
+ 158++AC00 00 00 00 00
+ 158++AC04 00 00 07 A0
+ 158++AC08 6F C0 BA E0
+ 159++AC0C 6D 40 02 80      db 109,64,2,128,5,0,2,128,1,64,0,0,0,0,0,0
+ 159++AC10 05 00 02 80
+ 159++AC14 01 40 00 00
+ 159++AC18 00 00 00 00
+ 160++AC1C
+ 161++AC1C              UccelloSpriteRight:
+ 162++AC1C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,188,0,126,192,235,160
+ 162++AC20 00 00 00 00
+ 162++AC24 00 00 BC 00
+ 162++AC28 7E C0 EB A0
+ 163++AC2C 56 C0 28 00      db 86,192,40,0,20,0,40,0,80,0,0,0,0,0,0,0
+ 163++AC30 14 00 28 00
+ 163++AC34 50 00 00 00
+ 163++AC38 00 00 00 00
+ 164++AC3C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,188,0,118,96,171,208
+ 164++AC40 00 00 00 00
+ 164++AC44 00 00 BC 00
+ 164++AC48 76 60 AB D0
+ 165++AC4C 56 60 28 00      db 86,96,40,0,64,0,0,0,0,0,0,0,0,0,0,0
+ 165++AC50 40 00 00 00
+ 165++AC54 00 00 00 00
+ 165++AC58 00 00 00 00
+ 166++AC5C 00 00 00 00      db 0,0,0,0,80,0,40,0,20,0,168,0,86,192,235,160
+ 166++AC60 50 00 28 00
+ 166++AC64 14 00 A8 00
+ 166++AC68 56 C0 EB A0
+ 167++AC6C 7E C0 3C 00      db 126,192,60,0,0,0,0,0,0,0,0,0,0,0,0,0
+ 167++AC70 00 00 00 00
+ 167++AC74 00 00 00 00
+ 167++AC78 00 00 00 00
+ 168++AC7C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,189,128,119,64,171,128
+ 168++AC80 00 00 00 00
+ 168++AC84 00 00 BD 80
+ 168++AC88 77 40 AB 80
+ 169++AC8C 56 00 28 00      db 86,0,40,0,64,0,0,0,0,0,0,0,0,0,0,0
+ 169++AC90 40 00 00 00
+ 169++AC94 00 00 00 00
+ 169++AC98 00 00 00 00
+ 170++AC9C
+ 171++AC9C              FaceSprite: ;This guardian (page 186, sprites 0-3) appears in The Off Licence, Under the MegaTree, Inside the MegaTrunk, Out on a limb, Ballroom East, Ballroom West, East Wall Base and Tree Root.
+ 172++AC9C 07 E0 0F F0      db 7,224,15,240,223,251,63,252,31,248,31,248,49,140,106,86
+ 172++ACA0 DF FB 3F FC
+ 172++ACA4 1F F8 1F F8
+ 172++ACA8 31 8C 6A 56
+ 173++ACAC B1 8D 9E F9      db 177,141,158,249,13,240,29,184,54,108,89,154,140,49,7,224
+ 173++ACB0 0D F0 1D B8
+ 173++ACB4 36 6C 59 9A
+ 173++ACB8 8C 31 07 E0
+ 174++ACBC 07 E0 0F F0      db 7,224,15,240,31,248,255,255,31,248,31,248,49,140,42,84
+ 174++ACC0 1F F8 FF FF
+ 174++ACC4 1F F8 1F F8
+ 174++ACC8 31 8C 2A 54
+ 175++ACCC 71 8E 9E F9      db 113,142,158,249,141,241,29,184,50,76,88,26,76,50,7,224
+ 175++ACD0 8D F1 1D B8
+ 175++ACD4 32 4C 58 1A
+ 175++ACD8 4C 32 07 E0
+ 176++ACDC 07 E0 0F F0      db 7,224,15,240,31,248,223,251,63,252,31,248,49,140,42,84
+ 176++ACE0 1F F8 DF FB
+ 176++ACE4 3F FC 1F F8
+ 176++ACE8 31 8C 2A 54
+ 177++ACEC 30 8C 5D FA      db 48,140,93,250,141,177,154,89,18,72,24,24,44,52,199,227
+ 177++ACF0 8D B1 9A 59
+ 177++ACF4 12 48 18 18
+ 177++ACF8 2C 34 C7 E3
+ 178++ACFC 07 E0 8F F1      db 7,224,143,241,95,250,63,252,31,248,17,136,46,116,42,84
+ 178++AD00 5F FA 3F FC
+ 178++AD04 1F F8 11 88
+ 178++AD08 2E 74 2A 54
+ 179++AD0C 71 8E 5E FA      db 113,142,94,250,141,241,29,184,18,72,120,30,140,49,7,224
+ 179++AD10 8D F1 1D B8
+ 179++AD14 12 48 78 1E
+ 179++AD18 8C 31 07 E0
+ 180++AD1C
+ 181++AD1C
+ 182++AD1C              RadarSprite: ; This guardian (page 190, sprites 0-3) appears in The Off Licence, To the Kitchens    Main Stairway, Nomen Luni and The Bow.
+ 183++AD1C 0C 00 12 00      db 12,0,18,0,33,0,45,0,33,0,18,0,12,0,12,0
+ 183++AD20 21 00 2D 00
+ 183++AD24 21 00 12 00
+ 183++AD28 0C 00 0C 00
+ 184++AD2C 1E 00 00 00      db 30,0,0,0,55,0,64,0,13,64,172,64,64,128,46,0
+ 184++AD30 37 00 40 00
+ 184++AD34 0D 40 AC 40
+ 184++AD38 40 80 2E 00
+ 185++AD3C 3B 00 76 80      db 59,0,118,128,124,0,127,128,124,0,118,128,59,0,12,0
+ 185++AD40 7C 00 7F 80
+ 185++AD44 7C 00 76 80
+ 185++AD48 3B 00 0C 00
+ 186++AD4C 1E 00 00 00      db 30,0,0,0,59,0,0,128,172,0,141,64,65,128,28,0
+ 186++AD50 3B 00 00 80
+ 186++AD54 AC 00 8D 40
+ 186++AD58 41 80 1C 00
+ 187++AD5C 40 80 61 80      db 64,128,97,128,115,128,255,192,115,128,109,128,76,128,12,0
+ 187++AD60 73 80 FF C0
+ 187++AD64 73 80 6D 80
+ 187++AD68 4C 80 0C 00
+ 188++AD6C 1E 00 00 00      db 30,0,0,0,29,0,64,128,141,64,172,0,0,128,59,0
+ 188++AD70 1D 00 40 80
+ 188++AD74 8D 40 AC 00
+ 188++AD78 00 80 3B 00
+ 189++AD7C 37 00 5B 80      db 55,0,91,128,15,128,127,128,15,128,91,128,55,0,12,0
+ 189++AD80 0F 80 7F 80
+ 189++AD84 0F 80 5B 80
+ 189++AD88 37 00 0C 00
+ 190++AD8C 1E 00 00 00      db 30,0,0,0,46,0,64,128,172,64,13,64,64,0,55,0
+ 190++AD90 2E 00 40 80
+ 190++AD94 AC 40 0D 40
+ 190++AD98 40 00 37 00
+ 191++AD9C
+ 192++AD9C              BallSprite: ;This guardian (page 190, sprites 4-7) appears in The Off Licence.
+ 193++AD9C 00 00 00 00      db 0,0,0,0,7,224,31,184,61,236,127,254,125,246,251,247
+ 193++ADA0 07 E0 1F B8
+ 193++ADA4 3D EC 7F FE
+ 193++ADA8 7D F6 FB F7
+ 194++ADAC FB F7 7F EE      db 251,247,127,238,127,222,63,252,31,248,7,224,0,0,0,0
+ 194++ADB0 7F DE 3F FC
+ 194++ADB4 1F F8 07 E0
+ 194++ADB8 00 00 00 00
+ 195++ADBC 00 00 01 80      db 0,0,1,128,7,224,13,112,31,248,63,252,63,244,125,254
+ 195++ADC0 07 E0 0D 70
+ 195++ADC4 1F F8 3F FC
+ 195++ADC8 3F F4 7D FE
+ 196++ADCC 7B F6 3B EC      db 123,246,59,236,63,220,31,56,15,240,7,224,1,128,0,0
+ 196++ADD0 3F DC 1F 38
+ 196++ADD4 0F F0 07 E0
+ 196++ADD8 01 80 00 00
+ 197++ADDC 01 80 07 E0      db 1,128,7,224,15,240,30,248,31,120,63,124,59,252,55,244
+ 197++ADE0 0F F0 1E F8
+ 197++ADE4 1F 78 3F 7C
+ 197++ADE8 3B FC 37 F4
+ 198++ADEC 37 FC 3F EC      db 55,252,63,236,63,236,31,216,31,56,15,240,7,224,1,128
+ 198++ADF0 3F EC 1F D8
+ 198++ADF4 1F 38 0F F0
+ 198++ADF8 07 E0 01 80
+ 199++ADFC 00 00 01 80      db 0,0,1,128,7,224,15,240,30,184,63,252,63,244,123,254
+ 199++AE00 07 E0 0F F0
+ 199++AE04 1E B8 3F FC
+ 199++AE08 3F F4 7B FE
+ 200++AE0C 77 F6 37 EC      db 119,246,55,236,63,220,31,56,15,240,7,224,1,128,0,0
+ 200++AE10 3F DC 1F 38
+ 200++AE14 0F F0 07 E0
+ 200++AE18 01 80 00 00
+ 201++AE1C
+ 202++AE1C              DoubleBallSpriteRight: ;This guardian (page 185, sprites 0-3) appears in On a Branch Over the Drive, To the Kitchens    Main Stairway and The Bathroom.
+ 203++AE1C 3C 00 6E 00      db 60,0,110,0,167,0,165,0,119,0,163,0,98,0,44,0
+ 203++AE20 A7 00 A5 00
+ 203++AE24 77 00 A3 00
+ 203++AE28 62 00 2C 00
+ 204++AE2C 34 00 46 00      db 52,0,70,0,197,0,238,0,165,0,229,0,118,0,60,0
+ 204++AE30 C5 00 EE 00
+ 204++AE34 A5 00 E5 00
+ 204++AE38 76 00 3C 00
+ 205++AE3C 00 00 00 00      db 0,0,0,0,0,176,1,72,3,252,0,68,2,12,2,124
+ 205++AE40 00 B0 01 48
+ 205++AE44 03 FC 00 44
+ 205++AE48 02 0C 02 7C
+ 206++AE4C 35 D8 46 F0      db 53,216,70,240,197,0,238,0,165,0,229,0,118,0,60,0
+ 206++AE50 C5 00 EE 00
+ 206++AE54 A5 00 E5 00
+ 206++AE58 76 00 3C 00
+ 207++AE5C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ 207++AE60 00 00 00 00
+ 207++AE64 00 00 00 00
+ 207++AE68 00 00 00 00
+ 208++AE6C 34 34 46 46      db 52,52,70,70,197,197,238,238,165,165,229,229,118,118,60,60
+ 208++AE70 C5 C5 EE EE
+ 208++AE74 A5 A5 E5 E5
+ 208++AE78 76 76 3C 3C
+ 209++AE7C 00 00 00 00      db 0,0,0,0,15,0,27,128,62,64,48,64,34,0,63,192
+ 209++AE80 0F 00 1B 80
+ 209++AE84 3E 40 30 40
+ 209++AE88 22 00 3F C0
+ 210++AE8C 12 B4 0D 46      db 18,180,13,70,0,197,0,238,0,165,0,229,0,118,0,60
+ 210++AE90 00 C5 00 EE
+ 210++AE94 00 A5 00 E5
+ 210++AE98 00 76 00 3C
+ 211++AE9C
+ 212++AE9C              DoubleBallSpriteLeft:
+ 213++AE9C 00 3C 00 76      db 0,60,0,118,0,229,0,165,0,238,0,197,0,70,0,52
+ 213++AEA0 00 E5 00 A5
+ 213++AEA4 00 EE 00 C5
+ 213++AEA8 00 46 00 34
+ 214++AEAC 00 2C 00 62      db 0,44,0,98,0,163,0,119,0,165,0,167,0,110,0,60
+ 214++AEB0 00 A3 00 77
+ 214++AEB4 00 A5 00 A7
+ 214++AEB8 00 6E 00 3C
+ 215++AEBC 00 00 0D 00      db 0,0,13,0,18,128,63,192,34,0,48,64,62,64,27,172
+ 215++AEC0 12 80 3F C0
+ 215++AEC4 22 00 30 40
+ 215++AEC8 3E 40 1B AC
+ 216++AECC 1B AC 0F 62      db 27,172,15,98,0,163,0,119,0,165,0,167,0,110,0,60
+ 216++AED0 00 A3 00 77
+ 216++AED4 00 A5 00 A7
+ 216++AED8 00 6E 00 3C
+ 217++AEDC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ 217++AEE0 00 00 00 00
+ 217++AEE4 00 00 00 00
+ 217++AEE8 00 00 00 00
+ 218++AEEC 2C 2C 62 62      db 44,44,98,98,163,163,119,119,165,165,167,167,110,110,60,60
+ 218++AEF0 A3 A3 77 77
+ 218++AEF4 A5 A5 A7 A7
+ 218++AEF8 6E 6E 3C 3C
+ 219++AEFC 00 00 00 00      db 0,0,0,0,0,240,1,216,2,124,2,12,0,68,3,252
+ 219++AF00 00 F0 01 D8
+ 219++AF04 02 7C 02 0C
+ 219++AF08 00 44 03 FC
+ 220++AF0C 2D 48 62 B0      db 45,72,98,176,163,0,119,0,165,0,167,0,110,0,60,0
+ 220++AF10 A3 00 77 00
+ 220++AF14 A5 00 A7 00
+ 220++AF18 6E 00 3C 00
+ 221++AF1C
+ 222++AF1C              ScimmiaSprite: ; This guardian (page 191, sprites 0-3) appears in Gfx_At the Foot of the MegaTree, Inside the MegaTrunk, On a Branch Over the Drive, Dr Jones will never believe this and Nomen Luni.
+ 223++AF1C 80 00 40 00      db 128,0,64,0,163,96,83,96,41,192,22,160,11,224,7,112
+ 223++AF20 A3 60 53 60
+ 223++AF24 29 C0 16 A0
+ 223++AF28 0B E0 07 70
+ 224++AF2C 02 A8 05 D4      db 2,168,5,212,2,42,3,229,3,226,3,97,3,98,7,112
+ 224++AF30 02 2A 03 E5
+ 224++AF34 03 E2 03 61
+ 224++AF38 03 62 07 70
+ 225++AF3C 00 00 00 00      db 0,0,0,0,6,48,86,48,169,192,86,160,11,224,6,48
+ 225++AF40 06 30 56 30
+ 225++AF44 A9 C0 56 A0
+ 225++AF48 0B E0 06 30
+ 226++AF4C 03 E8 05 D4      db 3,232,5,212,2,42,3,228,3,234,23,100,14,96,4,112
+ 226++AF50 02 2A 03 E4
+ 226++AF54 03 EA 17 64
+ 226++AF58 0E 60 04 70
+ 227++AF5C 00 00 00 00      db 0,0,0,0,3,96,3,96,1,192,30,160,43,224,86,180
+ 227++AF60 03 60 03 60
+ 227++AF64 01 C0 1E A0
+ 227++AF68 2B E0 56 B4
+ 228++AF6C A3 6A 45 D5      db 163,106,69,213,130,34,3,225,3,226,3,96,3,96,7,112
+ 228++AF70 82 22 03 E1
+ 228++AF74 03 E2 03 60
+ 228++AF78 03 60 07 70
+ 229++AF7C 00 00 00 00      db 0,0,0,0,6,48,86,48,169,192,86,160,11,224,7,244
+ 229++AF80 06 30 56 30
+ 229++AF84 A9 C0 56 A0
+ 229++AF88 0B E0 07 F4
+ 230++AF8C 02 2A 05 D5      db 2,42,5,213,2,34,3,225,3,224,3,116,3,56,7,16
+ 230++AF90 02 22 03 E1
+ 230++AF94 03 E0 03 74
+ 230++AF98 03 38 07 10
+ 231++AF9C
+ 232++AF9C
+ 233++AF9C              SegaSprite: ; This guardian (page 181, sprites 0-7) appears in Gfx_At the Foot of the MegaTree, Cuckoo's Nest, Out on a limb, The Banyan Tree, The Wine Cellar, Tool  Shed, West Wing Roof and The Yacht.
+ 234++AF9C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ 234++AFA0 00 00 00 00
+ 234++AFA4 00 00 00 00
+ 234++AFA8 00 00 00 00
+ 235++AFAC 00 00 00 00      db 0,0,0,0,0,0,0,0,6,0,63,0,31,0,13,0
+ 235++AFB0 00 00 00 00
+ 235++AFB4 06 00 3F 00
+ 235++AFB8 1F 00 0D 00
+ 236++AFBC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,128
+ 236++AFC0 00 00 00 00
+ 236++AFC4 00 00 00 00
+ 236++AFC8 00 00 01 80
+ 237++AFCC 0F C0 07 40      db 15,192,7,64,3,64,79,64,7,64,3,32,15,32,135,32
+ 237++AFD0 03 40 4F 40
+ 237++AFD4 07 40 03 20
+ 237++AFD8 0F 20 87 20
+ 238++AFDC 01 80 0F C0      db 1,128,15,192,7,64,3,64,15,64,7,64,3,32,15,32
+ 238++AFE0 07 40 03 40
+ 238++AFE4 0F 40 07 40
+ 238++AFE8 03 20 0F 20
+ 239++AFEC 07 20 03 20      db 7,32,3,32,47,32,135,32,3,32,47,16,7,16,131,16
+ 239++AFF0 2F 20 87 20
+ 239++AFF4 03 20 2F 10
+ 239++AFF8 07 10 83 10
+ 240++AFFC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,1,128,15,192,7,64
+ 240++B000 00 00 00 00
+ 240++B004 00 00 01 80
+ 240++B008 0F C0 07 40
+ 241++B00C 03 40 0F 40      db 3,64,15,64,7,64,19,96,15,160,39,160,3,160,79,160
+ 241++B010 07 40 13 60
+ 241++B014 0F A0 27 A0
+ 241++B018 03 A0 4F A0
+ 242++B01C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ 242++B020 00 00 00 00
+ 242++B024 00 00 00 00
+ 242++B028 00 00 00 00
+ 243++B02C 00 00 00 00      db 0,0,0,0,0,0,0,0,48,0,126,0,124,0,88,0
+ 243++B030 00 00 00 00
+ 243++B034 30 00 7E 00
+ 243++B038 7C 00 58 00
+ 244++B03C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0
+ 244++B040 00 00 00 00
+ 244++B044 00 00 00 00
+ 244++B048 00 00 0C 00
+ 245++B04C 1F 80 17 00      db 31,128,23,0,22,0,23,128,23,0,38,16,39,128,39,8
+ 245++B050 16 00 17 80
+ 245++B054 17 00 26 10
+ 245++B058 27 80 27 08
+ 246++B05C 0C 00 1F 80      db 12,0,31,128,23,0,22,0,23,128,23,0,38,0,39,128
+ 246++B060 17 00 16 00
+ 246++B064 17 80 17 00
+ 246++B068 26 00 27 80
+ 247++B06C 27 40 26 00      db 39,64,38,0,39,160,39,8,38,0,71,160,71,0,70,8
+ 247++B070 27 A0 27 08
+ 247++B074 26 00 47 A0
+ 247++B078 47 00 46 08
+ 248++B07C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,12,0,31,128,23,0
+ 248++B080 00 00 00 00
+ 248++B084 00 00 0C 00
+ 248++B088 1F 80 17 00
+ 249++B08C 16 00 17 80      db 22,0,23,128,23,0,38,0,39,128,39,0,38,16,39,128
+ 249++B090 17 00 26 00
+ 249++B094 27 80 27 00
+ 249++B098 26 10 27 80
+ 250++B09C
+ 251++B09C              SoldatoSprite: ; This guardian (page 191, sprites 4-5) appears in The Security Guard, I'm sure I've seen this before.. and Up on the Battlements.
+ 252++B09C 02 04 05 0E      db 2,4,5,14,10,132,21,196,23,68,43,228,47,224,18,68
+ 252++B0A0 0A 84 15 C4
+ 252++B0A4 17 44 2B E4
+ 252++B0A8 2F E0 12 44
+ 253++B0AC 08 82 07 2C      db 8,130,7,44,21,80,42,164,85,68,170,132,69,0,29,192
+ 253++B0B0 15 50 2A A4
+ 253++B0B4 55 44 AA 84
+ 253++B0B8 45 00 1D C0
+ 254++B0BC 02 00 05 00      db 2,0,5,0,10,132,21,206,23,68,43,228,47,228,18,68
+ 254++B0C0 0A 84 15 CE
+ 254++B0C4 17 44 2B E4
+ 254++B0C8 2F E4 12 44
+ 255++B0CC 08 80 07 04      db 8,128,7,4,21,82,42,172,85,64,170,132,69,4,29,196
+ 255++B0D0 15 52 2A AC
+ 255++B0D4 55 40 AA 84
+ 255++B0D8 45 04 1D C4
+ 256++B0DC
+ 257++B0DC
+ 258++B0DC              MaialeSpriteLeft: ; This guardian (page 182, sprites 0-3) appears in Under the MegaTree, The Hall, Tree Top and Emergency Generator.
+ 259++B0DC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,19,64,23,128,63,192
+ 259++B0E0 00 00 00 00
+ 259++B0E4 00 00 13 40
+ 259++B0E8 17 80 3F C0
+ 260++B0EC 55 40 FA A0      db 85,64,250,160,253,64,31,160,8,128,5,0,0,0,0,0
+ 260++B0F0 FD 40 1F A0
+ 260++B0F4 08 80 05 00
+ 260++B0F8 00 00 00 00
+ 261++B0FC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,35,64,23,128,63,192
+ 261++B100 00 00 00 00
+ 261++B104 00 00 23 40
+ 261++B108 17 80 3F C0
+ 262++B10C 5A C0 F5 40      db 90,192,245,64,250,160,29,64,10,160,9,80,0,160,0,80
+ 262++B110 FA A0 1D 40
+ 262++B114 0A A0 09 50
+ 262++B118 00 A0 00 50
+ 263++B11C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,35,64,23,128,63,192
+ 263++B120 00 00 00 00
+ 263++B124 00 00 23 40
+ 263++B128 17 80 3F C0
+ 264++B12C 55 40 FA A0      db 85,64,250,160,253,64,31,160,8,128,16,64,0,0,0,0
+ 264++B130 FD 40 1F A0
+ 264++B134 08 80 10 40
+ 264++B138 00 00 00 00
+ 265++B13C 00 C0 02 80      db 0,192,2,128,5,64,2,128,5,64,42,192,21,128,58,192
+ 265++B140 05 40 02 80
+ 265++B144 05 40 2A C0
+ 265++B148 15 80 3A C0
+ 266++B14C 55 40 FA C0      db 85,64,250,192,255,192,31,128,8,128,8,128,0,0,0,0
+ 266++B150 FF C0 1F 80
+ 266++B154 08 80 08 80
+ 266++B158 00 00 00 00
+ 267++B15C
+ 268++B15C              MaialeSpriteRight: ; This guardian (page 182, sprites 4-7) appears in Under the MegaTree, The Hall, Tree Top and Emergency Generator.
+ 269++B15C 80 00 50 00      db 128,0,80,0,168,0,80,0,168,0,213,0,106,0,215,0
+ 269++B160 A8 00 50 00
+ 269++B164 A8 00 D5 00
+ 269++B168 6A 00 D7 00
+ 270++B16C AA 80 D7 C0      db 170,128,215,192,255,192,126,0,68,0,68,0,0,0,0,0
+ 270++B170 FF C0 7E 00
+ 270++B174 44 00 44 00
+ 270++B178 00 00 00 00
+ 271++B17C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,88,128,61,0,127,128
+ 271++B180 00 00 00 00
+ 271++B184 00 00 58 80
+ 271++B188 3D 00 7F 80
+ 272++B18C 55 40 AB E0      db 85,64,171,224,87,224,191,0,34,0,65,0,0,0,0,0
+ 272++B190 57 E0 BF 00
+ 272++B194 22 00 41 00
+ 272++B198 00 00 00 00
+ 273++B19C 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,44,64,30,128,63,192
+ 273++B1A0 00 00 00 00
+ 273++B1A4 00 00 2C 40
+ 273++B1A8 1E 80 3F C0
+ 274++B1AC 35 A0 2A F0      db 53,160,42,240,85,240,43,128,85,0,169,0,80,0,160,0
+ 274++B1B0 55 F0 2B 80
+ 274++B1B4 55 00 A9 00
+ 274++B1B8 50 00 A0 00
+ 275++B1BC 00 00 00 00      db 0,0,0,0,0,0,0,0,0,0,89,0,61,0,127,128
+ 275++B1C0 00 00 00 00
+ 275++B1C4 00 00 59 00
+ 275++B1C8 3D 00 7F 80
+ 276++B1CC 55 40 AB E0      db 85,64,171,224,87,224,191,0,34,0,20,0,0,0,0,0
+ 276++B1D0 57 E0 BF 00
+ 276++B1D4 22 00 14 00
+ 276++B1D8 00 00 00 00
+ 277++B1DC
+ 278++B1DC              CanguroSpriteLeft: ; This guardian (page 184, sprites 0-7) appears in Under the MegaTree, On the Roof, Ballroom West and Tree Root.
+ 279++B1DC 00 00 06 00      db 0,0,6,0,8,0,56,0,80,0,240,0,248,0,60,0
+ 279++B1E0 08 00 38 00
+ 279++B1E4 50 00 F0 00
+ 279++B1E8 F8 00 3C 00
+ 280++B1EC 3E 00 7E 00      db 62,0,126,0,159,0,31,0,31,192,14,192,24,0,96,0
+ 280++B1F0 9F 00 1F 00
+ 280++B1F4 1F C0 0E C0
+ 280++B1F8 18 00 60 00
+ 281++B1FC 00 00 00 00      db 0,0,0,0,60,0,82,0,240,0,56,0,252,0,62,0
+ 281++B200 3C 00 52 00
+ 281++B204 F0 00 38 00
+ 281++B208 FC 00 3E 00
+ 282++B20C 7E 00 BF 00      db 126,0,191,0,63,0,31,192,14,192,4,0,8,0,16,0
+ 282++B210 3F 00 1F C0
+ 282++B214 0E C0 04 00
+ 282++B218 08 00 10 00
+ 283++B21C 00 00 06 00      db 0,0,6,0,8,0,56,0,208,0,112,0,56,0,124,0
+ 283++B220 08 00 38 00
+ 283++B224 D0 00 70 00
+ 283++B228 38 00 7C 00
+ 284++B22C BE 00 7E 00      db 190,0,126,0,159,0,31,0,31,192,14,192,24,0,96,0
+ 284++B230 9F 00 1F 00
+ 284++B234 1F C0 0E C0
+ 284++B238 18 00 60 00
+ 285++B23C 00 00 00 00      db 0,0,0,0,1,0,2,0,28,0,40,0,120,0,28,0
+ 285++B240 01 00 02 00
+ 285++B244 1C 00 28 00
+ 285++B248 78 00 1C 00
+ 286++B24C 7E 00 1E 00      db 126,0,30,0,127,0,31,0,31,0,31,192,14,192,60,0
+ 286++B250 7F 00 1F 00
+ 286++B254 1F 00 1F C0
+ 286++B258 0E C0 3C 00
+ 287++B25C 04 00 04 00      db 4,0,4,0,12,0,12,0,22,0,30,0,62,0,108,0
+ 287++B260 0C 00 0C 00
+ 287++B264 16 00 1E 00
+ 287++B268 3E 00 6C 00
+ 288++B26C 9E 00 3F 00      db 158,0,63,0,63,0,63,0,127,0,86,0,28,0,6,0
+ 288++B270 3F 00 3F 00
+ 288++B274 7F 00 56 00
+ 288++B278 1C 00 06 00
+ 289++B27C 04 80 08 40      db 4,128,8,64,19,32,19,32,23,160,19,32,31,224,27,96
+ 289++B280 13 20 13 20
+ 289++B284 17 A0 13 20
+ 289++B288 1F E0 1B 60
+ 290++B28C 27 90 0F C0      db 39,144,15,192,15,192,15,192,15,192,29,128,3,128,1,0
+ 290++B290 0F C0 0F C0
+ 290++B294 0F C0 1D 80
+ 290++B298 03 80 01 00
+ 291++B29C 08 00 08 00      db 8,0,8,0,12,0,12,0,26,0,30,0,31,0,13,128
+ 291++B2A0 0C 00 0C 00
+ 291++B2A4 1A 00 1E 00
+ 291++B2A8 1F 00 0D 80
+ 292++B2AC 1E 40 3F 00      db 30,64,63,0,63,0,63,0,63,128,26,128,14,0,24,0
+ 292++B2B0 3F 00 3F 00
+ 292++B2B4 3F 80 1A 80
+ 292++B2B8 0E 00 18 00
+ 293++B2BC 04 80 08 40      db 4,128,8,64,19,32,16,32,23,160,23,160,31,224,27,96
+ 293++B2C0 13 20 10 20
+ 293++B2C4 17 A0 17 A0
+ 293++B2C8 1F E0 1B 60
+ 294++B2CC 27 90 0F C0      db 39,144,15,192,15,192,15,192,15,192,6,224,7,0,2,0
+ 294++B2D0 0F C0 0F C0
+ 294++B2D4 0F C0 06 E0
+ 294++B2D8 07 00 02 00
+ 295++B2DC
+ 296++B2DC              CanguroSpriteRight:
+ 297++B2DC 00 00 18 00      db 0,0,24,0,4,0,7,0,2,128,3,192,7,192,15,0
+ 297++B2E0 04 00 07 00
+ 297++B2E4 02 80 03 C0
+ 297++B2E8 07 C0 0F 00
+ 298++B2EC 1F 00 1F 80      db 31,0,31,128,62,64,62,0,254,0,220,0,6,0,1,128
+ 298++B2F0 3E 40 3E 00
+ 298++B2F4 FE 00 DC 00
+ 298++B2F8 06 00 01 80
+ 299++B2FC 00 00 00 00      db 0,0,0,0,15,0,18,128,3,192,7,0,15,192,31,0
+ 299++B300 0F 00 12 80
+ 299++B304 03 C0 07 00
+ 299++B308 0F C0 1F 00
+ 300++B30C 1F 80 3F 40      db 31,128,63,64,63,0,254,0,220,0,8,0,4,0,2,0
+ 300++B310 3F 00 FE 00
+ 300++B314 DC 00 08 00
+ 300++B318 04 00 02 00
+ 301++B31C 00 00 18 00      db 0,0,24,0,4,0,7,0,2,192,3,128,7,0,15,128
+ 301++B320 04 00 07 00
+ 301++B324 02 C0 03 80
+ 301++B328 07 00 0F 80
+ 302++B32C 1F 40 1F 80      db 31,64,31,128,62,64,62,0,254,0,220,0,6,0,1,128
+ 302++B330 3E 40 3E 00
+ 302++B334 FE 00 DC 00
+ 302++B338 06 00 01 80
+ 303++B33C 00 00 00 00      db 0,0,0,0,32,0,16,0,14,0,5,0,7,128,14,0
+ 303++B340 20 00 10 00
+ 303++B344 0E 00 05 00
+ 303++B348 07 80 0E 00
+ 304++B34C 1F 80 1E 00      db 31,128,30,0,63,128,62,0,62,0,254,0,220,0,15,0
+ 304++B350 3F 80 3E 00
+ 304++B354 3E 00 FE 00
+ 304++B358 DC 00 0F 00
+ 305++B35C 20 00 20 00      db 32,0,32,0,48,0,48,0,104,0,120,0,124,0,54,0
+ 305++B360 30 00 30 00
+ 305++B364 68 00 78 00
+ 305++B368 7C 00 36 00
+ 306++B36C 79 00 FC 00      db 121,0,252,0,252,0,252,0,254,0,106,0,56,0,96,0
+ 306++B370 FC 00 FC 00
+ 306++B374 FE 00 6A 00
+ 306++B378 38 00 60 00
+ 307++B37C 12 00 21 00      db 18,0,33,0,76,128,76,128,94,128,76,128,127,128,109,128
+ 307++B380 4C 80 4C 80
+ 307++B384 5E 80 4C 80
+ 307++B388 7F 80 6D 80
+ 308++B38C 9E 40 3F 00      db 158,64,63,0,63,0,63,0,63,0,27,128,28,0,8,0
+ 308++B390 3F 00 3F 00
+ 308++B394 3F 00 1B 80
+ 308++B398 1C 00 08 00
+ 309++B39C 04 00 04 00      db 4,0,4,0,12,0,12,0,22,0,30,0,62,0,108,0
+ 309++B3A0 0C 00 0C 00
+ 309++B3A4 16 00 1E 00
+ 309++B3A8 3E 00 6C 00
+ 310++B3AC 9E 00 3F 00      db 158,0,63,0,63,0,63,0,127,0,86,0,28,0,6,0
+ 310++B3B0 3F 00 3F 00
+ 310++B3B4 7F 00 56 00
+ 310++B3B8 1C 00 06 00
+ 311++B3BC 12 00 21 00      db 18,0,33,0,76,128,64,128,94,128,94,128,127,128,109,128
+ 311++B3C0 4C 80 40 80
+ 311++B3C4 5E 80 5E 80
+ 311++B3C8 7F 80 6D 80
+ 312++B3CC 9E 40 3F 00      db 158,64,63,0,63,0,63,0,63,0,118,0,14,0,4,0
+ 312++B3D0 3F 00 3F 00
+ 312++B3D4 3F 00 76 00
+ 312++B3D8 0E 00 04 00
+ 313++B3DC
+ 314++B3DC              FioreSprite:
+ 315++B3DC 04 00 2A 80      db 4,0,42,128,85,64,43,128,68,64,175,160,95,64,32,128
+ 315++B3E0 55 40 2B 80
+ 315++B3E4 44 40 AF A0
+ 315++B3E8 5F 40 20 80
+ 316++B3EC 55 40 2A 80      db 85,64,42,128,4,0,4,0,8,0,62,0,65,0,129,0
+ 316++B3F0 04 00 04 00
+ 316++B3F4 08 00 3E 00
+ 316++B3F8 41 00 81 00
+ 317++B3FC 04 00 2A 80      db 4,0,42,128,85,64,43,128,68,64,190,160,85,64,32,128
+ 317++B400 55 40 2B 80
+ 317++B404 44 40 BE A0
+ 317++B408 55 40 20 80
+ 318++B40C 55 40 2A 80      db 85,64,42,128,4,0,4,0,28,0,35,0,64,128,0,0
+ 318++B410 04 00 04 00
+ 318++B414 1C 00 23 00
+ 318++B418 40 80 00 00
+ 319++B41C 04 00 2A 80      db 4,0,42,128,85,64,58,128,68,64,190,160,95,64,32,128
+ 319++B420 55 40 3A 80
+ 319++B424 44 40 BE A0
+ 319++B428 5F 40 20 80
+ 320++B42C 55 40 2A 80      db 85,64,42,128,4,0,4,0,7,0,24,128,32,64,0,0
+ 320++B430 04 00 04 00
+ 320++B434 07 00 18 80
+ 320++B438 20 40 00 00
+ 321++B43C 04 00 2A 80      db 4,0,42,128,85,64,58,128,68,64,175,160,95,64,42,128
+ 321++B440 55 40 3A 80
+ 321++B444 44 40 AF A0
+ 321++B448 5F 40 2A 80
+ 322++B44C 55 40 2A 80      db 85,64,42,128,4,0,4,0,2,0,15,128,16,64,16,32
+ 322++B450 04 00 04 00
+ 322++B454 02 00 0F 80
+ 322++B458 10 40 10 20
+ 323++B45C
+ 324++B45C              FacciaPallaSprite: ; This guardian (page 178, sprites 4-7) appears in On a Branch Over the Drive, Orangery, Dr Jones will never believe this, Under the Drive, Nomen Luni and Back Stairway.
+ 325++B45C 03 C0 0E F0      db 3,192,14,240,29,248,62,252,83,206,101,166,164,39,113,143
+ 325++B460 1D F8 3E FC
+ 325++B464 53 CE 65 A6
+ 325++B468 A4 27 71 8F
+ 326++B46C BF F7 55 EF      db 191,247,85,239,110,118,83,202,56,28,22,120,11,240,2,192
+ 326++B470 6E 76 53 CA
+ 326++B474 38 1C 16 78
+ 326++B478 0B F0 02 C0
+ 327++B47C 03 C0 0D F0      db 3,192,13,240,26,248,63,252,81,140,100,38,197,167,179,207
+ 327++B480 1A F8 3F FC
+ 327++B484 51 8C 64 26
+ 327++B488 C5 A7 B3 CF
+ 328++B48C 5D BB AA 77      db 93,187,170,119,95,250,114,78,56,28,28,56,11,240,2,192
+ 328++B490 5F FA 72 4E
+ 328++B494 38 1C 1C 38
+ 328++B498 0B F0 02 C0
+ 329++B49C 03 C0 0B F0      db 3,192,11,240,21,120,63,252,80,12,101,166,199,231,241,143
+ 329++B4A0 15 78 3F FC
+ 329++B4A4 50 0C 65 A6
+ 329++B4A8 C7 E7 F1 8F
+ 330++B4AC BE 7F DD F7      db 190,127,221,247,44,58,90,94,44,60,22,120,11,240,3,192
+ 330++B4B0 2C 3A 5A 5E
+ 330++B4B4 2C 3C 16 78
+ 330++B4B8 0B F0 03 C0
+ 331++B4BC 03 C0 0D F0      db 3,192,13,240,26,248,63,252,81,140,100,38,197,167,179,207
+ 331++B4C0 1A F8 3F FC
+ 331++B4C4 51 8C 64 26
+ 331++B4C8 C5 A7 B3 CF
+ 332++B4CC 5D BB AA 77      db 93,187,170,119,95,250,114,78,56,28,28,56,11,240,2,192
+ 332++B4D0 5F FA 72 4E
+ 332++B4D4 38 1C 1C 38
+ 332++B4D8 0B F0 02 C0
+ 333++B4DC
+ 334++B4DC              CandelabroSprite: ;This guardian (page 176, sprites 6-7) appears in The Hall and West  Wing.
+ 335++B4DC 01 80 00 00      db 1,128,0,0,1,128,69,145,1,128,137,162,69,145,1,128
+ 335++B4E0 01 80 45 91
+ 335++B4E4 01 80 89 A2
+ 335++B4E8 45 91 01 80
+ 336++B4EC CD B3 CD B3      db 205,179,205,179,205,179,205,179,35,196,18,72,13,176,0,0
+ 336++B4F0 CD B3 CD B3
+ 336++B4F4 23 C4 12 48
+ 336++B4F8 0D B0 00 00
+ 337++B4FC 01 80 00 00      db 1,128,0,0,1,128,137,162,1,128,69,145,137,162,1,128
+ 337++B500 01 80 89 A2
+ 337++B504 01 80 45 91
+ 337++B508 89 A2 01 80
+ 338++B50C CD B3 CD B3      db 205,179,205,179,205,179,205,179,35,196,18,72,13,176,0,0
+ 338++B510 CD B3 CD B3
+ 338++B514 23 C4 12 48
+ 338++B518 0D B0 00 00
+ 339++B51C
+ 340++B51C              FrecciaSpriteRight:
+ 341++B51C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 341++B520 00 00 00 00
+ 341++B524 00 00 00 00
+ 341++B528 01 00 01 80
+ 341++B52C 01 00 00 00
+ 341++B530 00 00 00 00
+ 341++B534 00 00 00 00
+ 341++B538 00 00 00 00
+ 342++B53C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 342++B540 00 00 00 00
+ 342++B544 00 00 00 00
+ 342++B548 01 00 01 80
+ 342++B54C 01 00 00 00
+ 342++B550 00 00 00 00
+ 342++B554 00 00 00 00
+ 342++B558 00 00 00 00
+ 343++B55C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 343++B560 00 00 00 00
+ 343++B564 00 00 00 00
+ 343++B568 01 00 01 80
+ 343++B56C 01 00 00 00
+ 343++B570 00 00 00 00
+ 343++B574 00 00 00 00
+ 343++B578 00 00 00 00
+ 344++B57C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 128, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 344++B580 00 00 00 00
+ 344++B584 00 00 00 00
+ 344++B588 01 00 01 80
+ 344++B58C 01 00 00 00
+ 344++B590 00 00 00 00
+ 344++B594 00 00 00 00
+ 344++B598 00 00 00 00
+ 345++B59C
+ 346++B59C              FrecciaSpriteLeft:
+ 347++B59C 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 347++B5A0 00 00 00 00
+ 347++B5A4 00 00 00 00
+ 347++B5A8 00 80 01 80
+ 347++B5AC 00 80 00 00
+ 347++B5B0 00 00 00 00
+ 347++B5B4 00 00 00 00
+ 347++B5B8 00 00 00 00
+ 348++B5BC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 348++B5C0 00 00 00 00
+ 348++B5C4 00 00 00 00
+ 348++B5C8 00 80 01 80
+ 348++B5CC 00 80 00 00
+ 348++B5D0 00 00 00 00
+ 348++B5D4 00 00 00 00
+ 348++B5D8 00 00 00 00
+ 349++B5DC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 349++B5E0 00 00 00 00
+ 349++B5E4 00 00 00 00
+ 349++B5E8 00 80 01 80
+ 349++B5EC 00 80 00 00
+ 349++B5F0 00 00 00 00
+ 349++B5F4 00 00 00 00
+ 349++B5F8 00 00 00 00
+ 350++B5FC 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 1, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 350++B600 00 00 00 00
+ 350++B604 00 00 00 00
+ 350++B608 00 80 01 80
+ 350++B60C 00 80 00 00
+ 350++B610 00 00 00 00
+ 350++B614 00 00 00 00
+ 350++B618 00 00 00 00
+ 351++B61C
+ 352++B61C              ;    FrecciaSpriteRight:
+ 353++B61C              ;    ; Frame 0
+ 354++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 355++B61C              ;    ; Frame 1
+ 356++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 357++B61C              ;    ; Frame 2
+ 358++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ 359++B61C              ;    ; Frame 3
+ 360++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 15, 128, 15, 192, 15, 192, 15, 128, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+ 361++B61C
+ 362++B61C              ;FrecciaSpriteLeft:
+ 363++B61C              ;    ; Frame 0
+ 364++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
+ 365++B61C              ;    ; Frame 1
+ 366++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
+ 367++B61C              ;    ; Frame 2
+ 368++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
+ 369++B61C              ;    ; Frame 3
+ 370++B61C              ;    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 192, 1, 240, 3, 240, 3, 240, 1, 240, 0, 192, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0
+ 371++B61C
+ 372++B61C              TroncheseSprite: ;This guardian (page 173, sprites 0-3) appears in On a Branch Over the Drive, Conservatory Roof and Tool  Shed.
+ 373++B61C 0C 00 0C 00      db 12,0,12,0,12,0,12,0,12,0,30,0,18,0,51,0
+ 373++B620 0C 00 0C 00
+ 373++B624 0C 00 1E 00
+ 373++B628 12 00 33 00
+ 374++B62C 3F 00 73 80      db 63,0,115,128,97,128,97,128,192,192,192,192,128,64,128,64
+ 374++B630 61 80 61 80
+ 374++B634 C0 C0 C0 C0
+ 374++B638 80 40 80 40
+ 375++B63C 08 40 08 40      db 8,64,8,64,12,192,4,128,7,128,7,128,12,192,28,224
+ 375++B640 0C C0 04 80
+ 375++B644 07 80 07 80
+ 375++B648 0C C0 1C E0
+ 376++B64C 3B 70 30 30      db 59,112,48,48,96,24,96,24,64,8,192,12,128,4,128,4
+ 376++B650 60 18 60 18
+ 376++B654 40 08 C0 0C
+ 376++B658 80 04 80 04
+ 377++B65C 08 40 08 40      db 8,64,8,64,12,192,4,128,7,128,7,128,12,192,28,224
+ 377++B660 0C C0 04 80
+ 377++B664 07 80 07 80
+ 377++B668 0C C0 1C E0
+ 378++B66C 3B 70 30 30      db 59,112,48,48,96,24,96,24,64,8,192,12,128,4,128,4
+ 378++B670 60 18 60 18
+ 378++B674 40 08 C0 0C
+ 378++B678 80 04 80 04
+ 379++B67C 0C 00 0C 00      db 12,0,12,0,12,0,12,0,12,0,30,0,18,0,51,0
+ 379++B680 0C 00 0C 00
+ 379++B684 0C 00 1E 00
+ 379++B688 12 00 33 00
+ 380++B68C 3F 00 73 80      db 63,0,115,128,97,128,97,128,192,192,192,192,128,64,128,64
+ 380++B690 61 80 61 80
+ 380++B694 C0 C0 C0 C0
+ 380++B698 80 40 80 40
+ 381++B69C
+ 382++B69C              PeriscopioSprite: ;: This guardian (page 177, sprites 0-7) is not used.
+ 383++B69C 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 383++B6A0 16 00 16 00
+ 383++B6A4 16 00 16 00
+ 383++B6A8 16 00 16 00
+ 384++B6AC FF C0 00 00      db 255,192,0,0,82,128,192,192,51,0,179,64,8,0,45,0
+ 384++B6B0 52 80 C0 C0
+ 384++B6B4 33 00 B3 40
+ 384++B6B8 08 00 2D 00
+ 385++B6BC 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 385++B6C0 16 00 16 00
+ 385++B6C4 16 00 16 00
+ 385++B6C8 16 00 16 00
+ 386++B6CC FF C0 00 00      db 255,192,0,0,52,128,144,0,51,64,51,192,160,0,52,128
+ 386++B6D0 34 80 90 00
+ 386++B6D4 33 40 33 C0
+ 386++B6D8 A0 00 34 80
+ 387++B6DC 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 387++B6E0 16 00 16 00
+ 387++B6E4 16 00 16 00
+ 387++B6E8 16 00 16 00
+ 388++B6EC FF C0 00 00      db 255,192,0,0,45,0,4,0,179,64,51,0,192,192,82,128
+ 388++B6F0 2D 00 04 00
+ 388++B6F4 B3 40 33 00
+ 388++B6F8 C0 C0 52 80
+ 389++B6FC 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 389++B700 16 00 16 00
+ 389++B704 16 00 16 00
+ 389++B708 16 00 16 00
+ 390++B70C FF C0 00 00      db 255,192,0,0,75,0,1,64,243,0,179,0,2,64,75,0
+ 390++B710 4B 00 01 40
+ 390++B714 F3 00 B3 00
+ 390++B718 02 40 4B 00
+ 391++B71C 00 40 01 80      db 0,64,1,128,2,64,5,192,11,192,11,192,23,192,23,192
+ 391++B720 02 40 05 C0
+ 391++B724 0B C0 0B C0
+ 391++B728 17 C0 17 C0
+ 392++B72C 16 40 16 00      db 22,64,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 392++B730 16 00 16 00
+ 392++B734 16 00 16 00
+ 392++B738 16 00 16 00
+ 393++B73C 0C 00 3F 00      db 12,0,63,0,33,0,76,128,76,128,33,0,63,0,30,0
+ 393++B740 21 00 4C 80
+ 393++B744 4C 80 21 00
+ 393++B748 3F 00 1E 00
+ 394++B74C 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 394++B750 16 00 16 00
+ 394++B754 16 00 16 00
+ 394++B758 16 00 16 00
+ 395++B75C 80 00 E0 00      db 128,0,224,0,176,0,184,0,188,0,188,0,190,0,254,0
+ 395++B760 B0 00 B8 00
+ 395++B764 BC 00 BC 00
+ 395++B768 BE 00 FE 00
+ 396++B76C 96 00 16 00      db 150,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 396++B770 16 00 16 00
+ 396++B774 16 00 16 00
+ 396++B778 16 00 16 00
+ 397++B77C 0C 00 37 00      db 12,0,55,0,47,0,95,128,95,128,47,0,47,0,22,0
+ 397++B780 2F 00 5F 80
+ 397++B784 5F 80 2F 00
+ 397++B788 2F 00 16 00
+ 398++B78C 16 00 16 00      db 22,0,22,0,22,0,22,0,22,0,22,0,22,0,22,0
+ 398++B790 16 00 16 00
+ 398++B794 16 00 16 00
+ 398++B798 16 00 16 00
+ 399++B79C
+ 400++B79C              NonninoSprite: ; This guardian (page 191, sprites 6-7) appears in Rescue Esmerelda and Above the West Bedroom.
+ 401++B79C 00 04 07 06      db 0,4,7,6,47,164,95,212,48,100,66,20,50,96,31,196
+ 401++B7A0 2F A4 5F D4
+ 401++B7A4 30 64 42 14
+ 401++B7A8 32 60 1F C4
+ 402++B7AC 08 82 07 2C      db 8,130,7,44,21,80,42,164,85,68,170,132,69,0,12,192
+ 402++B7B0 15 50 2A A4
+ 402++B7B4 55 44 AA 84
+ 402++B7B8 45 00 0C C0
+ 403++B7BC 00 00 07 00      db 0,0,7,0,47,164,80,86,34,36,82,84,63,228,23,68
+ 403++B7C0 2F A4 50 56
+ 403++B7C4 22 24 52 54
+ 403++B7C8 3F E4 17 44
+ 404++B7CC 08 80 07 04      db 8,128,7,4,21,82,42,172,85,64,170,132,69,4,25,132
+ 404++B7D0 15 52 2A AC
+ 404++B7D4 55 40 AA 84
+ 404++B7D8 45 04 19 84
+ 405++B7DC
+ 406++B7DC              ParruccaSprite: ; This guardian (page 176, sprites 4-5) appears in Rescue Esmerelda.
+ 407++B7DC 07 C0 08 20      db 7,192,8,32,10,160,8,32,11,160,16,16,37,72,10,160
+ 407++B7E0 0A A0 08 20
+ 407++B7E4 0B A0 10 10
+ 407++B7E8 25 48 0A A0
+ 408++B7EC 3D 78 46 C4      db 61,120,70,196,7,192,2,128,5,64,15,224,20,128,8,192
+ 408++B7F0 07 C0 02 80
+ 408++B7F4 05 40 0F E0
+ 408++B7F8 14 80 08 C0
+ 409++B7FC 07 C0 08 20      db 7,192,8,32,10,160,8,32,57,56,0,0,5,64,10,160
+ 409++B800 0A A0 08 20
+ 409++B804 39 38 00 00
+ 409++B808 05 40 0A A0
+ 410++B80C 1D 70 16 D0      db 29,112,22,208,23,208,10,160,5,64,15,224,2,80,6,32
+ 410++B810 17 D0 0A A0
+ 410++B814 05 40 0F E0
+ 410++B818 02 50 06 20
+ 411++B81C
+ 412++B81C              FrateSprite:
+ 413++B81C 0E 00 15 00      db 14,0,21,0,42,128,23,0,255,0,22,0,12,0,31,128
+ 413++B820 2A 80 17 00
+ 413++B824 FF 00 16 00
+ 413++B828 0C 00 1F 80
+ 414++B82C 3F 80 7F 00      db 63,128,127,0,42,0,127,0,111,0,127,0,24,0,56,0
+ 414++B830 2A 00 7F 00
+ 414++B834 6F 00 7F 00
+ 414++B838 18 00 38 00
+ 415++B83C 07 00 0A 80      db 7,0,10,128,21,64,11,128,255,128,11,0,6,0,15,192
+ 415++B840 15 40 0B 80
+ 415++B844 FF 80 0B 00
+ 415++B848 06 00 0F C0
+ 416++B84C 1F C0 3F 80      db 31,192,63,128,21,0,63,128,55,128,63,128,49,0,112,0
+ 416++B850 15 00 3F 80
+ 416++B854 37 80 3F 80
+ 416++B858 31 00 70 00
+ 417++B85C 0E 00 15 00      db 14,0,21,0,42,128,23,0,255,0,22,0,12,0,31,128
+ 417++B860 2A 80 17 00
+ 417++B864 FF 00 16 00
+ 417++B868 0C 00 1F 80
+ 418++B86C 3F 80 7F 00      db 63,128,127,0,42,0,127,0,111,0,127,0,99,0,6,0
+ 418++B870 2A 00 7F 00
+ 418++B874 6F 00 7F 00
+ 418++B878 63 00 06 00
+ 419++B87C 1C 00 2A 00      db 28,0,42,0,85,0,46,0,254,0,44,0,24,0,63,0
+ 419++B880 55 00 2E 00
+ 419++B884 FE 00 2C 00
+ 419++B888 18 00 3F 00
+ 420++B88C 7F 00 FE 00      db 127,0,254,0,84,0,254,0,222,0,254,0,140,0,28,0
+ 420++B890 54 00 FE 00
+ 420++B894 DE 00 FE 00
+ 420++B898 8C 00 1C 00
+ 421++B89C 38 00 54 00      db 56,0,84,0,170,0,116,0,127,0,52,0,24,0,252,0
+ 421++B8A0 AA 00 74 00
+ 421++B8A4 7F 00 34 00
+ 421++B8A8 18 00 FC 00
+ 422++B8AC FE 00 7F 00      db 254,0,127,0,42,0,127,0,123,0,127,0,49,0,56,0
+ 422++B8B0 2A 00 7F 00
+ 422++B8B4 7B 00 7F 00
+ 422++B8B8 31 00 38 00
+ 423++B8BC 38 00 54 00      db 56,0,84,0,170,0,116,0,127,128,52,0,24,0,252,0
+ 423++B8C0 AA 00 74 00
+ 423++B8C4 7F 80 34 00
+ 423++B8C8 18 00 FC 00
+ 424++B8CC FE 00 7F 00      db 254,0,127,0,42,0,127,0,123,0,127,0,99,0,48,0
+ 424++B8D0 2A 00 7F 00
+ 424++B8D4 7B 00 7F 00
+ 424++B8D8 63 00 30 00
+ 425++B8DC 38 00 54 00      db 56,0,84,0,170,0,116,0,127,192,52,0,24,0,252,0
+ 425++B8E0 AA 00 74 00
+ 425++B8E4 7F C0 34 00
+ 425++B8E8 18 00 FC 00
+ 426++B8EC FE 00 7F 00      db 254,0,127,0,42,0,127,0,123,0,127,0,35,0,3,128
+ 426++B8F0 2A 00 7F 00
+ 426++B8F4 7B 00 7F 00
+ 426++B8F8 23 00 03 80
+ 427++B8FC 38 00 54 00      db 56,0,84,0,170,0,116,0,127,128,52,0,24,0,252,0
+ 427++B900 AA 00 74 00
+ 427++B904 7F 80 34 00
+ 427++B908 18 00 FC 00
+ 428++B90C FE 00 7F 00      db 254,0,127,0,42,0,127,0,123,0,127,0,12,0,14,0
+ 428++B910 2A 00 7F 00
+ 428++B914 7B 00 7F 00
+ 428++B918 0C 00 0E 00
+ 429++B91C
+ 430++B91C              FaceHellHR:
+ 431++B91C 15 03 2A BE      db 21,3,42,190,21,94,74,168,53,92,138,174,109,92,153,249
+ 431++B920 15 5E 4A A8
+ 431++B924 35 5C 8A AE
+ 431++B928 6D 5C 99 F9
+ 432++B92C 6E BF DD 63      db 110,191,221,99,46,73,89,129,4,130,43,198,18,252,12,253
+ 432++B930 2E 49 59 81
+ 432++B934 04 82 2B C6
+ 432++B938 12 FC 0C FD
+ 433++B93C              FaceHellHL:
+ 434++B93C 40 A8 FD 54      db 64,168,253,84,122,168,21,82,58,172,117,81,58,182,159,153
+ 434++B940 7A A8 15 52
+ 434++B944 3A AC 75 51
+ 434++B948 3A B6 9F 99
+ 435++B94C FD 76 C6 BB      db 253,118,198,187,146,116,129,154,65,32,99,212,63,72,191,48
+ 435++B950 92 74 81 9A
+ 435++B954 41 20 63 D4
+ 435++B958 3F 48 BF 30
+ 436++B95C              FaceHellLR:
+ 437++B95C FD BF BF EF      db 253,191,191,239,234,215,170,69,104,212,72,132,64,4,64,1
+ 437++B960 EA D7 AA 45
+ 437++B964 68 D4 48 84
+ 437++B968 40 04 40 01
+ 438++B96C 50 00 12 0A      db 80,0,18,10,64,12,42,34,20,168,32,132,20,40,5,32
+ 438++B970 40 0C 2A 22
+ 438++B974 14 A8 20 84
+ 438++B978 14 28 05 20
+ 439++B97C              FaceHellLL:
+ 440++B97C FD BF FF FB      db 253,191,255,251,172,215,170,209,42,84,130,68,66,1,8,4
+ 440++B980 AC D7 AA D1
+ 440++B984 2A 54 82 44
+ 440++B988 42 01 08 04
+ 441++B98C 4A 10 22 82      db 74,16,34,130,8,168,20,4,10,144,1,64,0,0,0,0
+ 441++B990 08 A8 14 04
+ 441++B994 0A 90 01 40
+ 441++B998 00 00 00 00
+ 442++B99C
+ 443++B99C              PinzaGiaccioSprite: ; This guardian (page 174, sprites 0-3) appears in To the Kitchens    Main Stairway, Halfway up the East Wall, Conservatory Roof and The Bow.
+ 444++B99C 7E 00 99 00      db 126,0,153,0,255,0,129,0,126,0,24,0,36,0,36,0
+ 444++B9A0 FF 00 81 00
+ 444++B9A4 7E 00 18 00
+ 444++B9A8 24 00 24 00
+ 445++B9AC 42 00 42 00      db 66,0,66,0,129,0,231,0,165,0,195,0,165,0,231,0
+ 445++B9B0 81 00 E7 00
+ 445++B9B4 A5 00 C3 00
+ 445++B9B8 A5 00 E7 00
+ 446++B9BC 00 00 1F 80      db 0,0,31,128,38,64,57,192,48,192,31,128,9,0,16,128
+ 446++B9C0 26 40 39 C0
+ 446++B9C4 30 C0 1F 80
+ 446++B9C8 09 00 10 80
+ 447++B9CC 20 40 40 20      db 32,64,64,32,128,16,224,112,160,80,192,48,160,80,224,112
+ 447++B9D0 80 10 E0 70
+ 447++B9D4 A0 50 C0 30
+ 447++B9D8 A0 50 E0 70
+ 448++B9DC 00 00 00 00      db 0,0,0,0,0,0,7,224,9,144,14,112,14,112,6,96
+ 448++B9E0 00 00 07 E0
+ 448++B9E4 09 90 0E 70
+ 448++B9E8 0E 70 06 60
+ 449++B9EC 1B D8 60 06      db 27,216,96,6,128,1,224,7,160,5,192,3,160,5,224,7
+ 449++B9F0 80 01 E0 07
+ 449++B9F4 A0 05 C0 03
+ 449++B9F8 A0 05 E0 07
+ 450++B9FC 00 00 1F 80      db 0,0,31,128,38,64,57,192,48,192,31,128,9,0,16,128
+ 450++BA00 26 40 39 C0
+ 450++BA04 30 C0 1F 80
+ 450++BA08 09 00 10 80
+ 451++BA0C 20 40 40 20      db 32,64,64,32,128,16,224,112,160,80,192,48,160,80,224,112
+ 451++BA10 80 10 E0 70
+ 451++BA14 A0 50 C0 30
+ 451++BA18 A0 50 E0 70
+ 452++BA1C
+ 453++BA1C              RuotaSprite: ;The following entity definition (92) is used in To the Kitchens    Main Stairway and Back Stairway.
+ 454++BA1C 76 00 00 00      db 118,0,0,0,110,0,118,0,110,0,0,0,118,0,110,0
+ 454++BA20 6E 00 76 00
+ 454++BA24 6E 00 00 00
+ 454++BA28 76 00 6E 00
+ 455++BA2C 00 00 76 00      db 0,0,118,0,0,0,0,0,110,0,118,0,0,0,110,0
+ 455++BA30 00 00 00 00
+ 455++BA34 6E 00 76 00
+ 455++BA38 00 00 6E 00
+ 456++BA3C 1D 80 2A 00      db 29,128,42,0,39,96,81,176,75,208,144,128,170,232,148,184
+ 456++BA40 27 60 51 B0
+ 456++BA44 4B D0 90 80
+ 456++BA48 AA E8 94 B8
+ 457++BA4C 91 80 AA D8      db 145,128,170,216,145,0,85,0,75,176,43,96,36,0,29,128
+ 457++BA50 91 00 55 00
+ 457++BA54 4B B0 2B 60
+ 457++BA58 24 00 1D 80
+ 458++BA5C 03 C0 0C 30      db 3,192,12,48,16,152,50,20,104,130,64,42,181,17,200,69
+ 458++BA60 10 98 32 14
+ 458++BA64 68 82 40 2A
+ 458++BA68 B5 11 C8 45
+ 459++BA6C A4 91 9A 05      db 164,145,154,5,72,66,85,10,40,84,18,136,13,112,3,192
+ 459++BA70 48 42 55 0A
+ 459++BA74 28 54 12 88
+ 459++BA78 0D 70 03 C0
+ 460++BA7C 0D C0 02 A0      db 13,192,2,160,55,32,108,80,94,144,8,72,186,168,233,72
+ 460++BA80 37 20 6C 50
+ 460++BA84 5E 90 08 48
+ 460++BA88 BA A8 E9 48
+ 461++BA8C 0C 48 DA A8      db 12,72,218,168,4,72,5,80,110,144,54,160,1,32,13,192
+ 461++BA90 04 48 05 50
+ 461++BA94 6E 90 36 A0
+ 461++BA98 01 20 0D C0
+ 462++BA9C
+ 463++BA9C              SalieraSprite: ;This guardian (page 183, sprites 0-1) appears in The Kitchen and West of Kitchen.
+ 464++BA9C 0A A0 15 50      db 10,160,21,80,10,160,5,66,5,69,5,69,7,194,13,98
+ 464++BAA0 0A A0 05 42
+ 464++BAA4 05 45 05 45
+ 464++BAA8 07 C2 0D 62
+ 465++BAAC 0F E3 3C 7F      db 15,227,60,127,123,191,239,227,174,226,71,194,206,192,192,224
+ 465++BAB0 7B BF EF E3
+ 465++BAB4 AE E2 47 C2
+ 465++BAB8 CE C0 C0 E0
+ 466++BABC C0 00 CA A0      db 192,0,202,160,213,80,202,160,69,64,69,66,167,197,205,101
+ 466++BAC0 D5 50 CA A0
+ 466++BAC4 45 40 45 42
+ 466++BAC8 A7 C5 CD 65
+ 467++BACC 6F E2 7C 7A      db 111,226,124,122,58,191,15,239,14,227,7,194,6,226,14,2
+ 467++BAD0 3A BF 0F EF
+ 467++BAD4 0E E3 07 C2
+ 467++BAD8 06 E2 0E 02
+ 468++BADC
+ 469++BADC
+ 470++BADC              GelatoSprite:
+ 471++BADC 0C 00 36 80      db 12,0,54,128,127,64,126,128,253,0,254,128,255,128,255,0
+ 471++BAE0 7F 40 7E 80
+ 471++BAE4 FD 00 FE 80
+ 471++BAE8 FF 80 FF 00
+ 472++BAEC 55 00 2A 00      db 85,0,42,0,20,0,42,0,20,0,8,0,20,0,8,0
+ 472++BAF0 14 00 2A 00
+ 472++BAF4 14 00 08 00
+ 472++BAF8 14 00 08 00
+ 473++BAFC 0C 00 36 80      db 12,0,54,128,127,64,126,128,253,0,254,128,255,128,255,0
+ 473++BB00 7F 40 7E 80
+ 473++BB04 FD 00 FE 80
+ 473++BB08 FF 80 FF 00
+ 474++BB0C D5 00 AA 00      db 213,0,170,0,20,0,42,0,20,0,8,0,20,0,8,0
+ 474++BB10 14 00 2A 00
+ 474++BB14 14 00 08 00
+ 474++BB18 14 00 08 00
+ 475++BB1C 0C 00 36 80      db 12,0,54,128,127,64,126,128,253,0,254,128,255,128,255,0
+ 475++BB20 7F 40 7E 80
+ 475++BB24 FD 00 FE 80
+ 475++BB28 FF 80 FF 00
+ 476++BB2C 55 00 AA 00      db 85,0,170,0,20,0,42,0,148,0,8,0,20,0,8,0
+ 476++BB30 14 00 2A 00
+ 476++BB34 94 00 08 00
+ 476++BB38 14 00 08 00
+ 477++BB3C 0C 00 36 80      db 12,0,54,128,127,64,126,128,253,0,254,128,255,128,255,0
+ 477++BB40 7F 40 7E 80
+ 477++BB44 FD 00 FE 80
+ 477++BB48 FF 80 FF 00
+ 478++BB4C D5 00 AA 00      db 213,0,170,0,20,0,42,0,20,0,8,0,20,0,8,0
+ 478++BB50 14 00 2A 00
+ 478++BB54 14 00 08 00
+ 478++BB58 14 00 08 00
+ 479++BB5C
+ 480++BB5C              PinguinoSprite:
+ 481++BB5C 18 00 3C 00      db 24,0,60,0,212,0,46,0,58,0,58,0,90,0,93,0
+ 481++BB60 D4 00 2E 00
+ 481++BB64 3A 00 3A 00
+ 481++BB68 5A 00 5D 00
+ 482++BB6C 4F 00 43 00      db 79,0,67,0,33,128,34,0,30,0,20,0,19,0,60,0
+ 482++BB70 21 80 22 00
+ 482++BB74 1E 00 14 00
+ 482++BB78 13 00 3C 00
+ 483++BB7C 18 00 3C 00      db 24,0,60,0,252,0,46,0,58,0,58,0,124,0,94,0
+ 483++BB80 FC 00 2E 00
+ 483++BB84 3A 00 3A 00
+ 483++BB88 7C 00 5E 00
+ 484++BB8C 47 00 41 80      db 71,0,65,128,33,0,34,0,30,0,8,0,8,0,28,0
+ 484++BB90 21 00 22 00
+ 484++BB94 1E 00 08 00
+ 484++BB98 08 00 1C 00
+ 485++BB9C 18 00 BC 00      db 24,0,188,0,84,0,174,0,58,0,58,0,90,0,93,0
+ 485++BBA0 54 00 AE 00
+ 485++BBA4 3A 00 3A 00
+ 485++BBA8 5A 00 5D 00
+ 486++BBAC 4F 00 43 00      db 79,0,67,0,33,128,34,0,30,0,20,0,99,0,20,0
+ 486++BBB0 21 80 22 00
+ 486++BBB4 1E 00 14 00
+ 486++BBB8 63 00 14 00
+ 487++BBBC 18 00 2C 00      db 24,0,44,0,212,0,46,0,58,0,58,0,90,0,93,0
+ 487++BBC0 D4 00 2E 00
+ 487++BBC4 3A 00 3A 00
+ 487++BBC8 5A 00 5D 00
+ 488++BBCC 4F 00 43 00      db 79,0,67,0,33,128,34,0,30,0,9,64,8,128,29,0
+ 488++BBD0 21 80 22 00
+ 488++BBD4 1E 00 09 40
+ 488++BBD8 08 80 1D 00
+ 489++BBDC 06 00 0D 00      db 6,0,13,0,10,192,29,0,23,0,23,0,22,128,46,128
+ 489++BBE0 0A C0 1D 00
+ 489++BBE4 17 00 17 00
+ 489++BBE8 16 80 2E 80
+ 490++BBEC 3C 80 30 80      db 60,128,48,128,97,0,17,0,30,0,164,0,68,0,46,0
+ 490++BBF0 61 00 11 00
+ 490++BBF4 1E 00 A4 00
+ 490++BBF8 44 00 2E 00
+ 491++BBFC 06 00 0F 40      db 6,0,15,64,10,128,29,64,23,0,23,0,22,128,46,128
+ 491++BC00 0A 80 1D 40
+ 491++BC04 17 00 17 00
+ 491++BC08 16 80 2E 80
+ 492++BC0C 3C 80 30 80      db 60,128,48,128,97,0,17,0,30,0,10,0,49,128,10,0
+ 492++BC10 61 00 11 00
+ 492++BC14 1E 00 0A 00
+ 492++BC18 31 80 0A 00
+ 493++BC1C 06 00 0F 00      db 6,0,15,0,15,192,29,0,23,0,23,0,15,128,30,128
+ 493++BC20 0F C0 1D 00
+ 493++BC24 17 00 17 00
+ 493++BC28 0F 80 1E 80
+ 494++BC2C 38 80 60 80      db 56,128,96,128,33,0,17,0,30,0,4,0,4,0,14,0
+ 494++BC30 21 00 11 00
+ 494++BC34 1E 00 04 00
+ 494++BC38 04 00 0E 00
+ 495++BC3C 06 00 0F 00      db 6,0,15,0,10,192,29,0,23,0,23,0,22,128,46,128
+ 495++BC40 0A C0 1D 00
+ 495++BC44 17 00 17 00
+ 495++BC48 16 80 2E 80
+ 496++BC4C 3C 80 30 80      db 60,128,48,128,97,0,17,0,30,0,20,0,100,0,30,0
+ 496++BC50 61 00 11 00
+ 496++BC54 1E 00 14 00
+ 496++BC58 64 00 1E 00
+ 497++BC5C
+ 498++BC5C              MuroSprite:
+ 499++BC5C 20 04 AE EC      db 32,4,174,236,187,125,224,7,189,181,160,4,59,124,0,0
+ 499++BC60 BB 7D E0 07
+ 499++BC64 BD B5 A0 04
+ 499++BC68 3B 7C 00 00
+ 500++BC6C 1D B0 20 04      db 29,176,32,4,59,124,162,68,253,183,160,4,59,220,32,4
+ 500++BC70 3B 7C A2 44
+ 500++BC74 FD B7 A0 04
+ 500++BC78 3B DC 20 04
+ 501++BC7C 20 04 37 B4      db 32,4,55,180,160,4,251,127,160,4,61,180,32,4,27,120
+ 501++BC80 A0 04 FB 7F
+ 501++BC84 A0 04 3D B4
+ 501++BC88 20 04 1B 78
+ 502++BC8C 00 00 3D B4      db 0,0,61,180,162,68,187,125,224,7,189,181,183,236,32,4
+ 502++BC90 A2 44 BB 7D
+ 502++BC94 E0 07 BD B5
+ 502++BC98 B7 EC 20 04
+ 503++BC9C 20 04 3A DC      db 32,4,58,220,61,189,224,7,59,117,32,4,61,188,0,0
+ 503++BCA0 3D BD E0 07
+ 503++BCA4 3B 75 20 04
+ 503++BCA8 3D BC 00 00
+ 504++BCAC 1B 70 20 04      db 27,112,32,4,61,189,162,69,251,119,160,5,61,237,32,4
+ 504++BCB0 3D BD A2 45
+ 504++BCB4 FB 77 A0 05
+ 504++BCB8 3D ED 20 04
+ 505++BCBC 20 04 3B 75      db 32,4,59,117,160,5,253,191,160,5,59,117,32,4,29,184
+ 505++BCC0 A0 05 FD BF
+ 505++BCC4 A0 05 3B 75
+ 505++BCC8 20 04 1D B8
+ 506++BCCC 00 00 3B 74      db 0,0,59,116,36,132,61,189,224,7,59,117,46,236,32,4
+ 506++BCD0 24 84 3D BD
+ 506++BCD4 E0 07 3B 75
+ 506++BCD8 2E EC 20 04
+ 507++BCDC
+ 508++BCDC              DiavolettoSprite:
+ 509++BCDC 00 00 00 00      db 0,0,0,0,0,0,2,2,34,2,169,84,168,216,113,116
+ 509++BCE0 00 00 02 02
+ 509++BCE4 22 02 A9 54
+ 509++BCE8 A8 D8 71 74
+ 510++BCEC 22 DA 3B AE      db 34,218,59,174,46,171,36,249,32,219,32,216,1,84,2,138
+ 510++BCF0 2E AB 24 F9
+ 510++BCF4 20 DB 20 D8
+ 510++BCF8 01 54 02 8A
+ 511++BCFC 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
+ 511++BD00 02 02 01 74
+ 511++BD04 00 D8 51 54
+ 511++BD08 52 FA 23 DE
+ 512++BD0C E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
+ 512++BD10 18 D9 08 D9
+ 512++BD14 09 54 06 8A
+ 512++BD18 04 00 00 00
+ 513++BD1C 02 02 03 8E      db 2,2,3,142,0,248,1,84,2,218,3,254,17,139,75,169
+ 513++BD20 00 F8 01 54
+ 513++BD24 02 DA 03 FE
+ 513++BD28 11 8B 4B A9
+ 514++BD2C 2B FB 96 F8      db 43,251,150,248,108,216,5,84,2,138,1,0,0,128,0,64
+ 514++BD30 6C D8 05 54
+ 514++BD34 02 8A 01 00
+ 514++BD38 00 80 00 40
+ 515++BD3C 00 00 02 02      db 0,0,2,2,2,2,1,116,0,216,81,84,82,250,35,222
+ 515++BD40 02 02 01 74
+ 515++BD44 00 D8 51 54
+ 515++BD48 52 FA 23 DE
+ 516++BD4C E7 AB 1E F9      db 231,171,30,249,24,217,8,217,9,84,6,138,4,0,0,0
+ 516++BD50 18 D9 08 D9
+ 516++BD54 09 54 06 8A
+ 516++BD58 04 00 00 00
+ 517++BD5C
+ 518++BD5C              VecchiaSprite:
+ 519++BD5C                  ; Frame 1
+ 520++BD5C 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,248,63,252
+ 520++BD60 01 E0 01 40
+ 520++BD64 01 E0 07 80
+ 520++BD68 1F F8 3F FC
+ 521++BD6C 37 6C 14 98      db 55,108,20,152,15,240,15,240,15,240,2,64,2,64,6,96
+ 521++BD70 0F F0 0F F0
+ 521++BD74 0F F0 02 40
+ 521++BD78 02 40 06 60
+ 522++BD7C                  ; Frame 2
+ 523++BD7C 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,248,63,252
+ 523++BD80 01 E0 01 40
+ 523++BD84 01 E0 07 80
+ 523++BD88 1F F8 3F FC
+ 524++BD8C 37 6C 14 98      db 55,108,20,152,15,240,15,240,15,240,2,64,6,64,2,96
+ 524++BD90 0F F0 0F F0
+ 524++BD94 0F F0 02 40
+ 524++BD98 06 40 02 60
+ 525++BD9C                  ; Frame 3
+ 526++BD9C 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,252,63,254
+ 526++BDA0 01 E0 01 40
+ 526++BDA4 01 E0 07 80
+ 526++BDA8 1F FC 3F FE
+ 527++BDAC 37 66 14 92      db 55,102,20,146,15,240,15,240,15,240,2,64,2,64,6,96
+ 527++BDB0 0F F0 0F F0
+ 527++BDB4 0F F0 02 40
+ 527++BDB8 02 40 06 60
+ 528++BDBC                  ; Frame 4
+ 529++BDBC 03 00 03 C0      db 3,0,3,192,1,224,1,64,1,224,7,128,31,254,63,254
+ 529++BDC0 01 E0 01 40
+ 529++BDC4 01 E0 07 80
+ 529++BDC8 1F FE 3F FE
+ 530++BDCC 37 60 14 90      db 55,96,20,144,15,240,15,240,15,240,2,64,2,64,6,96
+ 530++BDD0 0F F0 0F F0
+ 530++BDD4 0F F0 02 40
+ 530++BDD8 02 40 06 60
+ 531++BDDC
+ 532++BDDC              PiedeSprite:
+ 533++BDDC                  ; Frame 1
+ 534++BDDC 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
+ 534++BDE0 10 80 10 80
+ 534++BDE4 10 80 10 80
+ 534++BDE8 10 80 20 80
+ 535++BDEC 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
+ 535++BDF0 88 35 84 09
+ 535++BDF4 80 01 80 02
+ 535++BDF8 43 8D 3C 76
+ 536++BDFC                  ; Frame 2
+ 537++BDFC 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
+ 537++BE00 10 80 10 80
+ 537++BE04 10 80 10 80
+ 537++BE08 10 80 20 80
+ 538++BE0C 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
+ 538++BE10 88 35 84 09
+ 538++BE14 80 01 80 02
+ 538++BE18 43 8D 3C 76
+ 539++BE1C                  ; Frame 3
+ 540++BE1C 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
+ 540++BE20 10 80 10 80
+ 540++BE24 10 80 10 80
+ 540++BE28 10 80 20 80
+ 541++BE2C 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
+ 541++BE30 88 35 84 09
+ 541++BE34 80 01 80 02
+ 541++BE38 43 8D 3C 76
+ 542++BE3C                  ; Frame 4
+ 543++BE3C 10 80 10 80      db 16,128,16,128,16,128,16,128,16,128,16,128,16,128,32,128
+ 543++BE40 10 80 10 80
+ 543++BE44 10 80 10 80
+ 543++BE48 10 80 20 80
+ 544++BE4C 20 80 48 42      db 32,128,72,66,136,53,132,9,128,1,128,2,67,141,60,118
+ 544++BE50 88 35 84 09
+ 544++BE54 80 01 80 02
+ 544++BE58 43 8D 3C 76
+ 545++BE5C
+ 546++BE5C              IpnosiSprite:
+ 547++BE5C 0F F0 17 E8      db 15,240,23,232,24,24,55,204,40,36,83,146,100,74,169,43
+ 547++BE60 18 18 37 CC
+ 547++BE64 28 24 53 92
+ 547++BE68 64 4A A9 2B
+ 548++BE6C AA 2B 6A 4A      db 170,43,106,74,105,146,36,36,51,204,24,24,23,232,15,240
+ 548++BE70 69 92 24 24
+ 548++BE74 33 CC 18 18
+ 548++BE78 17 E8 0F F0
+ 549++BE7C 00 E0 07 F0      db 0,224,7,240,56,24,115,204,100,38,73,147,82,75,212,43
+ 549++BE80 38 18 73 CC
+ 549++BE84 64 26 49 93
+ 549++BE88 52 4B D4 2B
+ 550++BE8C D5 2A D4 CA      db 213,42,212,202,210,18,73,228,36,12,19,244,8,120,7,128
+ 550++BE90 D2 12 49 E4
+ 550++BE94 24 0C 13 F4
+ 550++BE98 08 78 07 80
+ 551++BE9C 01 80 07 E0      db 1,128,7,224,24,24,115,206,164,37,201,149,210,85,212,85
+ 551++BEA0 18 18 73 CE
+ 551++BEA4 A4 25 C9 95
+ 551++BEA8 D2 55 D4 55
+ 552++BEAC D4 95 D2 25      db 212,149,210,37,201,201,228,19,115,230,24,24,7,224,1,128
+ 552++BEB0 C9 C9 E4 13
+ 552++BEB4 73 E6 18 18
+ 552++BEB8 07 E0 01 80
+ 553++BEBC 07 00 08 E0      db 7,0,8,224,31,220,48,38,103,146,200,74,211,42,212,171
+ 553++BEC0 1F DC 30 26
+ 553++BEC4 67 92 C8 4A
+ 553++BEC8 D3 2A D4 AB
+ 554++BECC 54 2B 52 4B      db 84,43,82,75,73,147,36,38,51,204,40,24,31,240,1,224
+ 554++BED0 49 93 24 26
+ 554++BED4 33 CC 28 18
+ 554++BED8 1F F0 01 E0
+ 555++BEDC
+ 556++BEDC              BotteSprite:
+ 557++BEDC                  ; Frame 1
+ 558++BEDC 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
+ 558++BEE0 00 00 6F F6
+ 558++BEE4 EF F7 EF F7
+ 558++BEE8 D5 5B DB BB
+ 559++BEEC D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
+ 559++BEF0 ED 77 EE F7
+ 559++BEF4 6D 76 00 00
+ 559++BEF8 77 EE 37 EC
+ 560++BEFC                  ; Frame 2
+ 561++BEFC 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
+ 561++BF00 00 00 6F F6
+ 561++BF04 EF F7 EF F7
+ 561++BF08 D5 5B DB BB
+ 562++BF0C D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
+ 562++BF10 ED 77 EE F7
+ 562++BF14 6D 76 00 00
+ 562++BF18 77 EE 37 EC
+ 563++BF1C                  ; Frame 3
+ 564++BF1C 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
+ 564++BF20 00 00 6F F6
+ 564++BF24 EF F7 EF F7
+ 564++BF28 D5 5B DB BB
+ 565++BF2C D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
+ 565++BF30 ED 77 EE F7
+ 565++BF34 6D 76 00 00
+ 565++BF38 77 EE 37 EC
+ 566++BF3C                  ; Frame 4
+ 567++BF3C 37 EC 77 EE      db 55,236,119,238,0,0,111,246,239,247,239,247,213,91,219,187
+ 567++BF40 00 00 6F F6
+ 567++BF44 EF F7 EF F7
+ 567++BF48 D5 5B DB BB
+ 568++BF4C D5 5B DF FB      db 213,91,223,251,237,119,238,247,109,118,0,0,119,238,55,236
+ 568++BF50 ED 77 EE F7
+ 568++BF54 6D 76 00 00
+ 568++BF58 77 EE 37 EC
+ 569++BF5C
+ 570++BF5C              OndaSprite:
+ 571++BF5C 00 03 00 0F      db 0,3,0,15,0,31,128,63,192,127,209,255,95,255,159,255
+ 571++BF60 00 1F 80 3F
+ 571++BF64 C0 7F D1 FF
+ 571++BF68 5F FF 9F FF
+ 572++BF6C CF FF D3 FF      db 207,255,211,255,223,252,255,240,255,224,127,192,63,128,14,0
+ 572++BF70 DF FC FF F0
+ 572++BF74 FF E0 7F C0
+ 572++BF78 3F 80 0E 00
+ 573++BF7C 00 00 00 00      db 0,0,0,0,80,1,216,3,156,7,79,31,215,255,219,255
+ 573++BF80 50 01 D8 03
+ 573++BF84 9C 07 4F 1F
+ 573++BF88 D7 FF DB FF
+ 574++BF8C FF FF FF FF      db 255,255,255,255,255,255,255,255,143,254,7,252,3,248,0,224
+ 574++BF90 FF FF FF FF
+ 574++BF94 8F FE 07 FC
+ 574++BF98 03 F8 00 E0
+ 575++BF9C 00 00 03 80      db 0,0,3,128,7,192,143,192,223,224,219,241,87,255,143,255
+ 575++BFA0 07 C0 8F C0
+ 575++BFA4 DF E0 DB F1
+ 575++BFA8 57 FF 8F FF
+ 576++BFAC DF FF DF FF      db 223,255,223,255,255,255,252,127,248,63,112,63,0,31,0,14
+ 576++BFB0 FF FF FC 7F
+ 576++BFB4 F8 3F 70 3F
+ 576++BFB8 00 1F 00 0E
+ 577++BFBC 00 38 00 FE      db 0,56,0,254,1,255,131,255,199,255,223,255,95,255,155,255
+ 577++BFC0 01 FF 83 FF
+ 577++BFC4 C7 FF DF FF
+ 577++BFC8 5F FF 9B FF
+ 578++BFCC C7 FF DF FF      db 199,255,223,255,223,199,255,1,254,0,124,0,56,0,0,0
+ 578++BFD0 DF C7 FF 01
+ 578++BFD4 FE 00 7C 00
+ 578++BFD8 38 00 00 00
+ 579++BFDC
+ 580++BFDC              PalazzoSprite:
+ 581++BFDC 03 00 04 80      db 3,0,4,128,5,192,11,160,21,64,23,96,23,96,31,224
+ 581++BFE0 05 C0 0B A0
+ 581++BFE4 15 40 17 60
+ 581++BFE8 17 60 1F E0
+ 582++BFEC 13 90 2D 68      db 19,144,45,104,47,120,47,120,47,120,47,120,175,121,127,254
+ 582++BFF0 2F 78 2F 78
+ 582++BFF4 2F 78 2F 78
+ 582++BFF8 AF 79 7F FE
+ 583++BFFC 00 C0 01 20      db 0,192,1,32,1,112,2,232,5,80,5,216,5,216,7,248
+ 583++C000 01 70 02 E8
+ 583++C004 05 50 05 D8
+ 583++C008 05 D8 07 F8
+ 584++C00C 09 C8 16 B4      db 9,200,22,180,23,188,23,188,23,188,23,188,151,189,127,254
+ 584++C010 17 BC 17 BC
+ 584++C014 17 BC 17 BC
+ 584++C018 97 BD 7F FE
+ 585++C01C 03 00 04 80      db 3,0,4,128,5,192,11,160,21,64,23,96,23,96,31,224
+ 585++C020 05 C0 0B A0
+ 585++C024 15 40 17 60
+ 585++C028 17 60 1F E0
+ 586++C02C 13 90 2D 68      db 19,144,45,104,47,120,47,120,47,120,47,120,175,121,127,254
+ 586++C030 2F 78 2F 78
+ 586++C034 2F 78 2F 78
+ 586++C038 AF 79 7F FE
+ 587++C03C 00 C0 01 20      db 0,192,1,32,1,112,2,232,5,80,5,216,5,216,7,248
+ 587++C040 01 70 02 E8
+ 587++C044 05 50 05 D8
+ 587++C048 05 D8 07 F8
+ 588++C04C 09 C8 16 B4      db 9,200,22,180,23,188,23,188,23,188,23,188,151,189,127,254
+ 588++C050 17 BC 17 BC
+ 588++C054 17 BC 17 BC
+ 588++C058 97 BD 7F FE
+ 589++C05C
+ 590++C05C              VaterSprite:
+ 591++C05C              VaterSpriteRight:
+ 592++C05C              Vater:
+ 593++C05C C0 00 C0 00      db 192,0,192,0,192,0,192,0,192,0,192,0,192,0,223,192
+ 593++C060 C0 00 C0 00
+ 593++C064 C0 00 C0 00
+ 593++C068 C0 00 DF C0
+ 594++C06C DF C0 FF C0      db 223,192,255,192,31,192,15,128,119,128,255,0,223,0,223,0
+ 594++C070 1F C0 0F 80
+ 594++C074 77 80 FF 00
+ 594++C078 DF 00 DF 00
+ 595++C07C C0 00 C0 00      db 192,0,192,0,192,0,192,0,192,128,195,0,204,0,208,0
+ 595++C080 C0 00 C0 00
+ 595++C084 C0 80 C3 00
+ 595++C088 CC 00 D0 00
+ 596++C08C DF C0 FF C0      db 223,192,255,192,31,192,15,128,119,128,255,0,223,0,223,0
+ 596++C090 1F C0 0F 80
+ 596++C094 77 80 FF 00
+ 596++C098 DF 00 DF 00
+ 597++C09C C0 00 C0 00      db 192,0,192,0,194,0,196,0,196,0,200,0,200,0,208,0
+ 597++C0A0 C2 00 C4 00
+ 597++C0A4 C4 00 C8 00
+ 597++C0A8 C8 00 D0 00
+ 598++C0AC DF C0 FF C0      db 223,192,255,192,31,192,15,128,119,128,255,0,223,0,223,0
+ 598++C0B0 1F C0 0F 80
+ 598++C0B4 77 80 FF 00
+ 598++C0B8 DF 00 DF 00
+ 599++C0BC C0 00 C0 00      db 192,0,192,0,192,0,192,0,192,128,195,0,204,0,208,0
+ 599++C0C0 C0 00 C0 00
+ 599++C0C4 C0 80 C3 00
+ 599++C0C8 CC 00 D0 00
+ 600++C0CC DF C0 FF C0      db 223,192,255,192,31,192,15,128,119,128,255,0,223,0,223,0
+ 600++C0D0 1F C0 0F 80
+ 600++C0D4 77 80 FF 00
+ 600++C0D8 DF 00 DF 00
+ 601++C0DC
+ 602++C0DC              VaterSpriteLeft:
+ 603++C0DC 00 C0 00 C0      db 0,192,0,192,0,192,0,192,64,192,48,192,12,192,2,192
+ 603++C0E0 00 C0 00 C0
+ 603++C0E4 40 C0 30 C0
+ 603++C0E8 0C C0 02 C0
+ 604++C0EC FE C0 FF C0      db 254,192,255,192,254,0,124,0,123,128,63,192,62,192,62,192
+ 604++C0F0 FE 00 7C 00
+ 604++C0F4 7B 80 3F C0
+ 604++C0F8 3E C0 3E C0
+ 605++C0FC 00 C0 00 C0      db 0,192,0,192,16,192,8,192,8,192,4,192,4,192,2,192
+ 605++C100 10 C0 08 C0
+ 605++C104 08 C0 04 C0
+ 605++C108 04 C0 02 C0
+ 606++C10C FE C0 FF C0      db 254,192,255,192,254,0,124,0,123,128,63,192,62,192,62,192
+ 606++C110 FE 00 7C 00
+ 606++C114 7B 80 3F C0
+ 606++C118 3E C0 3E C0
+ 607++C11C 00 C0 00 C0      db 0,192,0,192,0,192,0,192,64,192,48,192,12,192,2,192
+ 607++C120 00 C0 00 C0
+ 607++C124 40 C0 30 C0
+ 607++C128 0C C0 02 C0
+ 608++C12C FE C0 FF C0      db 254,192,255,192,254,0,124,0,123,128,63,192,62,192,62,192
+ 608++C130 FE 00 7C 00
+ 608++C134 7B 80 3F C0
+ 608++C138 3E C0 3E C0
+ 609++C13C 00 C0 00 C0      db 0,192,0,192,0,192,0,192,0,192,0,192,0,192,254,192
+ 609++C140 00 C0 00 C0
+ 609++C144 00 C0 00 C0
+ 609++C148 00 C0 FE C0
+ 610++C14C FE C0 FF C0      db 254,192,255,192,254,0,124,0,123,128,63,192,62,192,62,192
+ 610++C150 FE 00 7C 00
+ 610++C154 7B 80 3F C0
+ 610++C158 3E C0 3E C0
+ 611++C15C
+ 612++C15C              WCSprite:
+ 613++C15C                  ; Frame 1
+ 614++C15C 00 03 00 03      db 0,3,0,3,0,3,0,3,1,3,0,195,0,51,0,11
+ 614++C160 00 03 00 03
+ 614++C164 01 03 00 C3
+ 614++C168 00 33 00 0B
+ 615++C16C 03 FB 03 FF      db 3,251,3,255,3,248,1,240,1,238,0,255,0,251,0,251
+ 615++C170 03 F8 01 F0
+ 615++C174 01 EE 00 FF
+ 615++C178 00 FB 00 FB
+ 616++C17C                  ; Frame 2
+ 617++C17C 00 03 00 03      db 0,3,0,3,0,67,0,35,0,35,0,19,0,19,0,11
+ 617++C180 00 43 00 23
+ 617++C184 00 23 00 13
+ 617++C188 00 13 00 0B
+ 618++C18C 03 FB 03 FF      db 3,251,3,255,3,248,1,240,1,238,0,255,0,251,0,251
+ 618++C190 03 F8 01 F0
+ 618++C194 01 EE 00 FF
+ 618++C198 00 FB 00 FB
+ 619++C19C                  ; Frame 3
+ 620++C19C 00 03 00 03      db 0,3,0,3,0,3,0,3,1,3,0,195,0,51,0,11
+ 620++C1A0 00 03 00 03
+ 620++C1A4 01 03 00 C3
+ 620++C1A8 00 33 00 0B
+ 621++C1AC 03 FB 03 FF      db 3,251,3,255,3,248,1,240,1,238,0,255,0,251,0,251
+ 621++C1B0 03 F8 01 F0
+ 621++C1B4 01 EE 00 FF
+ 621++C1B8 00 FB 00 FB
+ 622++C1BC                  ; Frame 4
+ 623++C1BC 00 03 00 03      db 0,3,0,3,0,3,0,3,0,3,0,3,0,3,3,251
+ 623++C1C0 00 03 00 03
+ 623++C1C4 00 03 00 03
+ 623++C1C8 00 03 03 FB
+ 624++C1CC 03 FB 03 FF      db 3,251,3,255,3,248,1,240,1,238,0,255,0,251,0,251
+ 624++C1D0 03 F8 01 F0
+ 624++C1D4 01 EE 00 FF
+ 624++C1D8 00 FB 00 FB
+ 625++C1DC
+ 626++C1DC
+ 627++C1DC              PacManSprite:
+ 628++C1DC              PacManSpriteRight:
+ 629++C1DC                  ; Frame 1
+ 630++C1DC 07 C0 1F F0      db 7,192,31,240,62,120,124,60,126,124,255,254,255,254,240,0
+ 630++C1E0 3E 78 7C 3C
+ 630++C1E4 7E 7C FF FE
+ 630++C1E8 FF FE F0 00
+ 631++C1EC FF 80 7F F0      db 255,128,127,240,127,252,63,248,31,240,7,192,0,0,0,0
+ 631++C1F0 7F FC 3F F8
+ 631++C1F4 1F F0 07 C0
+ 631++C1F8 00 00 00 00
+ 632++C1FC                  ; Frame 2
+ 633++C1FC 07 C0 1F F0      db 7,192,31,240,60,248,120,124,124,252,255,128,252,0,240,0
+ 633++C200 3C F8 78 7C
+ 633++C204 7C FC FF 80
+ 633++C208 FC 00 F0 00
+ 634++C20C F8 00 7E 00      db 248,0,126,0,127,128,63,224,31,240,7,192,0,0,0,0
+ 634++C210 7F 80 3F E0
+ 634++C214 1F F0 07 C0
+ 634++C218 00 00 00 00
+ 635++C21C                  ; Frame 3
+ 636++C21C 07 C0 1F F0      db 7,192,31,240,62,120,124,60,126,124,255,254,255,254,240,0
+ 636++C220 3E 78 7C 3C
+ 636++C224 7E 7C FF FE
+ 636++C228 FF FE F0 00
+ 637++C22C FF 80 7F F0      db 255,128,127,240,127,252,63,248,31,240,7,192,0,0,0,0
+ 637++C230 7F FC 3F F8
+ 637++C234 1F F0 07 C0
+ 637++C238 00 00 00 00
+ 638++C23C                  ; Frame 4
+ 639++C23C 07 C0 1F F0      db 7,192,31,240,60,248,120,124,124,252,255,128,252,0,240,0
+ 639++C240 3C F8 78 7C
+ 639++C244 7C FC FF 80
+ 639++C248 FC 00 F0 00
+ 640++C24C F8 00 7E 00      db 248,0,126,0,127,128,63,224,31,240,7,192,0,0,0,0
+ 640++C250 7F 80 3F E0
+ 640++C254 1F F0 07 C0
+ 640++C258 00 00 00 00
+ 641++C25C
+ 642++C25C              PacManSpriteLeft:
+ 643++C25C                  ; Frame 1
+ 644++C25C 03 E0 0F F8      db 3,224,15,248,30,124,60,62,62,126,127,255,127,255,0,15
+ 644++C260 1E 7C 3C 3E
+ 644++C264 3E 7E 7F FF
+ 644++C268 7F FF 00 0F
+ 645++C26C 01 FF 0F FE      db 1,255,15,254,63,254,31,252,15,248,3,224,0,0,0,0
+ 645++C270 3F FE 1F FC
+ 645++C274 0F F8 03 E0
+ 645++C278 00 00 00 00
+ 646++C27C                  ; Frame 2
+ 647++C27C 03 E0 0F F8      db 3,224,15,248,31,60,62,30,63,62,1,255,0,63,0,15
+ 647++C280 1F 3C 3E 1E
+ 647++C284 3F 3E 01 FF
+ 647++C288 00 3F 00 0F
+ 648++C28C 00 1F 00 7E      db 0,31,0,126,1,254,7,252,15,248,3,224,0,0,0,0
+ 648++C290 01 FE 07 FC
+ 648++C294 0F F8 03 E0
+ 648++C298 00 00 00 00
+ 649++C29C                  ; Frame 3
+ 650++C29C 03 E0 0F F8      db 3,224,15,248,30,124,60,62,62,126,127,255,127,255,0,15
+ 650++C2A0 1E 7C 3C 3E
+ 650++C2A4 3E 7E 7F FF
+ 650++C2A8 7F FF 00 0F
+ 651++C2AC 01 FF 0F FE      db 1,255,15,254,63,254,31,252,15,248,3,224,0,0,0,0
+ 651++C2B0 3F FE 1F FC
+ 651++C2B4 0F F8 03 E0
+ 651++C2B8 00 00 00 00
+ 652++C2BC                  ; Frame 4
+ 653++C2BC 03 E0 0F F8      db 3,224,15,248,31,60,62,30,63,62,1,255,0,63,0,15
+ 653++C2C0 1F 3C 3E 1E
+ 653++C2C4 3F 3E 01 FF
+ 653++C2C8 00 3F 00 0F
+ 654++C2CC 00 1F 00 7E      db 0,31,0,126,1,254,7,252,15,248,3,224,0,0,0,0
+ 654++C2D0 01 FE 07 FC
+ 654++C2D4 0F F8 03 E0
+ 654++C2D8 00 00 00 00
+ 655++C2DC
+ 656++C2DC              BersaglioSprite:
+ 657++C2DC              BersaglioSpriteRight:
+ 658++C2DC                  ; Frame 1
+ 659++C2DC 07 C0 18 30      db 7,192,24,48,35,136,68,68,136,34,144,19,144,19,136,34
+ 659++C2E0 23 88 44 44
+ 659++C2E4 88 22 90 13
+ 659++C2E8 90 13 88 22
+ 660++C2EC 44 44 23 88      db 68,68,35,136,24,48,7,192,3,0,3,0,3,0,3,128
+ 660++C2F0 18 30 07 C0
+ 660++C2F4 03 00 03 00
+ 660++C2F8 03 00 03 80
+ 661++C2FC                  ; Frame 2
+ 662++C2FC 07 C0 18 30      db 7,192,24,48,32,8,67,132,132,66,136,35,136,35,132,66
+ 662++C300 20 08 43 84
+ 662++C304 84 42 88 23
+ 662++C308 88 23 84 42
+ 663++C30C 43 84 20 08      db 67,132,32,8,24,48,7,192,15,128,29,208,8,224,4,64
+ 663++C310 18 30 07 C0
+ 663++C314 0F 80 1D D0
+ 663++C318 08 E0 04 40
+ 664++C31C                  ; Frame 3
+ 665++C31C 07 C0 18 30      db 7,192,24,48,35,136,68,68,136,34,144,19,144,19,136,34
+ 665++C320 23 88 44 44
+ 665++C324 88 22 90 13
+ 665++C328 90 13 88 22
+ 666++C32C 44 44 23 88      db 68,68,35,136,24,48,7,192,3,0,3,0,3,0,3,128
+ 666++C330 18 30 07 C0
+ 666++C334 03 00 03 00
+ 666++C338 03 00 03 80
+ 667++C33C                  ; Frame 4
+ 668++C33C 07 C0 18 30      db 7,192,24,48,32,8,67,132,132,66,136,35,136,35,132,66
+ 668++C340 20 08 43 84
+ 668++C344 84 42 88 23
+ 668++C348 88 23 84 42
+ 669++C34C 43 84 20 08      db 67,132,32,8,24,48,7,192,15,128,29,208,8,224,4,64
+ 669++C350 18 30 07 C0
+ 669++C354 0F 80 1D D0
+ 669++C358 08 E0 04 40
+ 670++C35C
+ 671++C35C              BersaglioSpriteLeft:
+ 672++C35C                  ; Frame 1
+ 673++C35C 03 E0 0C 18      db 3,224,12,24,17,196,34,34,68,17,200,9,200,9,68,17
+ 673++C360 11 C4 22 22
+ 673++C364 44 11 C8 09
+ 673++C368 C8 09 44 11
+ 674++C36C 22 22 11 C4      db 34,34,17,196,12,24,3,224,0,192,0,192,0,192,1,192
+ 674++C370 0C 18 03 E0
+ 674++C374 00 C0 00 C0
+ 674++C378 00 C0 01 C0
+ 675++C37C                  ; Frame 2
+ 676++C37C 03 E0 0C 18      db 3,224,12,24,16,4,33,194,66,33,196,17,196,17,66,33
+ 676++C380 10 04 21 C2
+ 676++C384 42 21 C4 11
+ 676++C388 C4 11 42 21
+ 677++C38C 21 C2 10 04      db 33,194,16,4,12,24,3,224,1,240,11,184,7,16,2,32
+ 677++C390 0C 18 03 E0
+ 677++C394 01 F0 0B B8
+ 677++C398 07 10 02 20
+ 678++C39C                  ; Frame 3
+ 679++C39C 03 E0 0C 18      db 3,224,12,24,17,196,34,34,68,17,200,9,200,9,68,17
+ 679++C3A0 11 C4 22 22
+ 679++C3A4 44 11 C8 09
+ 679++C3A8 C8 09 44 11
+ 680++C3AC 22 22 11 C4      db 34,34,17,196,12,24,3,224,0,192,0,192,0,192,1,192
+ 680++C3B0 0C 18 03 E0
+ 680++C3B4 00 C0 00 C0
+ 680++C3B8 00 C0 01 C0
+ 681++C3BC                  ; Frame 4
+ 682++C3BC 03 E0 0C 18      db 3,224,12,24,16,4,33,194,66,33,196,17,196,17,66,33
+ 682++C3C0 10 04 21 C2
+ 682++C3C4 42 21 C4 11
+ 682++C3C8 C4 11 42 21
+ 683++C3CC 21 C2 10 04      db 33,194,16,4,12,24,3,224,1,240,11,184,7,16,2,32
+ 683++C3D0 0C 18 03 E0
+ 683++C3D4 01 F0 0B B8
+ 683++C3D8 07 10 02 20
 # file closed: data/datasprite.asm
- 131+ BDDC              ; Font: il gioco usa direttamente il generatore di caratteri del BIOS MSX ($0004)
- 132+ BDDC
+ 131+ C3DC              ; Font: il gioco usa direttamente il generatore di caratteri del BIOS MSX ($0004)
+ 132+ C3DC
 # file closed: inc/resources.asm
-  88  BDDC
-  89  BDDC              ; --- Riempimento Cartuccia ROM a 32 KB ($4000..$BFFF) ---
-  90  BDDC 00 00 00...      ds   $C000 - $
+  88  C3DC
+  89  C3DC              ; --- Riempimento Cartuccia ROM a 32 KB ($4000..$BFFF) ---
+src/main.asm(90): warning: Negative BLOCK?
+  90  C3DC                  ds   $C000 - $
   91  C000
   92  C000              ; --- Allocazione Variabili in RAM ($C000+) ---
   93  C000                  include "vars.asm"

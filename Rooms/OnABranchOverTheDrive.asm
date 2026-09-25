@@ -35,9 +35,9 @@ OnABranchOverTheDriveLayout:
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,60,0,0,0,0,0
-	DEFB 0,0,253,80,0,0,0,0
+	DEFB 0,0,24,0,0,0,0,0
+	DEFB 0,1,174,0,0,0,0,0
+	DEFB 0,3,253,80,0,0,0,0
 	DEFB 0,0,63,192,5,85,85,85
 	DEFB 0,0,0,0,15,191,59,192
 	DEFB 0,0,0,0,3,240,59,0
@@ -89,8 +89,7 @@ OnABranchOverTheDriveBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 OnABranchOverTheDriveReserved:
-    DEFB (BLUE * 8) + RED, (BLUE * 8) + MAGENTA, (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW     ; Enemy colors
-
+    DEFB (BLUE * 8) + RED, (BLUE * 8) + MAGENTA, (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW     ; Enemy colors   
 ;The next eight bytes are copied to 32993 and define the item graphic.
 OnABranchOverTheDriveItem:
     DEFB 48,60,79,67,130,134,228,252	         ;Item graphic (unused)

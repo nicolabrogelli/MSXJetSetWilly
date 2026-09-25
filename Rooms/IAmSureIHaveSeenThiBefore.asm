@@ -106,7 +106,7 @@ IAmSureIHaveSeenThiBeforeEnemy3:
 IAmSureIHaveSeenThiBeforeEnemy4:
     DEFB $F0, SOLDATO, 200, 48, 96  
 IAmSureIHaveSeenThiBeforeEnemy5:
-    DEFB $80, UCCELLO, 0, 32, 72  
+    DEFB $B0, UCCELLO, 0, 32, 72  
 IAmSureIHaveSeenThiBeforeEnemy6:
     DEFB 0, 0, 0, 0, 0
 IAmSureIHaveSeenThiBeforeEnemy7:
@@ -117,4 +117,4 @@ IAmSureIHaveSeenThiBeforeEnemy8:
 IAmSureIHaveSeenThiBeforePosWilly:
     db 230, 56                     ; Posizione di Willy
 IAmSureIHaveSeenThiBeforeEnemyColors5_8:
-    DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+    DEFB CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
