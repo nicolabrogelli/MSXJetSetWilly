@@ -117,4 +117,4 @@ IAmSureIHaveSeenThiBeforeEnemy8:
 IAmSureIHaveSeenThiBeforePosWilly:
     db 230, 56                     ; Posizione di Willy
 IAmSureIHaveSeenThiBeforeEnemyColors5_8:
-    DEFB CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+    DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8

@@ -89,7 +89,7 @@ SwimmingPoolBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 SwimmingPoolReserved:
-    DEFB (CYAN * 8) + YELLOW, (RED * 8) + YELLOW, NONE, NONE     ; Enemy colors
+    DEFB (CYAN * 8) + YELLOW, (CYAN * 8) + YELLOW, NONE, NONE     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 SwimmingPoolItem:
