@@ -57,7 +57,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   35+ 4010                  ENDIF
   36+ 4010
   37+ 4010                  IFNDEF ENABLE_ROOM_NUMBER
-  38+ 4010              ENABLE_ROOM_NUMBER EQU 1
+  38+ 4010              ENABLE_ROOM_NUMBER EQU 0
   39+ 4010                  ENDIF
   40+ 4010
   41+ 4010                  IFNDEF ENABLE_GAME_OVER_RESTART
