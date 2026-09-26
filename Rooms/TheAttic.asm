@@ -107,17 +107,17 @@ TheAtticUnused:
 
 ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
 TheAtticEnemy1:
-    DEFB $C0, BERSAGLIO, 32, 56, 88  
+    DEFB $C0, SWISSARMKIFE, 32, 56, 88  
 TheAtticEnemy2:
     DEFB 0, 0, 0, 0, 0; DEFB $D0, BERSAGLIO, 48, 56, 88 
 TheAtticEnemy3:
-    DEFB $E0, BERSAGLIO, 64, 56, 88 
+    DEFB 0, 0, 0, 0, 0; $E0, BERSAGLIO, 64, 56, 88 
 TheAtticEnemy4:
     DEFB 0, 0, 0, 0, 0; DEFB $F0, BERSAGLIO, 80, 56, 88 
 TheAtticEnemy5:
-    DEFB $C0, BERSAGLIO, 96, 56, 88 
+    DEFB 0, 0, 0, 0, 0; $C0, BERSAGLIO, 96, 56, 88 
 TheAtticEnemy6:
-    DEFB $E0, PACMAN, 128, 56, 88
+    DEFB 0, 0, 0, 0, 0; $E0, PACMAN, 128, 56, 88
 TheAtticEnemy7:
     DEFB 0, 0, 0, 0, 0
 TheAtticEnemy8:

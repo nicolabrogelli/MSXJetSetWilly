@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-JETSETWILLY/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Jet Set Willy for MSX1
@@ -261,10 +262,10 @@
  124+ 4010              BOTTE:          EQU 39
  125+ 4010              ONDA:           EQU 40
  126+ 4010              PALAZZO:        EQU 41
- 127+ 4010              VATER:			EQU 42
- 128+ 4010              WC:				EQU 43
- 129+ 4010              PACMAN:			EQU 44
- 130+ 4010              BERSAGLIO:		EQU 45
+ 127+ 4010              ;VATER:			EQU 42
+ 128+ 4010              ;WC:				EQU 43
+ 129+ 4010              ;PACMAN:			EQU 44
+ 130+ 4010              ;BERSAGLIO:		EQU 45
 # file closed: inc/constants.asm
   20  4010                  include "macro.asm"
 # file opened: inc/macro.asm
@@ -15354,23 +15355,23 @@
  107++918B
  108++918B              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
  109++918B              TheAtticEnemy1:
- 110++918B C0 2D 20 38      DEFB $C0, BERSAGLIO, 32, 56, 88
+ 110++918B C0 26 20 38      DEFB $C0, SWISSARMKIFE, 32, 56, 88
  110++918F 58
  111++9190              TheAtticEnemy2:
  112++9190 00 00 00 00      DEFB 0, 0, 0, 0, 0; DEFB $D0, BERSAGLIO, 48, 56, 88
  112++9194 00
  113++9195              TheAtticEnemy3:
- 114++9195 E0 2D 40 38      DEFB $E0, BERSAGLIO, 64, 56, 88
- 114++9199 58
+ 114++9195 00 00 00 00      DEFB 0, 0, 0, 0, 0; $E0, BERSAGLIO, 64, 56, 88
+ 114++9199 00
  115++919A              TheAtticEnemy4:
  116++919A 00 00 00 00      DEFB 0, 0, 0, 0, 0; DEFB $F0, BERSAGLIO, 80, 56, 88
  116++919E 00
  117++919F              TheAtticEnemy5:
- 118++919F C0 2D 60 38      DEFB $C0, BERSAGLIO, 96, 56, 88
- 118++91A3 58
+ 118++919F 00 00 00 00      DEFB 0, 0, 0, 0, 0; $C0, BERSAGLIO, 96, 56, 88
+ 118++91A3 00
  119++91A4              TheAtticEnemy6:
- 120++91A4 E0 2C 80 38      DEFB $E0, PACMAN, 128, 56, 88
- 120++91A8 58
+ 120++91A4 00 00 00 00      DEFB 0, 0, 0, 0, 0; $E0, PACMAN, 128, 56, 88
+ 120++91A8 00
  121++91A9              TheAtticEnemy7:
  122++91A9 00 00 00 00      DEFB 0, 0, 0, 0, 0
  122++91AD 00
