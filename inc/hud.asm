@@ -5,6 +5,9 @@
 status_line_template:
     db "Items collected 000 Time  7:00am"
 
+status_line_rem_template:
+    db "Items remaining 000             "
+
 status_line_attrs:
     db $51, $81, $D1, $31, $71, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $B1, $71, $31, $D1, $81, $51
 
@@ -23,6 +26,19 @@ InitHUD:
     ld   bc, 32
     ldir
 
+    ; Copia il template della riga rimanenti in RAM
+    ld   hl, status_line_rem_template
+    ld   de, status_line_remaining
+    ld   bc, 32
+    ldir
+
+    ; Calcola e formatta gli item rimanenti iniziali
+    ld   a, TOTAL_ITEMS
+    ld   hl, items_collected
+    sub  (hl)
+    ld   hl, status_line_remaining + 16
+    call FormatByteTo3Digits
+
     ; Inizializza l'orologio alle 07:00 AM
     ld   a, 7
     ld   (time_hours), a
@@ -35,10 +51,10 @@ InitHUD:
     ld   hl, (counter)
     ld   (time_last_counter), hl
 
-    ; Disegna la riga di stato iniziale (Riga 18)
+    ; Disegna le righe di stato iniziali (Righe 18 e 19)
     call Gfx_DrawStatusLineFull
 
-    ; Disegna le icone delle vite di Willy (Righe 20-21)
+    ; Disegna le icone delle vite di Willy (Righe 21-22)
     call Gfx_PrintWillyLives
 
     pop  bc
@@ -73,8 +89,34 @@ Gfx_DrawStatusLineSegment:
     ret
 
 ;---------------------------------------------------------------------------
+; Gfx_DrawRemainingLineSegment
+; Disegna una porzione della riga items remaining a riga 19
+; Input: C = Colonna iniziale (0..31), B = Numero di caratteri
+;---------------------------------------------------------------------------
+Gfx_DrawRemainingLineSegment:
+.rem_loop:
+    push bc
+    ld   e, c
+    ld   d, 0
+    ld   hl, status_line_remaining
+    add  hl, de
+    ld   a, (hl)                   ; A = Carattere ASCII
+
+    ld   hl, status_line_attrs
+    add  hl, de
+    ld   d, (hl)                   ; D = Colore MSX precalcolato
+
+    ld   b, 19                     ; Riga 19
+    call VDP_PrintChar
+
+    pop  bc
+    inc  c
+    djnz .rem_loop
+    ret
+
+;---------------------------------------------------------------------------
 ; Gfx_DrawStatusLineFull
-; Disegna l'intera riga di stato a riga 18 con i colori arcobaleno originali
+; Disegna l'intera riga di stato a riga 18 e la riga rimanenti a riga 19
 ;---------------------------------------------------------------------------
 Gfx_DrawStatusLineFull:
     push af
@@ -86,25 +128,25 @@ Gfx_DrawStatusLineFull:
     ld   b, 32                     ; 32 colonne
     call Gfx_DrawStatusLineSegment
 
+    ld   c, 0                      ; Colonna 0
+    ld   b, 32                     ; 32 colonne
+    call Gfx_DrawRemainingLineSegment
+
     pop  hl
     pop  de
     pop  bc
     pop  af
     ret
 
-
 ;---------------------------------------------------------------------------
-; Gfx_UpdateItemsCollectedDisplay
-; Formatta il contatore oggetti a 3 cifre e aggiorna le sole colonne modificate (16..18)
+; FormatByteTo3Digits
+; Converte un valore a 8 bit (0..255) in 3 cifre ASCII decimali nel buffer HL
+; Input: A = valore numerico (0..255), HL = puntatore a 3 byte in RAM
+; Output: buffer a (HL..HL+2) popolato con cifre '0'..'9'
+; Modifica: A, C, HL
 ;---------------------------------------------------------------------------
-Gfx_UpdateItemsCollectedDisplay:
-    push af
-    push bc
-    push de
-    push hl
-
-    ld   a, (items_collected)
-    ld   c, 0                      ; Centinaia
+FormatByteTo3Digits:
+    ld   c, '0'
 .loop100:
     cp   100
     jr   c, .done100
@@ -112,13 +154,9 @@ Gfx_UpdateItemsCollectedDisplay:
     inc  c
     jr   .loop100
 .done100:
-    ld   e, a
-    ld   a, c
-    add  a, '0'
-    ld   (status_line + 16), a     ; Centinaia
-
-    ld   a, e
-    ld   c, 0                      ; Decine
+    ld   (hl), c
+    inc  hl
+    ld   c, '0'
 .loop10:
     cp   10
     jr   c, .done10
@@ -126,19 +164,41 @@ Gfx_UpdateItemsCollectedDisplay:
     inc  c
     jr   .loop10
 .done10:
-    ld   e, a
-    ld   a, c
+    ld   (hl), c
+    inc  hl
     add  a, '0'
-    ld   (status_line + 17), a     ; Decine
+    ld   (hl), a
+    ret
 
-    ld   a, e
-    add  a, '0'
-    ld   (status_line + 18), a     ; Unità
+;---------------------------------------------------------------------------
+; Gfx_UpdateItemsCollectedDisplay
+; Formatta i contatori raccolti (Riga 18) e rimanenti (Riga 19) e aggiorna video
+;---------------------------------------------------------------------------
+Gfx_UpdateItemsCollectedDisplay:
+    push af
+    push bc
+    push de
+    push hl
 
-    ; Ridisegna le 3 cifre a riga 18, colonne 16..18
+    ; 1. Aggiorna Items collected a riga 18
+    ld   a, (items_collected)
+    ld   hl, status_line + 16
+    call FormatByteTo3Digits
+
     ld   c, 16
     ld   b, 3
     call Gfx_DrawStatusLineSegment
+
+    ; 2. Aggiorna Items remaining a riga 19
+    ld   a, TOTAL_ITEMS
+    ld   hl, items_collected
+    sub  (hl)
+    ld   hl, status_line_remaining + 16
+    call FormatByteTo3Digits
+
+    ld   c, 16
+    ld   b, 3
+    call Gfx_DrawRemainingLineSegment
 
     pop  hl
     pop  de
@@ -306,7 +366,7 @@ LifeColorsTable:
 
 ;---------------------------------------------------------------------------
 ; Gfx_PrintWillyLives
-; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 20-21
+; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 21-22
 ;---------------------------------------------------------------------------
 Gfx_PrintWillyLives:
     push hl
@@ -346,7 +406,7 @@ Gfx_PrintWillyLives:
 
 ;---------------------------------------------------------------------------
 ; Gfx_DrawWillyLifeIcon
-; Disegna una singola icona di vita (testa a Row 20, corpo animato a Row 21)
+; Disegna una singola icona di vita (testa a Row 21, corpo animato a Row 22)
 ; Input: C = Colonna (0..31), A = Attributo colore Spectrum
 ;---------------------------------------------------------------------------
 Gfx_DrawWillyLifeIcon:
@@ -367,18 +427,18 @@ Gfx_DrawWillyLifeIcon:
     push de
     push bc
 
-    ; 1. Cancella testa (Row 20, Y=160) e corpo (Row 21, Y=168)
-    ld   b, 160
-    call Gfx_ClearPixelSprite8x8
+    ; 1. Cancella testa (Row 21, Y=168) e corpo (Row 22, Y=176)
     ld   b, 168
     call Gfx_ClearPixelSprite8x8
+    ld   b, 176
+    call Gfx_ClearPixelSprite8x8
 
-    ; 2. Disegna la testa a Row 20 (Y=160)
-    ld   b, 160
+    ; 2. Disegna la testa a Row 21 (Y=168)
+    ld   b, 168
     ld   ix, Willy + (0 * 8)       ; 1° tile: HEAD_GRAPH_RIGHT
     call Gfx_DrawPixelSprite8x8
 
-    ; 3. Disegna il corpo a Row 21 (Y=168)
+    ; 3. Disegna il corpo a Row 22 (Y=176)
     ; Calcola frame animazione
     IF ENABLE_ANIMATE_LIVES != 0
     ld   a, (counter)
@@ -406,7 +466,7 @@ Gfx_DrawWillyLifeIcon:
 
     pop  bc
     push bc                        ; C = X pixel
-    ld   b, 168
+    ld   b, 176
     call Gfx_DrawPixelSprite8x8
     pop  bc
     pop  de
@@ -416,13 +476,13 @@ Gfx_DrawWillyLifeIcon:
     call VDP_SpectrumAttrToMSXColor
     ld   d, a                      ; D = Colore MSX (Ink/Paper)
 
-    ; Colore testa: Row 20, Col E
-    ld   b, 20
+    ; Colore testa: Row 21, Col E
+    ld   b, 21
     ld   c, e
     call VDP_SetCellColor
 
-    ; Colore corpo: Row 21, Col E
-    ld   b, 21
+    ; Colore corpo: Row 22, Col E
+    ld   b, 22
     call VDP_SetCellColor
 
     pop  hl
@@ -432,7 +492,7 @@ Gfx_DrawWillyLifeIcon:
 
 ;---------------------------------------------------------------------------
 ; Gfx_EraseWillyLifeIcon
-; Cancella l'icona di una vita alla colonna specificata (Righe 20 e 21)
+; Cancella l'icona di una vita alla colonna specificata (Righe 21 e 22)
 ; Input: C = Colonna (0..31)
 ;---------------------------------------------------------------------------
 Gfx_EraseWillyLifeIcon:
@@ -445,17 +505,17 @@ Gfx_EraseWillyLifeIcon:
     add  a, a
     ld   c, a                      ; C = X pixel
 
-    ld   b, 160                    ; Row 20
-    call Gfx_ClearPixelSprite8x8
     ld   b, 168                    ; Row 21
+    call Gfx_ClearPixelSprite8x8
+    ld   b, 176                    ; Row 22
     call Gfx_ClearPixelSprite8x8
 
     ; Azzera colori
     ld   d, $11                    ; Nero su Nero
-    ld   b, 20
+    ld   b, 21
     ld   c, e
     call VDP_SetCellColor
-    ld   b, 21
+    ld   b, 22
     call VDP_SetCellColor
 
     pop  de

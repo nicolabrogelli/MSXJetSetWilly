@@ -106,7 +106,8 @@ erase_row_count:        EQU room_item_graphic_ptr + 2 ; 1 byte: contatore scanli
 sprite_staging_pat:     EQU erase_row_count + 1 ; 48 byte (3 col x 16 scanline di pattern)
 sprite_staging_col:     EQU sprite_staging_pat + 48 ; 48 byte (3 col x 16 scanline di colore)
 status_line:            EQU sprite_staging_col + 48 ; 32 byte: buffer per riga di stato testo
-item_collected_flags:   EQU status_line + 32        ; 80 byte: flag raccolto per ogni item (0=no, 1=sì)
+status_line_remaining:  EQU status_line + 32        ; 32 byte: buffer per riga items remaining
+item_collected_flags:   EQU status_line_remaining + 32 ; 80 byte: flag raccolto per ogni item (0=no, 1=sì)
 
 __RAM_VARS_END:         EQU item_collected_flags + 80
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
