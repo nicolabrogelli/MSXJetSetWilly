@@ -1,20 +1,19 @@
 ;===========================================================================
-; input.asm - MSX Keyboard & Joystick Input Driver for Jet Set Willy
+; input.asm - MSX Keyboard Input Driver for Jet Set Willy
 ; Supports:
-; - MSX Arrow keys + Space
-; - ZX Spectrum keys (O = Left, P = Right, Space/Z = Jump)
-; - MSX Joystick Port 1 & Port 2 (Left, Right, Trigger A = Jump)
-; - Debug keys: Q (Next Room), A (Prev Room)
+; - O = Left, P = Right
+; - Z = Jump
+; - Q = Next Room, A = Prev Room
 ;===========================================================================
 
 ;---------------------------------------------------------------------------
 ; Input_CheckCtrl
-; Legge tastiera e joystick MSX e popola il registro D con i controlli
+; Legge la tastiera MSX e popola il registro D con i controlli
 ; Output:
 ;   D = bitmask:
-;       bit 0 -> Sinistra
-;       bit 1 -> Destra
-;       bit 2 -> Salto
+;       bit 0 -> Sinistra (O)
+;       bit 1 -> Destra (P)
+;       bit 2 -> Salto (Z)
 ;---------------------------------------------------------------------------
 Input_CheckCtrl:
     xor  a
@@ -65,91 +64,30 @@ Input_CheckCtrl:
     ; --- Lettura Movimento (Sinistra / Destra / Salto) ---
     ld   d, 0                  ; Azzera maschera output D
 
-    ; 1. Legge Row 8 (Frecce e Spazio):
-    ; Bit 0 = Space, Bit 4 = Left, Bit 7 = Right
-    ld   a, 8
-    call SNSMAT
-    ld   b, a                  ; B = Row 8
-
-    ; 2. Legge Row 4 (Tasti Spectrum: O = Left, P = Right):
+    ; 1. Legge Row 4 (O = Left, P = Right):
     ; Bit 4 = O, Bit 5 = P
     ld   a, 4
     call SNSMAT
     ld   c, a                  ; C = Row 4
 
-    ; Controllo Sinistra: Arrow Left (Row 8, Bit 4 = 0) oppure Tasto O (Row 4, Bit 4 = 0)
-    bit  4, b
-    jr   z, .left_active
+    ; Controllo Sinistra: Tasto O (Row 4, Bit 4 = 0)
     bit  4, c
     jr   nz, .check_right
-.left_active:
     set  0, d                  ; Sinistra attivo
 
 .check_right:
-    ; Controllo Destra: Arrow Right (Row 8, Bit 7 = 0) oppure Tasto P (Row 4, Bit 5 = 0)
-    bit  7, b
-    jr   z, .right_active
+    ; Controllo Destra: Tasto P (Row 4, Bit 5 = 0)
     bit  5, c
     jr   nz, .check_jump
-.right_active:
     set  1, d                  ; Destra attivo
 
 .check_jump:
-    ; Controllo Salto: Space (Row 8, Bit 0 = 0)
-    bit  0, b
-    jr   z, .jump_active
-
     ; Controllo Salto: Tasto Z (Row 5, Bit 7 = 0)
     ld   a, 5
     call SNSMAT
     bit  7, a
-    jr   z, .jump_active
-    jr   .check_joystick
-
-.jump_active:
+    jr   nz, .process_direction
     set  2, d                  ; Salto attivo
-
-.check_joystick:
-    ; 3. Controlla Joystick Port 1
-    push de
-    ld   a, 1
-    call GTSTCK                ; A = direzione joystick 1 (1=N, 3=E, 5=S, 7=W)
-    ld   c, a
-    pop  de
-
-    ld   a, c
-    cp   7                     ; Ovest (Sinistra)
-    jr   z, .joy_left
-    cp   8                     ; Nord-Ovest
-    jr   z, .joy_left
-    cp   6                     ; Sud-Ovest
-    jr   z, .joy_left
-    jr   .check_joy_right
-.joy_left:
-    set  0, d
-
-.check_joy_right:
-    cp   3                     ; Est (Destra)
-    jr   z, .joy_right
-    cp   2                     ; Nord-Est
-    jr   z, .joy_right
-    cp   4                     ; Sud-Est
-    jr   z, .joy_right
-    jr   .check_joy_trigger
-.joy_right:
-    set  1, d
-
-.check_joy_trigger:
-    push de
-    ld   a, 1
-    call GTTRIG                ; Trigger A Joystick 1 (Fire)
-    pop  de
-    or   a
-    jr   nz, .joy_trigger_active
-    jr   .process_direction
-
-.joy_trigger_active:
-    set  2, d                  ; Salto attivo da joystick
 
 .process_direction:
     ; Aggiorna direction (1 = Sinistra, 2 = Destra)

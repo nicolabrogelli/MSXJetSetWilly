@@ -511,6 +511,10 @@ EnemySpriteTable:
     dw BotteSprite, BotteSprite                     ; 39 BOTTE
     dw OndaSprite, OndaSprite                       ; 40 ONDA
     dw PalazzoSprite, PalazzoSprite                 ; 41 PALAZZO
+    ;dw VaterSprite, VaterSprite                     ; 42 VATER
+    ;dw WCSprite, WCSprite                           ; 43 WC
+    ;dw PacManSprite, PacManSprite                   ; 44 PACMAN
+    ;dw BersaglioSprite, BersaglioSprite             ; 45 BERSAGLIO 
 
 Enemy_DrawSingleSlot:
     push bc
