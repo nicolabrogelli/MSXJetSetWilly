@@ -87,9 +87,10 @@ Audio_jump_sound_note:  EQU game_objective_completed + 1
 Audio_jump_sound_timer: EQU Audio_jump_sound_note + 1
 Audio_music_note_idx:   EQU Audio_jump_sound_timer + 1
 Audio_music_frame_counter: EQU Audio_music_note_idx + 1
+Audio_collect_sound_timer: EQU Audio_music_frame_counter + 1
 
 ; --- Hook VBlank ---
-OldHook:                EQU Audio_music_frame_counter + 1 ; 5 byte: vecchio hook HTIMI BIOS
+OldHook:                EQU Audio_collect_sound_timer + 1 ; 5 byte: vecchio hook HTIMI BIOS
 
 ; --- Buffer Dati ---
 current_room_items:     EQU OldHook + 5         ; 80 byte (16 item max * 5 byte per stanza)

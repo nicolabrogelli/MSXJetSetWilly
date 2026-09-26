@@ -446,6 +446,7 @@ MainGameLoop:
     ; 4. Audio
     IF ENABLE_EFFECTS != 0
     call Audio_UpdateJumpSound
+    call Audio_UpdateCollectSound
     ENDIF
     IF ENABLE_MUSIC != 0
     call Audio_UpdateMusic
