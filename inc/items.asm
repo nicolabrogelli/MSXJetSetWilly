@@ -412,43 +412,15 @@ RestoreBackgroundCell:
     push hl
     push ix
 
-    ; 1. Controlla se la cella fa parte di un nastro trasportatore
-    ld   a, (conveyor_len)
-    or   a
-    jr   z, .check_tile
-    ld   a, (conveyor_row)
-    cp   b
-    jr   nz, .check_tile
-    ld   a, (conveyor_col)
-    cp   c
-    jr   z, .is_conveyor
-    jr   nc, .check_tile           ; C < conveyor_col
-    ld   d, a
-    ld   a, (conveyor_len)
-    add  a, d                      ; A = conveyor_col + len
-    cp   c
-    jr   z, .check_tile
-    jr   c, .check_tile           ; C >= conveyor_col + len
-
-.is_conveyor:
-    ld   hl, (room_ptr)
-    ld   de, OFFSET_CONVEYOR
-    add  hl, de
-    push hl
-    pop  ix
-    call VDP_DrawTile
-    jr   .done_restore
-
-.check_tile:
-    ; 2. Leggi tipo cella da unpacked_layout
-    ld   a, b
-    call GetCellFromUnpacked       ; A = 0..3 (0=BG, 1=Floor, 2=Wall, 3=Nasty)
+    ; Ottieni tipo tile originale (B = Row, C = Col)
+    ld   e, b                  ; E = Row
+    ; C = Col
+    call GetCellTileType       ; A = tipo tile (0..5: 0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
     ld   de, (room_ptr)
-    call GetRoomTilePtr
+    call GetRoomTilePtr        ; HL = puntatore al tile
     push hl
     pop  ix
     call VDP_DrawTile
-
 
 .done_restore:
     pop  ix

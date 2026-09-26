@@ -338,6 +338,88 @@ GetRoomTilePtr:
     ret
 
 ;---------------------------------------------------------------------------
+; GetCellTileType
+; Restituisce il tipo di tile per una cella della stanza corrente
+; Controlla Conveyor (5), Rampa (4) e griglia base (0..3 da unpacked_layout)
+; Input: E = Row (0..15), C = Col (0..31)
+; Output: A = tipo di cella (0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
+; Preserva: BC, DE
+;---------------------------------------------------------------------------
+GetCellTileType:
+    push bc
+    push de
+
+    ; 1. Controlla Conveyor
+    ld   a, (conveyor_len)
+    or   a
+    jr   z, .cell_check_ramp
+
+    ld   a, (conveyor_row)
+    cp   e
+    jr   nz, .cell_check_ramp
+
+    ld   a, (conveyor_col)
+    cp   c
+    jr   z, .cell_is_conveyor
+    jr   nc, .cell_check_ramp      ; Se conveyor_col > C, non e' conveyor
+
+    ld   hl, conveyor_len
+    add  a, (hl)                   ; A = conveyor_col + conveyor_len
+    cp   c
+    jr   z, .cell_check_ramp       ; C == conveyor_col + len (fuori)
+    jr   c, .cell_check_ramp       ; C > conveyor_col + len (fuori)
+
+.cell_is_conveyor:
+    pop  de
+    pop  bc
+    ld   a, 5                      ; 5 = Conveyor
+    ret
+
+.cell_check_ramp:
+    ld   a, (ramp_len)
+    or   a
+    jr   z, .cell_normal_grid
+
+    ld   a, (ramp_row)             ; A = ramp_row
+    cp   e
+    jr   c, .cell_normal_grid      ; Se ramp_row < Row, fuori
+
+    sub  e                         ; A = ramp_row - Row
+    ld   b, a                      ; B = distanza da ramp_row (0..ramp_len-1)
+    ld   a, (ramp_len)
+    cp   b
+    jr   z, .cell_normal_grid
+    jr   c, .cell_normal_grid
+
+    ld   a, (ramp_dir)
+    or   a
+    jr   z, .cell_ramp_left
+    ; Rampa a destra: expected_col = ramp_col + B
+    ld   a, (ramp_col)
+    add  a, b
+    jr   .cell_ramp_cmp
+.cell_ramp_left:
+    ; Rampa a sinistra: expected_col = ramp_col - B
+    ld   a, (ramp_col)
+    sub  b
+.cell_ramp_cmp:
+    cp   c
+    jr   nz, .cell_normal_grid
+
+    pop  de
+    pop  bc
+    ld   a, 4                      ; 4 = Ramp
+    ret
+
+.cell_normal_grid:
+    ld   a, e                      ; A = Row
+    ; C = Col
+    call GetCellFromUnpacked       ; A = tipo di cella (0..3)
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
 ; VDP_DrawRoom
 ; Disegna l'intera stanza (16 righe x 32 colonne) nel VDP
 ;---------------------------------------------------------------------------
@@ -765,70 +847,8 @@ Gfx_GetBackgroundByte:
     pop  bc
     pop  de
 
-    ; --- Controlla Conveyor ---
-    ld   a, (conveyor_len)
-    or   a
-    jr   z, .bg_check_ramp
-
-    ld   a, (conveyor_row)
-    cp   e
-    jr   nz, .bg_check_ramp
-
-    ld   a, (conveyor_col)
-    cp   c
-    jr   z, .bg_is_conveyor
-    jr   c, .bg_conveyor_c_greater
-    jr   .bg_check_ramp
-
-.bg_conveyor_c_greater:
-    ld   hl, conveyor_len
-    add  a, (hl)
-    cp   c
-    jr   z, .bg_check_ramp
-    jr   c, .bg_check_ramp
-
-.bg_is_conveyor:
-    ld   hl, OFFSET_CONVEYOR
-    jr   .bg_load_tile
-
-.bg_check_ramp:
-    ld   a, (ramp_len)
-    or   a
-    jr   z, .bg_normal_grid
-
-    ld   a, (ramp_row)         ; A = ramp_row
-    cp   e
-    jr   c, .bg_normal_grid
-
-    sub  e                     ; A = ramp_row - Row
-    ld   b, a                  ; B = distanza da ramp_row (0..ramp_len-1)
-    ld   a, (ramp_len)
-    cp   b
-    jr   z, .bg_normal_grid
-    jr   c, .bg_normal_grid
-
-    ld   a, (ramp_dir)
-    or   a
-    jr   z, .bg_ramp_left
-    ; Rampa a destra: expected_col = ramp_col + B
-    ld   a, (ramp_col)
-    add  a, b
-    jr   .bg_ramp_cmp
-.bg_ramp_left:
-    ; Rampa a sinistra: expected_col = ramp_col - B
-    ld   a, (ramp_col)
-    sub  b
-.bg_ramp_cmp:
-    cp   c
-    jr   nz, .bg_normal_grid
-
-    ld   a, 4                  ; 4 = OFFSET_RAMP
-    jr   .bg_load_tile
-
-.bg_normal_grid:
-    ld   a, e                  ; A = Row
-    ; C = Col
-    call GetCellFromUnpacked   ; A = tipo di cella (0..3)
+    ; Determina tipo tile (E = Row, C = Col)
+    call GetCellTileType       ; A = tipo di cella (0..5: 0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
 
 .bg_load_tile:
     push de
@@ -1284,13 +1304,42 @@ Gfx_RestoreEnemyColorAttributes:
     ; Ottieni il colore originale del tile per la cella (Row in H, Col in B)
     push bc
     push hl
-    ld   a, h                  ; A = Row
-    ld   c, b                  ; C = Col
-    call GetCellFromUnpacked   ; A = tipo di cella (0..3)
 
+    ; Controlla se c'e' un item attivo in questa cella
+    push bc
+    ld   c, h                  ; C = Row (B e' gia' Col)
+    call CheckActiveItemAtCell
+    pop  bc
+    jr   nc, .rst_no_item
+
+    ; Item attivo: leggi il colore Spectrum salvato in items_grid
+    ld   a, h                  ; A = Row
+    push hl
+    ld   l, a
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, b
+    ld   d, 0
+    add  hl, de                ; Row * 32 + Col
+    ld   de, items_grid
+    add  hl, de
+    ld   a, (hl)               ; A = colore Spectrum dell'item
+    pop  hl
+    jr   .rst_got_attr
+
+.rst_no_item:
+    ld   e, h                  ; E = Row
+    ld   c, b                  ; C = Col
+    call GetCellTileType       ; A = tipo di cella (0..5: 0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
     ld   de, (room_ptr)
     call GetRoomTilePtr        ; HL = puntatore al tile
     ld   a, (hl)               ; A = attributo colore Spectrum del tile
+
+.rst_got_attr:
     call VDP_SpectrumAttrToMSXColor
     ld   d, a                  ; D = colore MSX originale del tile
 
