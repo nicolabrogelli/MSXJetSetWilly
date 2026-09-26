@@ -2,8 +2,8 @@
 ; game.asm - Game Loop, Transitions, Life/Death, Screens & Victory for MSX1
 ;===========================================================================
 
-title_str_1:        db "JET SET WILLY - MSX1"
-title_str_2:        db "ORIGINALLY BY MATTHEW SMITH"
+title_str_1:        db "   JET SET WILLY    " ;db "JET SET WILLY - MSX1"
+title_str_2:        db "     THE MSX ADVENTURE     " ;db "ORIGINALLY BY MATTHEW SMITH"
 title_str_sep:      db "----------------------------"
 title_str_goal:     db "COLLECT ALL ITEMS IN MANSION"
 title_str_start:    db "> > PRESS ENTER TO START < <"

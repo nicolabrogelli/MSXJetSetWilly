@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-JETSETWILLY/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Jet Set Willy for MSX1
@@ -35,9 +36,9 @@
   14+ 4010              ENABLE_GUARDIAN_COLLISION_DEATH EQU 1
   15+ 4010                  ENDIF
   16+ 4010
-  17+ 4010                  IFNDEF ENABLE_GUARDIAN_DEBUG_BARS
-  18+ 4010              ENABLE_GUARDIAN_DEBUG_BARS EQU 0
-  19+ 4010                  ENDIF
+  17+ 4010              ;    IFNDEF ENABLE_GUARDIAN_DEBUG_BARS
+  18+ 4010              ;ENABLE_GUARDIAN_DEBUG_BARS EQU 0
+  19+ 4010              ;    ENDIF
   20+ 4010
   21+ 4010                  IFNDEF ENABLE_NASTY_COLLISION_DEATH
   22+ 4010              ENABLE_NASTY_COLLISION_DEATH EQU 1
@@ -55,9 +56,9 @@
   34+ 4010              ENABLE_RAMP_DEBUG_BARS EQU 0
   35+ 4010                  ENDIF
   36+ 4010
-  37+ 4010                  IFNDEF ENABLE_ROOM_NUMBER
-  38+ 4010              ENABLE_ROOM_NUMBER EQU 0
-  39+ 4010                  ENDIF
+  37+ 4010              ;   IFNDEF ENABLE_ROOM_NUMBER
+  38+ 4010              ;ENABLE_ROOM_NUMBER EQU 0
+  39+ 4010              ;    ENDIF
   40+ 4010
   41+ 4010                  IFNDEF ENABLE_GAME_OVER_RESTART
   42+ 4010              ENABLE_GAME_OVER_RESTART EQU 1
@@ -6787,18 +6788,18 @@
    2+ 5CC3              ; game.asm - Game Loop, Transitions, Life/Death, Screens & Victory for MSX1
    3+ 5CC3              ;===========================================================================
    4+ 5CC3
-   5+ 5CC3 4A 45 54 20  title_str_1:        db "JET SET WILLY - MSX1"
-   5+ 5CC7 53 45 54 20
-   5+ 5CCB 57 49 4C 4C
-   5+ 5CCF 59 20 2D 20
-   5+ 5CD3 4D 53 58 31
-   6+ 5CD7 4F 52 49 47  title_str_2:        db "ORIGINALLY BY MATTHEW SMITH"
-   6+ 5CDB 49 4E 41 4C
-   6+ 5CDF 4C 59 20 42
-   6+ 5CE3 59 20 4D 41
-   6+ 5CE7 54 54 48 45
-   6+ 5CEB 57 20 53 4D
-   6+ 5CEF 49 54 48
+   5+ 5CC3 20 20 20 4A  title_str_1:        db "   JET SET WILLY    " ;db "JET SET WILLY - MSX1"
+   5+ 5CC7 45 54 20 53
+   5+ 5CCB 45 54 20 57
+   5+ 5CCF 49 4C 4C 59
+   5+ 5CD3 20 20 20 20
+   6+ 5CD7 20 20 20 20  title_str_2:        db "     THE MSX ADVENTURE     " ;db "ORIGINALLY BY MATTHEW SMITH"
+   6+ 5CDB 20 54 48 45
+   6+ 5CDF 20 4D 53 58
+   6+ 5CE3 20 41 44 56
+   6+ 5CE7 45 4E 54 55
+   6+ 5CEB 52 45 20 20
+   6+ 5CEF 20 20 20
    7+ 5CF2 2D 2D 2D 2D  title_str_sep:      db "----------------------------"
    7+ 5CF6 2D 2D 2D 2D
    7+ 5CFA 2D 2D 2D 2D
