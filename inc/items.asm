@@ -386,6 +386,25 @@ DrawItemGraphic:
     call VDP_SpectrumAttrToMSXColor ; A = byte colore MSX (Ink/Paper)
     ld   d, a
 
+    ; Salva colore MSX nella cache RAM per la cella
+    push hl
+    push de
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de                ; Row * 32 + Col
+    ld   de, room_cell_colors
+    add  hl, de
+    pop  de
+    ld   (hl), d               ; Salva colore MSX
+    pop  hl
+
     ; Scrivi gli 8 byte di colore a VRAM PCT
     ld   c, VDP_DATA
     ld   b, 8

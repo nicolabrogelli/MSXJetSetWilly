@@ -95,11 +95,15 @@ OldHook:                EQU Audio_music_frame_counter + 1 ; 5 byte: vecchio hook
 current_room_items:     EQU OldHook + 5         ; 80 byte (16 item max * 5 byte per stanza)
 room_entry_positions:   EQU current_room_items + 80 ; (TOTAL_ROOMS * 2) byte
 ActiveEnemies:          EQU room_entry_positions + (TOTAL_ROOMS * 2) ; 88 byte (8 nemici * 11 byte)
-unpacked_layout:        EQU ActiveEnemies + 88  ; 512 byte: griglia 16x32 celle (1 byte per cella: 0..3)
+unpacked_layout:        EQU ActiveEnemies + 88  ; 512 byte: griglia 16x32 celle (1 byte per cella: 0..5)
 items_grid:             EQU unpacked_layout + 512 ; 512 byte: griglia per collisioni rapide item
+room_cell_colors:       EQU items_grid + 512    ; 512 byte: cache colore MSX (Ink/Paper) per cella 16x32
+room_tile_table:        EQU room_cell_colors + 512 ; 12 byte: puntatori bitmap tile 0..5 nella stanza
+room_item_graphic_ptr:  EQU room_tile_table + 12 ; 2 byte: puntatore bitmap item della stanza
+erase_row_count:        EQU room_item_graphic_ptr + 2 ; 1 byte: contatore scanline per cancellazione sprite
 
 ; --- Staging Buffer per Sprite Software in RAM (Dirty Rectangles) ---
-sprite_staging_pat:     EQU items_grid + 512    ; 48 byte (3 col x 16 scanline di pattern)
+sprite_staging_pat:     EQU erase_row_count + 1 ; 48 byte (3 col x 16 scanline di pattern)
 sprite_staging_col:     EQU sprite_staging_pat + 48 ; 48 byte (3 col x 16 scanline di colore)
 status_line:            EQU sprite_staging_col + 48 ; 32 byte: buffer per riga di stato testo
 item_collected_flags:   EQU status_line + 32        ; 80 byte: flag raccolto per ogni item (0=no, 1=sì)

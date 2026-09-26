@@ -199,6 +199,29 @@ VDP_DrawTile:
     call VDP_SpectrumAttrToMSXColor
     ld   d, a                  ; D = byte colore MSX (Ink/Paper)
 
+    ; Salva nella cache colori RAM se nell'area di gioco (B < 16)
+    ld   a, b
+    cp   16
+    jr   nc, .skip_cache_color
+    push hl
+    push de
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de                ; Row * 32 + Col
+    ld   de, room_cell_colors
+    add  hl, de
+    pop  de
+    ld   (hl), d               ; Salva colore MSX
+    pop  hl
+.skip_cache_color:
+
     ; 4. Invia gli 8 byte di bitmap a VRAM (porta $98)
     push hl                    ; Salva indirizzo PGT
     inc  ix                    ; Salta l'attributo, vai al primo byte bitmap
@@ -346,77 +369,63 @@ GetRoomTilePtr:
 ; Preserva: BC, DE
 ;---------------------------------------------------------------------------
 GetCellTileType:
-    push bc
+    push hl
     push de
-
-    ; 1. Controlla Conveyor
-    ld   a, (conveyor_len)
-    or   a
-    jr   z, .cell_check_ramp
-
-    ld   a, (conveyor_row)
-    cp   e
-    jr   nz, .cell_check_ramp
-
-    ld   a, (conveyor_col)
-    cp   c
-    jr   z, .cell_is_conveyor
-    jr   nc, .cell_check_ramp      ; Se conveyor_col > C, non e' conveyor
-
-    ld   hl, conveyor_len
-    add  a, (hl)                   ; A = conveyor_col + conveyor_len
-    cp   c
-    jr   z, .cell_check_ramp       ; C == conveyor_col + len (fuori)
-    jr   c, .cell_check_ramp       ; C > conveyor_col + len (fuori)
-
-.cell_is_conveyor:
+    ld   l, e
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de                ; Row * 32 + Col
+    ld   de, unpacked_layout
+    add  hl, de
+    ld   a, (hl)
     pop  de
-    pop  bc
-    ld   a, 5                      ; 5 = Conveyor
+    pop  hl
     ret
 
-.cell_check_ramp:
-    ld   a, (ramp_len)
-    or   a
-    jr   z, .cell_normal_grid
+;---------------------------------------------------------------------------
+; InitRoomTileTable
+; Inizializza la tabella dei puntatori bitmap per i 6 tipi di tile (0..5)
+; e il puntatore alla bitmap item della stanza corrente
+;---------------------------------------------------------------------------
+InitRoomTileTable:
+    push hl
+    push de
+    push bc
 
-    ld   a, (ramp_row)             ; A = ramp_row
-    cp   e
-    jr   c, .cell_normal_grid      ; Se ramp_row < Row, fuori
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_BG + 1
+    add  hl, de                ; HL = room_ptr + 161 (Tile 0 bitmap)
 
-    sub  e                         ; A = ramp_row - Row
-    ld   b, a                      ; B = distanza da ramp_row (0..ramp_len-1)
-    ld   a, (ramp_len)
-    cp   b
-    jr   z, .cell_normal_grid
-    jr   c, .cell_normal_grid
-
-    ld   a, (ramp_dir)
-    or   a
-    jr   z, .cell_ramp_left
-    ; Rampa a destra: expected_col = ramp_col + B
-    ld   a, (ramp_col)
-    add  a, b
-    jr   .cell_ramp_cmp
-.cell_ramp_left:
-    ; Rampa a sinistra: expected_col = ramp_col - B
-    ld   a, (ramp_col)
-    sub  b
-.cell_ramp_cmp:
-    cp   c
-    jr   nz, .cell_normal_grid
-
+    ld   de, room_tile_table
+    ld   b, 6
+.init_tile_loop:
+    ld   a, l
+    ld   (de), a
+    inc  de
+    ld   a, h
+    ld   (de), a
+    inc  de
+    push de
+    ld   de, 9
+    add  hl, de
     pop  de
-    pop  bc
-    ld   a, 4                      ; 4 = Ramp
-    ret
+    djnz .init_tile_loop
 
-.cell_normal_grid:
-    ld   a, e                      ; A = Row
-    ; C = Col
-    call GetCellFromUnpacked       ; A = tipo di cella (0..3)
-    pop  de
+    ; Puntatore bitmap item della stanza
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_ITEM_GRAPHIC
+    add  hl, de
+    ld   (room_item_graphic_ptr), hl
+
     pop  bc
+    pop  de
+    pop  hl
     ret
 
 ;---------------------------------------------------------------------------
@@ -429,6 +438,7 @@ VDP_DrawRoom:
     push hl
     push ix
 
+    call InitRoomTileTable
     call UnpackRoomLayout
 
     ld   b, 0                  ; B = Row (0..15)
@@ -531,6 +541,26 @@ VDP_DrawConveyorsAndRamps:
     ld   c, a
 .conveyor_loop:
     call VDP_DrawTile
+
+    ; Aggiorna unpacked_layout (5 = Conveyor)
+    push hl
+    push de
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de
+    ld   de, unpacked_layout
+    add  hl, de
+    ld   (hl), 5
+    pop  de
+    pop  hl
+
     inc  c
     dec  d
     jr   nz, .conveyor_loop
@@ -596,6 +626,26 @@ VDP_DrawConveyorsAndRamps:
     ld   c, a
 .ramp_loop:
     call VDP_DrawTile
+
+    ; Aggiorna unpacked_layout (4 = Ramp)
+    push hl
+    push de
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de
+    ld   de, unpacked_layout
+    add  hl, de
+    ld   (hl), 4
+    pop  de
+    pop  hl
+
     dec  b                     ; Rampa sale verso l'alto
     ld   a, (ramp_dir)
     or   a
@@ -741,7 +791,7 @@ VDP_PrintRoomName:
 VDP_WritePixelByte:
     push af
     push hl
-    ; Calcola H = D / 8 (riga di celle 0..15)
+    ; Calcola H = D / 8 (riga di celle 0..23)
     ld   a, d
     rrca
     rrca
@@ -750,12 +800,9 @@ VDP_WritePixelByte:
     ld   h, a
 
     ; Calcola L = (E & $F8) | (D & 7)
-    ld   a, e
-    and  $F8
-    ld   l, a
     ld   a, d
     and  7
-    or   l
+    or   e
     ld   l, a
 
     ; Imposta indirizzo VRAM per scrittura in modo atomico
@@ -774,10 +821,73 @@ VDP_WritePixelByte:
     ret
 
 ;---------------------------------------------------------------------------
+; Gfx_GetBackgroundByteForCell
+; Restituisce il byte di sfondo per una specifica cella e scanline
+; Input: HL = CellIndex (Row * 32 + Col, 0..511), C = Scanline (0..7)
+; Output: A = byte di sfondo
+; Preserva: BC, DE
+;---------------------------------------------------------------------------
+Gfx_GetBackgroundByteForCell:
+    push de
+    push hl
+
+    ; Controlla se c'è un item attivo in questa cella
+    ld   de, items_grid
+    add  hl, de
+    ld   a, (hl)
+    pop  hl
+    or   a
+    jr   nz, .cell_is_item
+
+    ; Normale tile da unpacked_layout
+    push hl
+    ld   de, unpacked_layout
+    add  hl, de
+    ld   a, (hl)               ; A = tipo tile (0..5)
+    pop  hl
+
+    ; Puntatore bitmap = room_tile_table[A]
+    add  a, a                  ; *2
+    ld   e, a
+    ld   d, 0
+    push hl
+    ld   hl, room_tile_table
+    add  hl, de
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a                  ; HL = puntatore bitmap ROM (8 byte)
+    ld   a, c                  ; Scanline (0..7)
+    add  a, l
+    ld   l, a
+    jr   nc, .cell_no_c
+    inc  h
+.cell_no_c:
+    ld   a, (hl)               ; A = byte bitmap sfondo
+    pop  hl
+    pop  de
+    ret
+
+.cell_is_item:
+    push hl
+    ld   hl, (room_item_graphic_ptr)
+    ld   a, c
+    add  a, l
+    ld   l, a
+    jr   nc, .cell_no_c_item
+    inc  h
+.cell_no_c_item:
+    ld   a, (hl)
+    pop  hl
+    pop  de
+    ret
+
+;---------------------------------------------------------------------------
 ; Gfx_GetBackgroundByte
 ; Restituisce il byte del pattern di sfondo pulito alle coordinate pixel
 ; Input: A = X pixel (0, 8, 16...), D = Y pixel (0..127)
 ; Output: A = byte di sfondo
+; Preserva: BC, DE, HL
 ;---------------------------------------------------------------------------
 Gfx_GetBackgroundByte:
     push bc
@@ -793,83 +903,43 @@ Gfx_GetBackgroundByte:
     ; 2. Se room_ptr è nullo (es. Title Screen o boot), sfondo pulito a nero (0)
     ld   a, (room_ptr + 1)
     or   a
-    jr   nz, .has_room
+    jr   z, .quick_zero
+
+    ; Scanline in C = Y & 7
+    ld   a, d
+    and  7
+    ld   c, a                  ; C = Scanline (0..7)
+
+    ; Calcola CellIndex in HL = (Y >> 3) * 32 + (X >> 3)
+    ld   a, d
+    and  $F8
+    ld   l, a
+    ld   h, 0
+    add  hl, hl                ; Row * 16
+    add  hl, hl                ; Row * 32
+    ld   a, b                  ; X pixel
+    rrca
+    rrca
+    rrca
+    and  $1F                   ; Col (0..31)
+    add  a, l
+    ld   l, a
+    jr   nc, .bg_no_c_col
+    inc  h
+.bg_no_c_col:
+
+    call Gfx_GetBackgroundByteForCell ; A = byte di sfondo
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
 
 .quick_zero:
     pop  hl
     pop  de
     pop  bc
     xor  a
-    ret
-
-.has_room:
-    ; Converti Y (in D) a Row: r = Y / 8
-    ld   a, d
-    srl  a
-    srl  a
-    srl  a
-    ld   e, a                  ; E = Row (0..15)
-
-    ; Converti X (in B) a Col: c = X / 8
-    ld   a, b
-    srl  a
-    srl  a
-    srl  a
-    ld   c, a                  ; C = Col (0..31)
-
-    ; --- Controlla se c'è un Item Attivo in questa cella ---
-    push de
-    push bc
-    ld   b, c                  ; B = Col
-    ld   c, e                  ; C = Row
-    call CheckActiveItemAtCell
-    jr   nc, .bg_no_item
-
-    pop  bc
-    pop  de
-    ld   a, d
-    and  7                     ; Scanline (0..7)
-    ld   e, a
-    ld   d, 0
-    ld   hl, (room_ptr)
-    push bc
-    ld   bc, OFFSET_ITEM_GRAPHIC
-    add  hl, bc
-    pop  bc
-    add  hl, de                ; HL = byte dello sprite dell'item
-    ld   a, (hl)
-    pop  hl
-    pop  de
-    pop  bc
-    ret
-
-.bg_no_item:
-    pop  bc
-    pop  de
-
-    ; Determina tipo tile (E = Row, C = Col)
-    call GetCellTileType       ; A = tipo di cella (0..5: 0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
-
-.bg_load_tile:
-    push de
-    ld   de, (room_ptr)
-    call GetRoomTilePtr        ; HL = puntatore al tile
-    pop  de
-
-
-    ; Calcola offset scanline: 1 + (Y & 7)
-    ld   a, d
-    and  7
-    inc  a
-    add  a, l
-    ld   l, a
-    jr   nc, .bg_no_carry
-    inc  h
-.bg_no_carry:
-    ld   a, (hl)               ; A = byte bitmap sfondo
-    pop  hl
-    pop  de
-    pop  bc
     ret
 
 ;---------------------------------------------------------------------------
@@ -1075,59 +1145,234 @@ Gfx_DrawPixelSprite16x16:
 ;---------------------------------------------------------------------------
 ; Gfx_ErasePixelSprite16x16
 ; Cancella uno sprite 16x16 ripristinando il background originale
+; Esegue il ripristino per segmenti di celle direttamente da ROM a VRAM
 ; Input: C = X pixel, B = Y pixel
+; Preserva: BC, DE, HL
 ;---------------------------------------------------------------------------
 Gfx_ErasePixelSprite16x16:
     push bc
     push de
     push hl
 
-    ld   d, b                  ; D = Y pixel corrente
-    ld   a, c
-    and  $F8
-    ld   e, a                  ; E = X del primo byte
+    ; 1. Se Y >= 128 o room_ptr nullo, esci
+    ld   a, b
+    cp   128
+    jr   nc, .erase_done
 
+    ld   a, (room_ptr + 1)
+    or   a
+    jr   z, .erase_done
+
+    ; Determina numero colonne (2 o 3)
     ld   a, c
     and  7
     ld   (sprite_shift), a
+    ld   d, 2                  ; D = NumCols
+    jr   z, .cols_ready
+    inc  d                     ; D = 3
+.cols_ready:
 
-    ld   b, 16                 ; 16 linee
-.erase16_loop:
-    push bc
+    ; ColStart = X / 8 (in E)
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    and  31
+    ld   e, a                  ; E = ColStart (0..31)
+
+    ; RowStart = Y / 8 (in H)
+    ld   a, b
+    rrca
+    rrca
+    rrca
+    and  15
+    ld   h, a                  ; H = RowStart (0..15)
+
+    ld   a, b
+    and  7                     ; A = YOffset (0..7)
+    jr   nz, .erase_unaligned_y
+
+    ; --- Y allineato (YOffset == 0) ---
+    ; Riga 0: RowStart
+    push hl
     push de
-
-    ; Colonna 0 (X = E):
-    ld   a, e
-    call Gfx_GetBackgroundByte
-    call VDP_WritePixelByte
-
-    ; Colonna 1 (X = E + 8):
-    ld   a, e
-    add  a, 8
-    ld   e, a
-    call Gfx_GetBackgroundByte
-    call VDP_WritePixelByte
-
-    ; Colonna 2 (X = E + 16):
-    ld   a, (sprite_shift)
-    or   a
-    jr   z, .erase16_next_line
-
-    ld   a, e
-    add  a, 8
-    ld   e, a
-    call Gfx_GetBackgroundByte
-    call VDP_WritePixelByte
-
-.erase16_next_line:
+    ld   b, h                  ; B = Row
+    ld   c, 0                  ; C = Scanline
+    ld   a, 8                  ; A = Count
+    call .erase_row_segment
     pop  de
-    pop  bc
-    inc  d
-    djnz .erase16_loop
+    pop  hl
 
+    ; Riga 1: RowStart + 1
+    inc  h
+    ld   a, h
+    cp   16
+    jr   nc, .erase_done
+    push hl
+    push de
+    ld   b, h
+    ld   c, 0
+    ld   a, 8
+    call .erase_row_segment
+    pop  de
+    pop  hl
+    jr   .erase_done
+
+.erase_unaligned_y:
+    ; --- Y non allineato (YOffset != 0) ---
+    ld   l, a                  ; L = YOffset (1..7)
+
+    ; Riga 0: Row = H, Scanline = L, Count = 8 - L
+    push hl
+    push de
+    ld   b, h                  ; B = Row
+    ld   c, l                  ; C = Scanline
+    ld   a, 8
+    sub  l                     ; A = Count
+    call .erase_row_segment
+    pop  de
+    pop  hl
+
+    ; Riga 1: Row = H + 1, Scanline = 0, Count = 8
+    inc  h
+    ld   a, h
+    cp   16
+    jr   nc, .erase_done
+
+    push hl
+    push de
+    ld   b, h
+    ld   c, 0
+    ld   a, 8
+    call .erase_row_segment
+    pop  de
+    pop  hl
+
+    ; Riga 2: Row = H + 1 (cioè RowStart + 2), Scanline = 0, Count = L (YOffset)
+    inc  h
+    ld   a, h
+    cp   16
+    jr   nc, .erase_done
+
+    push hl
+    push de
+    ld   b, h
+    ld   c, 0
+    ld   a, l                  ; A = Count = YOffset
+    call .erase_row_segment
+    pop  de
+    pop  hl
+
+.erase_done:
     pop  hl
     pop  de
     pop  bc
+    ret
+
+; Helper interno: ripristina le scanlines [C..C+A-1] per le colonne [E..E+D-1] alla riga B
+.erase_row_segment:
+    ld   (erase_row_count), a   ; Salva Count (1..8)
+
+.col_loop:
+    ld   a, e
+    cp   32
+    jr   nc, .col_loop_done     ; Fuori dallo schermo
+
+    push de                    ; Salva E = Col, D = NumCols
+    push bc                    ; Salva B = Row, C = Scanline
+
+    ; Calcola CellIndex in HL = B * 32 + E
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   a, e
+    add  a, l
+    ld   l, a
+    jr   nc, .no_c_cell
+    inc  h
+.no_c_cell:
+
+    ; Controlla se c'è un item attivo in questa cella
+    ld   de, items_grid
+    add  hl, de
+    ld   a, (hl)
+    or   a
+    jr   nz, .col_is_item
+
+    ; Non è un item: leggi tipo da unpacked_layout
+    ld   de, -512
+    add  hl, de
+    ld   a, (hl)               ; A = tipo tile (0..5)
+
+    add  a, a                  ; *2
+    ld   e, a
+    ld   d, 0
+    ld   hl, room_tile_table
+    add  hl, de
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a                  ; HL = puntatore bitmap ROM (8 byte)
+    jr   .col_got_ptr
+
+.col_is_item:
+    ld   hl, (room_item_graphic_ptr)
+
+.col_got_ptr:
+    ; Aggiungi Scanline (C) a HL
+    pop  bc                    ; Ripristina B = Row, C = Scanline
+    push bc
+    ld   a, c
+    add  a, l
+    ld   l, a
+    jr   nc, .no_c_scan
+    inc  h
+.no_c_scan:
+
+    ; Calcola indirizzo VRAM di destinazione:
+    ; VRAM_H = B (Row)
+    ; VRAM_L = (E * 8) | C
+    pop  bc                    ; B = Row, C = Scanline
+    pop  de                    ; E = Col, D = NumCols
+    push de
+    push bc
+
+    ld   a, e
+    rlca
+    rlca
+    rlca
+    and  $F8
+    or   c                     ; A = VRAM_L = (E * 8) | C
+
+    ; Imposta indirizzo di scrittura VRAM in modo atomico
+    di
+    out  (VDP_CMD), a
+    ld   a, b                  ; VRAM_H = Row
+    or   $40
+    out  (VDP_CMD), a
+    ei
+
+    ; Scrivi Count byte in VRAM
+    ld   a, (erase_row_count)
+    ld   b, a                  ; B = Count (1..8)
+.byte_out_loop:
+    ld   a, (hl)
+    inc  hl
+    out  (VDP_DATA), a
+    nop
+    djnz .byte_out_loop
+
+    pop  bc                    ; B = Row, C = Scanline
+    pop  de                    ; E = Col, D = NumCols
+    inc  e                     ; Prossima colonna
+    dec  d                     ; Decrementa NumCols rimanenti
+    jr   nz, .col_loop
+
+.col_loop_done:
     ret
 
 ;---------------------------------------------------------------------------
@@ -1302,50 +1547,26 @@ Gfx_RestoreEnemyColorAttributes:
     jr   nc, .rst_col_row_done
 .rst_col_cell_ok:
     ; Ottieni il colore originale del tile per la cella (Row in H, Col in B)
-    push bc
+    ; Leggi direttamente dalla cache room_cell_colors (Row * 32 + Col)
     push hl
-
-    ; Controlla se c'e' un item attivo in questa cella
-    push bc
-    ld   c, h                  ; C = Row (B e' gia' Col)
-    call CheckActiveItemAtCell
-    pop  bc
-    jr   nc, .rst_no_item
-
-    ; Item attivo: leggi il colore Spectrum salvato in items_grid
-    ld   a, h                  ; A = Row
-    push hl
-    ld   l, a
+    ld   l, h
     ld   h, 0
     add  hl, hl
     add  hl, hl
     add  hl, hl
     add  hl, hl
     add  hl, hl                ; Row * 32
-    ld   e, b
-    ld   d, 0
-    add  hl, de                ; Row * 32 + Col
-    ld   de, items_grid
+    ld   a, b
+    add  a, l
+    ld   l, a
+    jr   nc, .rst_no_c_col
+    inc  h
+.rst_no_c_col:
+    ld   de, room_cell_colors
     add  hl, de
-    ld   a, (hl)               ; A = colore Spectrum dell'item
+    ld   d, (hl)               ; D = colore MSX originale del tile dalla cache!
     pop  hl
-    jr   .rst_got_attr
-
-.rst_no_item:
-    ld   e, h                  ; E = Row
-    ld   c, b                  ; C = Col
-    call GetCellTileType       ; A = tipo di cella (0..5: 0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
-    ld   de, (room_ptr)
-    call GetRoomTilePtr        ; HL = puntatore al tile
-    ld   a, (hl)               ; A = attributo colore Spectrum del tile
-
-.rst_got_attr:
-    call VDP_SpectrumAttrToMSXColor
-    ld   d, a                  ; D = colore MSX originale del tile
-
-
-    pop  hl                    ; Ripristina H = Row
-    pop  bc                    ; Ripristina B = Col
+    ; Scrivi 8 byte di colore originale nella cella
     push bc
     push hl
 

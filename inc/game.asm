@@ -411,16 +411,18 @@ LoadRoomAndRestart:
 ;---------------------------------------------------------------------------
 MainGameLoop:
 .sync_loop:
-    ei
-    halt
     ld   hl, (counter)
     ld   de, (last_frame_counter)
     or   a
     sbc  hl, de
     ld   a, l
     cp   2
-    jr   c, .sync_loop
+    jr   nc, .sync_done
+    ei
+    halt
+    jr   .sync_loop
 
+.sync_done:
     ld   hl, (counter)
     ld   (last_frame_counter), hl
 
