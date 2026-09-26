@@ -12229,150 +12229,167 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++7EF3
   32++7EF3              ; Room layout for Room  (West Of Kitchen)
   33++7EF3              EastWallBaseLayout:
-  34++7EF3 A0 00 0A 00  	DEFB 160,0,10,0,0,0,0,0	;Room layout
-  34++7EF7 00 00 00 00
-  35++7EFB A0 00 0A 00  	DEFB 160,0,10,0,0,0,0,0
-  35++7EFF 00 00 00 00
-  36++7F03 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
-  36++7F07 00 00 00 00
-  37++7F0B A1 00 4A 00  	DEFB 161,0,74,0,0,0,0,0
-  37++7F0F 00 00 00 00
-  38++7F13 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
-  38++7F17 00 00 00 00
-  39++7F1B A0 04 0A 00  	DEFB 160,4,10,0,0,0,0,0
-  39++7F1F 00 00 00 00
-  40++7F23 A0 00 0A 00  	DEFB 160,0,10,0,0,0,0,0
-  40++7F27 00 00 00 00
-  41++7F2B A4 00 0A 00  	DEFB 164,0,10,0,0,0,0,0
-  41++7F2F 00 00 00 00
-  42++7F33 A0 04 00 00  	DEFB 160,4,0,0,0,0,0,0
-  42++7F37 00 00 00 00
-  43++7F3B A0 00 00 00  	DEFB 160,0,0,0,0,0,0,0
-  43++7F3F 00 00 00 00
-  44++7F43 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
-  44++7F47 00 00 00 00
-  45++7F4B A0 10 0A 00  	DEFB 160,16,10,0,0,0,0,0
-  45++7F4F 00 00 00 00
-  46++7F53 A0 00 0A 00  	DEFB 160,0,10,0,0,0,0,0
-  46++7F57 00 00 00 00
-  47++7F5B A0 04 0A 00  	DEFB 160,4,10,0,0,0,0,0
-  47++7F5F 00 00 00 00
-  48++7F63 A0 00 1A 00  	DEFB 160,0,26,0,0,0,0,0
-  48++7F67 00 00 00 00
-  49++7F6B A0 40 0A 00  	DEFB 160,64,10,0,0,0,0,0
-  49++7F6F 00 00 00 00
-  50++7F73
-  51++7F73              EastWallBaseTile:
-  52++7F73              ;The next 32 bytes are copied to 32896 and specify the room name.
-  53++7F73 20 20 20 20      DEFM "         East Wall Base         "	    ;Room name
-  53++7F77 20 20 20 20
-  53++7F7B 20 45 61 73
-  53++7F7F 74 20 57 61
-  53++7F83 6C 6C 20 42
-  53++7F87 61 73 65 20
-  53++7F8B 20 20 20 20
-  53++7F8F 20 20 20 20
-  54++7F93
-  55++7F93              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
-  56++7F93              EastWallBaseBackground:                    ; Background
-  57++7F93 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
-  57++7F97 00 00 00 00
-  57++7F9B 00
-  58++7F9C
-  59++7F9C              EastWallBaseFloor:
-  60++7F9C 05 5B A4 A4      DEFB 5,91,164,164,85,10,0,0,0       ; Floor Solid
-  60++7FA0 55 0A 00 00
-  60++7FA4 00
-  61++7FA5
-  62++7FA5              EastWallBaseWall:
-  63++7FA5 26 59 25 26      DEFB 38,89,37,38,217,41,214,84,150   ; Wall Solid
-  63++7FA9 D9 29 D6 54
-  63++7FAD 96
-  64++7FAE
-  65++7FAE              EastWallBaseNasty:
-  66++7FAE FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
-  66++7FB2 00 00 00 00
-  66++7FB6 00
-  67++7FB7
-  68++7FB7              EastWallBaseRamp:
-  69++7FB7 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0              ; Ramp Solid
-  69++7FBB 00 00 00 00
-  69++7FBF 00
-  70++7FC0
-  71++7FC0              EastWallBaseConveyor:
-  72++7FC0 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
-  72++7FC4 00 00 00 00
-  72++7FC8 00
-  73++7FC9
-  74++7FC9              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
-  75++7FC9              EastWallBaseConveyorData:
-  76++7FC9 00               DEFB 0	                                ;Direction (right)
-  77++7FCA 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
-  78++7FCC 00               DEFB 0	                                ;Length
-  79++7FCD
-  80++7FCD              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
-  81++7FCD              EastWallBaseRampData:
-  82++7FCD 00               DEFB 0	                                ;Direction (up to the right)
-  83++7FCE 00 00            DEFW 0                                  ;Location in the attribute buffer at 24064: (14,7)
-  84++7FD0 00               DEFB 0	                                ;Length
-  85++7FD1
-  86++7FD1              ;The next byte is copied to 32990 and specifies the border colour.
-  87++7FD1              EastWallBaseBorderColor:
-  88++7FD1 05               DEFB 5	                                ;Border colour
-  89++7FD2
-  90++7FD2              ;The next two bytes are copied to 32991, but are not used.
-  91++7FD2              EastWallBaseReserved:
-  92++7FD2 02 03 00 00      DEFB RED, MAGENTA, NONE, NONE     ; Enemy colors
-  93++7FD6
-  94++7FD6              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++7FD6              EastWallBaseItem:
-  96++7FD6 00 00 00 00      DEFB 0,0,0,0,0,0,0,0	                ;Item graphic (unused)
-  96++7FDA 00 00 00 00
-  97++7FDE
-  98++7FDE              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++7FDE              EastWallBaseDirection:
- 100++7FDE              	ROOM RoomsListTable.TheChapelLayout					;Room to the left (The Chapel)
- 100++7FDE 1A          >        db (RoomsListTable.TheChapelLayout - RoomsListTable) / 2
- 101++7FDF FF           	DEFB BLOCK				;Room to the right (The Off Licence)
- 102++7FE0              	ROOM RoomsListTable.HalfwayUpTheEastWallLayout					;Room above (Halfway up the East Wall)
- 102++7FE0 1F          >        db (RoomsListTable.HalfwayUpTheEastWallLayout - RoomsListTable) / 2
- 103++7FE1              	ROOM RoomsListTable.BallRoomEastLayout					;Room below (Ballroom East)
- 103++7FE1 13          >        db (RoomsListTable.BallRoomEastLayout - RoomsListTable) / 2
- 104++7FE2
- 105++7FE2              EastWallBaseUnused:
- 106++7FE2 15               DEFB $15                          ; Padding byte to keep Enemy1 offset at 240
- 107++7FE3
- 108++7FE3              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++7FE3              EastWallBaseEnemy1:
- 110++7FE3 C0 06 38 14      DEFB $C0, FACCIA, 56, 20, 104
- 110++7FE7 68
- 111++7FE8              EastWallBaseEnemy2:
- 112++7FE8 D0 20 18 14      DEFB $D0, MURO, 24, 20, 96
- 112++7FEC 60
- 113++7FED              EastWallBaseEnemy3:
- 114++7FED 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 114++7FF1 00
- 115++7FF2              EastWallBaseEnemy4:
- 116++7FF2 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 116++7FF6 00
- 117++7FF7              EastWallBaseEnemy5:
- 118++7FF7 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++7FFB 00
- 119++7FFC              EastWallBaseEnemy6:
- 120++7FFC 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++8000 00
- 121++8001              EastWallBaseEnemy7:
- 122++8001 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++8005 00
- 123++8006              EastWallBaseEnemy8:
- 124++8006 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++800A 00
- 125++800B
- 126++800B              EastWallBasePosWilly:
- 127++800B 14 1B            db 20, 27                     ; Posizione di Willy
- 128++800D
- 129++800D              EastWallBaseEnemyColors5_8:
- 130++800D 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+  34++7EF3              	;DEFB 160,0,10,0,0,0,0,0	;Room layout
+  35++7EF3              	;DEFB 160,0,10,0,0,0,0,0
+  36++7EF3              	;DEFB 160,0,26,0,0,0,0,0
+  37++7EF3              	;DEFB 161,0,74,0,0,0,0,0
+  38++7EF3              	;DEFB 160,0,26,0,0,0,0,0
+  39++7EF3              	;DEFB 160,4,10,0,0,0,0,0
+  40++7EF3              	;DEFB 160,0,10,0,0,0,0,0
+  41++7EF3              	;DEFB 164,0,10,0,0,0,0,0
+  42++7EF3              	;DEFB 160,4,0,0,0,0,0,0
+  43++7EF3              	;DEFB 160,0,0,0,0,0,0,0
+  44++7EF3              	;DEFB 160,0,26,0,0,0,0,0
+  45++7EF3              	;DEFB 160,16,10,0,0,0,0,0
+  46++7EF3              	;DEFB 160,0,10,0,0,0,0,0
+  47++7EF3              	;DEFB 160,4,10,0,0,0,0,0
+  48++7EF3              	;DEFB 160,0,26,0,0,0,0,0
+  49++7EF3              	;DEFB 160,64,10,0,0,0,0,0
+  50++7EF3
+  51++7EF3 A0 00 0A 00      defb %10100000, %00000000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 0
+  51++7EF7 00 00 00 00
+  52++7EFB A0 00 0A 00      defb %10100000, %00000000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 1
+  52++7EFF 00 00 00 00
+  53++7F03 A0 00 1A 00      defb %10100000, %00000000, %00011010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 2
+  53++7F07 00 00 00 00
+  54++7F0B A0 40 4A 00      defb %10100000, %01000000, %01001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 3
+  54++7F0F 00 00 00 00
+  55++7F13 A0 00 1A 00      defb %10100000, %00000000, %00011010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  55++7F17 00 00 00 00
+  56++7F1B A0 14 0A 00      defb %10100000, %00010100, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 5
+  56++7F1F 00 00 00 00
+  57++7F23 A0 01 0A 00      defb %10100000, %00000001, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 6
+  57++7F27 00 00 00 00
+  58++7F2B A4 00 0A 00      defb %10100100, %00000000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 7
+  58++7F2F 00 00 00 00
+  59++7F33 A0 04 00 00      defb %10100000, %00000100, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 8
+  59++7F37 00 00 00 00
+  60++7F3B A0 00 00 00      defb %10100000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 9
+  60++7F3F 00 00 00 00
+  61++7F43 A0 00 1A 00      defb %10100000, %00000000, %00011010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 10
+  61++7F47 00 00 00 00
+  62++7F4B A0 10 0A 00      defb %10100000, %00010000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 11
+  62++7F4F 00 00 00 00
+  63++7F53 A0 00 0A 00      defb %10100000, %00000000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 12
+  63++7F57 00 00 00 00
+  64++7F5B A0 04 0A 00      defb %10100000, %00000100, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 13
+  64++7F5F 00 00 00 00
+  65++7F63 A0 00 1A 00      defb %10100000, %00000000, %00011010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 14
+  65++7F67 00 00 00 00
+  66++7F6B A0 40 0A 00      defb %10100000, %01000000, %00001010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 15
+  66++7F6F 00 00 00 00
+  67++7F73
+  68++7F73              EastWallBaseTile:
+  69++7F73              ;The next 32 bytes are copied to 32896 and specify the room name.
+  70++7F73 20 20 20 20      DEFM "         East Wall Base         "	    ;Room name
+  70++7F77 20 20 20 20
+  70++7F7B 20 45 61 73
+  70++7F7F 74 20 57 61
+  70++7F83 6C 6C 20 42
+  70++7F87 61 73 65 20
+  70++7F8B 20 20 20 20
+  70++7F8F 20 20 20 20
+  71++7F93
+  72++7F93              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
+  73++7F93              EastWallBaseBackground:                    ; Background
+  74++7F93 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
+  74++7F97 00 00 00 00
+  74++7F9B 00
+  75++7F9C
+  76++7F9C              EastWallBaseFloor:
+  77++7F9C 05 5B A4 A4      DEFB 5,91,164,164,85,10,0,0,0       ; Floor Solid
+  77++7FA0 55 0A 00 00
+  77++7FA4 00
+  78++7FA5
+  79++7FA5              EastWallBaseWall:
+  80++7FA5 26 59 25 26      DEFB 38,89,37,38,217,41,214,84,150   ; Wall Solid
+  80++7FA9 D9 29 D6 54
+  80++7FAD 96
+  81++7FAE
+  82++7FAE              EastWallBaseNasty:
+  83++7FAE FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
+  83++7FB2 00 00 00 00
+  83++7FB6 00
+  84++7FB7
+  85++7FB7              EastWallBaseRamp:
+  86++7FB7 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0              ; Ramp Solid
+  86++7FBB 00 00 00 00
+  86++7FBF 00
+  87++7FC0
+  88++7FC0              EastWallBaseConveyor:
+  89++7FC0 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
+  89++7FC4 00 00 00 00
+  89++7FC8 00
+  90++7FC9
+  91++7FC9              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
+  92++7FC9              EastWallBaseConveyorData:
+  93++7FC9 00               DEFB 0	                                ;Direction (right)
+  94++7FCA 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
+  95++7FCC 00               DEFB 0	                                ;Length
+  96++7FCD
+  97++7FCD              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
+  98++7FCD              EastWallBaseRampData:
+  99++7FCD 00               DEFB 0	                                ;Direction (up to the right)
+ 100++7FCE 00 00            DEFW 0                                  ;Location in the attribute buffer at 24064: (14,7)
+ 101++7FD0 00               DEFB 0	                                ;Length
+ 102++7FD1
+ 103++7FD1              ;The next byte is copied to 32990 and specifies the border colour.
+ 104++7FD1              EastWallBaseBorderColor:
+ 105++7FD1 05               DEFB 5	                                ;Border colour
+ 106++7FD2
+ 107++7FD2              ;The next two bytes are copied to 32991, but are not used.
+ 108++7FD2              EastWallBaseReserved:
+ 109++7FD2 02 03 00 00      DEFB RED, MAGENTA, NONE, NONE     ; Enemy colors
+ 110++7FD6
+ 111++7FD6              ;The next eight bytes are copied to 32993 and define the item graphic.
+ 112++7FD6              EastWallBaseItem:
+ 113++7FD6 00 00 00 00      DEFB 0,0,0,0,0,0,0,0	                ;Item graphic (unused)
+ 113++7FDA 00 00 00 00
+ 114++7FDE
+ 115++7FDE              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+ 116++7FDE              EastWallBaseDirection:
+ 117++7FDE              	ROOM RoomsListTable.TheChapelLayout					;Room to the left (The Chapel)
+ 117++7FDE 1A          >        db (RoomsListTable.TheChapelLayout - RoomsListTable) / 2
+ 118++7FDF FF           	DEFB BLOCK				;Room to the right (The Off Licence)
+ 119++7FE0              	ROOM RoomsListTable.HalfwayUpTheEastWallLayout					;Room above (Halfway up the East Wall)
+ 119++7FE0 1F          >        db (RoomsListTable.HalfwayUpTheEastWallLayout - RoomsListTable) / 2
+ 120++7FE1              	ROOM RoomsListTable.BallRoomEastLayout					;Room below (Ballroom East)
+ 120++7FE1 13          >        db (RoomsListTable.BallRoomEastLayout - RoomsListTable) / 2
+ 121++7FE2
+ 122++7FE2              EastWallBaseUnused:
+ 123++7FE2 15               DEFB $15                          ; Padding byte to keep Enemy1 offset at 240
+ 124++7FE3
+ 125++7FE3              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 126++7FE3              EastWallBaseEnemy1:
+ 127++7FE3 C0 06 38 14      DEFB $C0, FACCIA, 56, 20, 104
+ 127++7FE7 68
+ 128++7FE8              EastWallBaseEnemy2:
+ 129++7FE8 D0 20 18 14      DEFB $D0, MURO, 24, 20, 96
+ 129++7FEC 60
+ 130++7FED              EastWallBaseEnemy3:
+ 131++7FED 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 131++7FF1 00
+ 132++7FF2              EastWallBaseEnemy4:
+ 133++7FF2 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 133++7FF6 00
+ 134++7FF7              EastWallBaseEnemy5:
+ 135++7FF7 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 135++7FFB 00
+ 136++7FFC              EastWallBaseEnemy6:
+ 137++7FFC 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 137++8000 00
+ 138++8001              EastWallBaseEnemy7:
+ 139++8001 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 139++8005 00
+ 140++8006              EastWallBaseEnemy8:
+ 141++8006 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 141++800A 00
+ 142++800B
+ 143++800B              EastWallBasePosWilly:
+ 144++800B 14 1B            db 20, 27                     ; Posizione di Willy
+ 145++800D
+ 146++800D              EastWallBaseEnemyColors5_8:
+ 147++800D 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/EastWallBase.asm
   95+ 8011                  include "../rooms/TheChapel.asm"                   ; ID 26
 # file opened: rooms/TheChapel.asm
