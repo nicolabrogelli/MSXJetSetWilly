@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-JETSETWILLY/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Jet Set Willy for MSX1
@@ -10410,140 +10411,157 @@
   31++726B
   32++726B              ; Room layout for Room 2 (Out A Limb)
   33++726B              OutALimbLayout:
-  34++726B 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0	;Room layout
-  34++726F 00 00 00 00
-  35++7273 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  35++7277 00 00 00 00
-  36++727B 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  36++727F 00 00 00 00
-  37++7283 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  37++7287 00 00 00 00
-  38++728B 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  38++728F 00 00 00 00
-  39++7293 00 00 00 04  	DEFB 0,0,0,4,0,0,0,0
-  39++7297 00 00 00 00
-  40++729B 00 10 00 00  	DEFB 0,16,0,0,4,1,0,0
-  40++729F 04 01 00 00
-  41++72A3 00 00 04 00  	DEFB 0,0,4,0,0,0,0,0
-  41++72A7 00 00 00 00
-  42++72AB 00 00 00 00  	DEFB 0,0,0,0,0,0,16,0
-  42++72AF 00 00 10 00
-  43++72B3 00 00 00 01  	DEFB 0,0,0,1,0,64,0,0
-  43++72B7 00 40 00 00
-  44++72BB 04 00 00 04  	DEFB 4,0,0,4,64,0,0,0
-  44++72BF 40 00 00 00
-  45++72C3 00 04 00 01  	DEFB 0,4,0,1,16,0,0,0
-  45++72C7 10 00 00 00
-  46++72CB 00 00 01 00  	DEFB 0,0,1,0,74,170,170,170
-  46++72CF 4A AA AA AA
-  47++72D3 01 00 05 00  	DEFB 1,0,5,0,0,127,255,0
-  47++72D7 00 7F FF 00
-  48++72DB 00 00 40 05  	DEFB 0,0,64,5,64,31,252,0
-  48++72DF 40 1F FC 00
-  49++72E3 00 00 00 54  	DEFB 0,0,0,84,0,1,80,0
-  49++72E7 00 01 50 00
-  50++72EB
-  51++72EB              OutALimbTile:
-  52++72EB 20 20 20 20      DEFM "        Out on a limb           "
-  52++72EF 20 20 20 20
-  52++72F3 4F 75 74 20
-  52++72F7 6F 6E 20 61
-  52++72FB 20 6C 69 6D
-  52++72FF 62 20 20 20
-  52++7303 20 20 20 20
-  52++7307 20 20 20 20
-  53++730B
-  54++730B              OutALimbBackground:                    ; Background
-  55++730B 07 00 00 00      DEFB $07,0,0,0,0,0,0,0,0
-  55++730F 00 00 00 00
-  55++7313 00
-  56++7314
-  57++7314              OutALimbFloor:
-  58++7314 04 01 1E 06      DEFB 4,1,30,6,122,26,232,104,160       ; Floor Solid
-  58++7318 7A 1A E8 68
-  58++731C A0
-  59++731D
-  60++731D              OutALimbWall:
-  61++731D 42 07 FF FC      DEFB 66,7,255,252,56,24,16,32,0   ; Wall Solid
-  61++7321 38 18 10 20
-  61++7325 00
-  62++7326
-  63++7326              OutALimbNasty:
-  64++7326 02 01 81 06      DEFB 2,1,129,6,88,32,64,136,130  ; Nastry
-  64++732A 58 20 40 88
-  64++732E 82
-  65++732F
-  66++732F              OutALimbRamp:                          ; Ramp Solid
-  67++732F 04 00 00 00      DEFB 4,0,0,0,0,0,0,0,0              ; Ramp Solid
-  67++7333 00 00 00 00
-  67++7337 00
-  68++7338
-  69++7338              OutALimbConveyor:                      ; Conveyor Solid
-  70++7338 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
-  70++733C 00 00 00 00
-  70++7340 00
-  71++7341
-  72++7341              OutALimbConveyorData:
-  73++7341 00               DEFB 0
-  74++7342 00 00            DEFW 0
-  75++7344 00               DEFB 0
-  76++7345
-  77++7345              OutALimbRampData:
-  78++7345 01               DEFB 1
-  79++7346 00 00            DEFW 0
-  80++7348 00               DEFB 0
-  81++7349
-  82++7349              OutALimbBorderColor:
-  83++7349 05               DEFB 5
-  84++734A
-  85++734A              OutALimbReserved:
-  86++734A 03 05 06 00      DEFB MAGENTA, CYAN, YELLOW, NONE     ; Enemy colors
-  87++734E
-  88++734E              OutALimbItem:
-  89++734E 60 B8 BE 5D      DEFB 96,184,190,93,90,53,42,21
-  89++7352 5A 35 2A 15
-  90++7356
-  91++7356              OutALimbDirection:
-  92++7356                  ROOM RoomsListTable.TheFrontDoorLayout		;Room to the left (The Bridge)
-  92++7356 09          >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2
-  93++7357                  ROOM RoomsListTable.TreeTopLayout		;Room to the right (None)
-  93++7357 0B          >        db (RoomsListTable.TreeTopLayout - RoomsListTable) / 2
-  94++7358 FF               DEFB BLOCK	;Room above (None)
-  95++7359                  ROOM RoomsListTable.OnABranchOverTheDriveLayout		;Room below (None)
-  95++7359 08          >        db (RoomsListTable.OnABranchOverTheDriveLayout - RoomsListTable) / 2
-  96++735A
-  97++735A              OutALimbUnused:
-  98++735A 16               DEFB $16                          ; Salto = 6 (standard JSW), Gravità = 0.75 (Standard) - Permette di raggiungere la foglia verde a Y=1
-  99++735B
- 100++735B              OutALimbEnemy1:
- 101++735B 80 02 50 38      DEFB $80, UCCELLO, 80, 56, 190
- 101++735F BE
- 102++7360              OutALimbEnemy2:
- 103++7360 C0 06 60 00      DEFB $C0, FACCIA, 96, 0, 104
- 103++7364 68
- 104++7365              OutALimbEnemy3:
- 105++7365 80 01 98 50      DEFB $80, SEGA, 152, 80, 240
- 105++7369 F0
- 106++736A              OutALimbEnemy4:
- 107++736A 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 107++736E 00
- 108++736F              OutALimbEnemy5:
- 109++736F 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 109++7373 00
- 110++7374              OutALimbEnemy6:
- 111++7374 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 111++7378 00
- 112++7379              OutALimbEnemy7:
- 113++7379 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 113++737D 00
- 114++737E              OutALimbEnemy8:
- 115++737E 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 115++7382 00
- 116++7383
- 117++7383              OutALimbPosWilly:
- 118++7383 C8 30            db 200, 48                     ; Posizione di Willy
- 119++7385              OutALimbEnemyColors5_8:
- 120++7385 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+  34++726B              	;DEFB 0,0,0,0,0,0,0,0	;Room layout
+  35++726B              	;DEFB 0,0,0,0,0,0,0,0
+  36++726B              	;DEFB 0,0,0,0,0,0,0,0
+  37++726B              	;DEFB 0,0,0,0,0,0,0,0
+  38++726B              	;DEFB 0,0,0,0,0,0,0,0
+  39++726B              	;DEFB 0,0,0,4,0,0,0,0
+  40++726B              	;DEFB 0,16,0,0,4,1,0,0
+  41++726B              	;DEFB 0,0,4,0,0,0,0,0
+  42++726B              	;DEFB 0,0,0,0,0,0,16,0
+  43++726B              	;DEFB 0,0,0,1,0,64,0,0
+  44++726B              	;DEFB 4,0,0,4,64,0,0,0
+  45++726B              	;DEFB 0,4,0,1,16,0,0,0
+  46++726B              	;DEFB 0,0,1,0,74,170,170,170
+  47++726B              	;DEFB 1,0,5,0,0,127,255,0
+  48++726B              	;DEFB 0,0,64,5,64,31,252,0
+  49++726B              	;DEFB 0,0,0,84,0,1,80,0
+  50++726B
+  51++726B 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 0
+  51++726F 00 00 00 00
+  52++7273 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 1
+  52++7277 00 00 00 00
+  53++727B 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 2
+  53++727F 00 00 00 00
+  54++7283 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 3
+  54++7287 00 00 00 00
+  55++728B 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  55++728F 00 00 00 00
+  56++7293 00 00 00 04      defb %00000000, %00000000, %00000000, %00000100, %00000000, %00000000, %00000000, %00000000 ; Riga 5
+  56++7297 00 00 00 00
+  57++729B 00 10 00 00      defb %00000000, %00010000, %00000000, %00000000, %00000100, %00000001, %00000000, %00000000 ; Riga 6
+  57++729F 04 01 00 00
+  58++72A3 00 00 14 00      defb %00000000, %00000000, %00010100, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 7
+  58++72A7 00 00 00 00
+  59++72AB 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00010000, %00000000 ; Riga 8
+  59++72AF 00 00 10 00
+  60++72B3 00 00 00 01      defb %00000000, %00000000, %00000000, %00000001, %00000000, %01000000, %00000000, %00000000 ; Riga 9
+  60++72B7 00 40 00 00
+  61++72BB 04 00 00 04      defb %00000100, %00000000, %00000000, %00000100, %01000000, %00000000, %00000000, %00000000 ; Riga 10
+  61++72BF 40 00 00 00
+  62++72C3 00 04 00 01      defb %00000000, %00000100, %00000000, %00000001, %00010000, %00000000, %00000000, %00000000 ; Riga 11
+  62++72C7 10 00 00 00
+  63++72CB 00 00 01 00      defb %00000000, %00000000, %00000001, %00000000, %01001010, %10101010, %10101010, %10101010 ; Riga 12
+  63++72CF 4A AA AA AA
+  64++72D3 01 00 05 00      defb %00000001, %00000000, %00000101, %00000000, %00000000, %01111111, %11111111, %00000000 ; Riga 13
+  64++72D7 00 7F FF 00
+  65++72DB 00 00 40 05      defb %00000000, %00000000, %01000000, %00000101, %01000000, %00011111, %11111100, %00000000 ; Riga 14
+  65++72DF 40 1F FC 00
+  66++72E3 00 00 00 54      defb %00000000, %00000000, %00000000, %01010100, %00000000, %00000001, %01010000, %00000000 ; Riga 15
+  66++72E7 00 01 50 00
+  67++72EB
+  68++72EB              OutALimbTile:
+  69++72EB 20 20 20 20      DEFM "        Out on a limb           "
+  69++72EF 20 20 20 20
+  69++72F3 4F 75 74 20
+  69++72F7 6F 6E 20 61
+  69++72FB 20 6C 69 6D
+  69++72FF 62 20 20 20
+  69++7303 20 20 20 20
+  69++7307 20 20 20 20
+  70++730B
+  71++730B              OutALimbBackground:                    ; Background
+  72++730B 07 00 00 00      DEFB $07,0,0,0,0,0,0,0,0
+  72++730F 00 00 00 00
+  72++7313 00
+  73++7314
+  74++7314              OutALimbFloor:
+  75++7314 04 01 1E 06      DEFB 4,1,30,6,122,26,232,104,160       ; Floor Solid
+  75++7318 7A 1A E8 68
+  75++731C A0
+  76++731D
+  77++731D              OutALimbWall:
+  78++731D 42 07 FF FC      DEFB 66,7,255,252,56,24,16,32,0   ; Wall Solid
+  78++7321 38 18 10 20
+  78++7325 00
+  79++7326
+  80++7326              OutALimbNasty:
+  81++7326 02 01 81 06      DEFB 2,1,129,6,88,32,64,136,130  ; Nastry
+  81++732A 58 20 40 88
+  81++732E 82
+  82++732F
+  83++732F              OutALimbRamp:                          ; Ramp Solid
+  84++732F 04 00 00 00      DEFB 4,0,0,0,0,0,0,0,0              ; Ramp Solid
+  84++7333 00 00 00 00
+  84++7337 00
+  85++7338
+  86++7338              OutALimbConveyor:                      ; Conveyor Solid
+  87++7338 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
+  87++733C 00 00 00 00
+  87++7340 00
+  88++7341
+  89++7341              OutALimbConveyorData:
+  90++7341 00               DEFB 0
+  91++7342 00 00            DEFW 0
+  92++7344 00               DEFB 0
+  93++7345
+  94++7345              OutALimbRampData:
+  95++7345 01               DEFB 1
+  96++7346 00 00            DEFW 0
+  97++7348 00               DEFB 0
+  98++7349
+  99++7349              OutALimbBorderColor:
+ 100++7349 05               DEFB 5
+ 101++734A
+ 102++734A              OutALimbReserved:
+ 103++734A 03 05 06 00      DEFB MAGENTA, CYAN, YELLOW, NONE     ; Enemy colors
+ 104++734E
+ 105++734E              OutALimbItem:
+ 106++734E 60 B8 BE 5D      DEFB 96,184,190,93,90,53,42,21
+ 106++7352 5A 35 2A 15
+ 107++7356
+ 108++7356              OutALimbDirection:
+ 109++7356                  ROOM RoomsListTable.TheFrontDoorLayout		;Room to the left (The Bridge)
+ 109++7356 09          >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2
+ 110++7357                  ROOM RoomsListTable.TreeTopLayout		;Room to the right (None)
+ 110++7357 0B          >        db (RoomsListTable.TreeTopLayout - RoomsListTable) / 2
+ 111++7358 FF               DEFB BLOCK	;Room above (None)
+ 112++7359                  ROOM RoomsListTable.OnABranchOverTheDriveLayout		;Room below (None)
+ 112++7359 08          >        db (RoomsListTable.OnABranchOverTheDriveLayout - RoomsListTable) / 2
+ 113++735A
+ 114++735A              OutALimbUnused:
+ 115++735A 16               DEFB $16                          ; Salto = 6 (standard JSW), Gravità = 0.75 (Standard) - Permette di raggiungere la foglia verde a Y=1
+ 116++735B
+ 117++735B              OutALimbEnemy1:
+ 118++735B 80 02 50 38      DEFB $80, UCCELLO, 80, 56, 190
+ 118++735F BE
+ 119++7360              OutALimbEnemy2:
+ 120++7360 C0 06 60 00      DEFB $C0, FACCIA, 96, 0, 104
+ 120++7364 68
+ 121++7365              OutALimbEnemy3:
+ 122++7365 80 01 98 50      DEFB $80, SEGA, 152, 80, 240
+ 122++7369 F0
+ 123++736A              OutALimbEnemy4:
+ 124++736A 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 124++736E 00
+ 125++736F              OutALimbEnemy5:
+ 126++736F 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 126++7373 00
+ 127++7374              OutALimbEnemy6:
+ 128++7374 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 128++7378 00
+ 129++7379              OutALimbEnemy7:
+ 130++7379 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 130++737D 00
+ 131++737E              OutALimbEnemy8:
+ 132++737E 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 132++7382 00
+ 133++7383
+ 134++7383              OutALimbPosWilly:
+ 135++7383 C8 30            db 200, 48                     ; Posizione di Willy
+ 136++7385              OutALimbEnemyColors5_8:
+ 137++7385 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/OutALimb.asm
   82+ 7389                  include "../rooms/RescueEsmerelda.asm"             ; ID 13
 # file opened: rooms/RescueEsmerelda.asm
