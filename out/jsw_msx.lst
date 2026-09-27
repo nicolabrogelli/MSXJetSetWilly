@@ -12041,8 +12041,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  114++7D20 00 00 00 00      DEFB 0, 0, 0, 0, 0
  114++7D24 00
  115++7D25              TotheKitchensMainStairwayEnemy4:
- 116++7D25 80 0A 10 48      DEFB $80, DOUBLE_BALL, 16, 72, 48
- 116++7D29 30
+ 116++7D25 00 00 00 00      DEFB 0, 0, 0, 0, 0 ; $80, DOUBLE_BALL, 16, 72, 48
+ 116++7D29 00
  117++7D2A              TotheKitchensMainStairwayEnemy5:
  118++7D2A A0 04 05 60      DEFB $A0, UOVO, 5, 96, 235
  118++7D2E EB

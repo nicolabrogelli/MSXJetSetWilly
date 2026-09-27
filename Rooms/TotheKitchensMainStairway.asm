@@ -113,7 +113,7 @@ TotheKitchensMainStairwayEnemy2:
 TotheKitchensMainStairwayEnemy3:
     DEFB 0, 0, 0, 0, 0                  
 TotheKitchensMainStairwayEnemy4:
-    DEFB $80, DOUBLE_BALL, 16, 72, 48          
+    DEFB 0, 0, 0, 0, 0 ; $80, DOUBLE_BALL, 16, 72, 48          
 TotheKitchensMainStairwayEnemy5:
     DEFB $A0, UOVO, 5, 96, 235            
 TotheKitchensMainStairwayEnemy6:
