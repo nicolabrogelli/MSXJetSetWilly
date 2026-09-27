@@ -3371,10 +3371,10 @@
   51+ 4CC0 2A 21 C0         ld   hl, (counter)
   52+ 4CC3 22 47 C0         ld   (time_last_counter), hl
   53+ 4CC6
-  54+ 4CC6                  ; Disegna le righe di stato iniziali (Righe 18 e 19)
+  54+ 4CC6                  ; Disegna le righe di stato iniziali (Righe 18 e 23)
   55+ 4CC6 CD 00 4D         call Gfx_DrawStatusLineFull
   56+ 4CC9
-  57+ 4CC9                  ; Disegna le icone delle vite di Willy (Righe 21-22)
+  57+ 4CC9                  ; Disegna le icone delle vite di Willy (Righe 20-21)
   58+ 4CC9 CD 34 4E         call Gfx_PrintWillyLives
   59+ 4CCC
   60+ 4CCC C1               pop  bc
@@ -3410,7 +3410,7 @@
   90+ 4CE8
   91+ 4CE8              ;---------------------------------------------------------------------------
   92+ 4CE8              ; Gfx_DrawRemainingLineSegment
-  93+ 4CE8              ; Disegna una porzione della riga items remaining a riga 19
+  93+ 4CE8              ; Disegna una porzione della riga items remaining all'ultima riga (Riga 23)
   94+ 4CE8              ; Input: C = Colonna iniziale (0..31), B = Numero di caratteri
   95+ 4CE8              ;---------------------------------------------------------------------------
   96+ 4CE8              Gfx_DrawRemainingLineSegment:
@@ -3426,7 +3426,7 @@
  106+ 4CF4 19               add  hl, de
  107+ 4CF5 56               ld   d, (hl)                   ; D = Colore MSX precalcolato
  108+ 4CF6
- 109+ 4CF6 06 13            ld   b, 19                     ; Riga 19
+ 109+ 4CF6 06 17            ld   b, 23                     ; Riga 23 (Ultima riga)
  110+ 4CF8 CD 78 45         call VDP_PrintChar
  111+ 4CFB
  112+ 4CFB C1               pop  bc
@@ -3436,7 +3436,7 @@
  116+ 4D00
  117+ 4D00              ;---------------------------------------------------------------------------
  118+ 4D00              ; Gfx_DrawStatusLineFull
- 119+ 4D00              ; Disegna l'intera riga di stato a riga 18 e la riga rimanenti a riga 19
+ 119+ 4D00              ; Disegna l'intera riga di stato a riga 18 e la riga rimanenti a riga 23
  120+ 4D00              ;---------------------------------------------------------------------------
  121+ 4D00              Gfx_DrawStatusLineFull:
  122+ 4D00 F5               push af
@@ -3492,7 +3492,7 @@
  172+ 4D35
  173+ 4D35              ;---------------------------------------------------------------------------
  174+ 4D35              ; Gfx_UpdateItemsCollectedDisplay
- 175+ 4D35              ; Formatta i contatori raccolti (Riga 18) e rimanenti (Riga 19) e aggiorna video
+ 175+ 4D35              ; Formatta i contatori raccolti (Riga 18) e rimanenti (Riga 23) e aggiorna video
  176+ 4D35              ;---------------------------------------------------------------------------
  177+ 4D35              Gfx_UpdateItemsCollectedDisplay:
  178+ 4D35 F5               push af
@@ -3509,7 +3509,7 @@
  189+ 4D44 06 03            ld   b, 3
  190+ 4D46 CD D0 4C         call Gfx_DrawStatusLineSegment
  191+ 4D49
- 192+ 4D49                  ; 2. Aggiorna Items remaining a riga 19
+ 192+ 4D49                  ; 2. Aggiorna Items remaining a riga 23
  193+ 4D49 3E 4D            ld   a, TOTAL_ITEMS
  194+ 4D4B 21 0A C0         ld   hl, items_collected
  195+ 4D4E 96               sub  (hl)
@@ -3687,7 +3687,7 @@
  366+ 4E34
  367+ 4E34              ;---------------------------------------------------------------------------
  368+ 4E34              ; Gfx_PrintWillyLives
- 369+ 4E34              ; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 21-22
+ 369+ 4E34              ; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 20-21
  370+ 4E34              ;---------------------------------------------------------------------------
  371+ 4E34              Gfx_PrintWillyLives:
  372+ 4E34 E5               push hl
@@ -3727,7 +3727,7 @@
  406+ 4E5C
  407+ 4E5C              ;---------------------------------------------------------------------------
  408+ 4E5C              ; Gfx_DrawWillyLifeIcon
- 409+ 4E5C              ; Disegna una singola icona di vita (testa a Row 21, corpo animato a Row 22)
+ 409+ 4E5C              ; Disegna una singola icona di vita (testa a Row 20, corpo animato a Row 21)
  410+ 4E5C              ; Input: C = Colonna (0..31), A = Attributo colore Spectrum
  411+ 4E5C              ;---------------------------------------------------------------------------
  412+ 4E5C              Gfx_DrawWillyLifeIcon:
@@ -3748,18 +3748,18 @@
  427+ 4E66 D5               push de
  428+ 4E67 C5               push bc
  429+ 4E68
- 430+ 4E68                  ; 1. Cancella testa (Row 21, Y=168) e corpo (Row 22, Y=176)
- 431+ 4E68 06 A8            ld   b, 168
+ 430+ 4E68                  ; 1. Cancella testa (Row 20, Y=160) e corpo (Row 21, Y=168)
+ 431+ 4E68 06 A0            ld   b, 160
  432+ 4E6A CD C8 4E         call Gfx_ClearPixelSprite8x8
- 433+ 4E6D 06 B0            ld   b, 176
+ 433+ 4E6D 06 A8            ld   b, 168
  434+ 4E6F CD C8 4E         call Gfx_ClearPixelSprite8x8
  435+ 4E72
- 436+ 4E72                  ; 2. Disegna la testa a Row 21 (Y=168)
- 437+ 4E72 06 A8            ld   b, 168
+ 436+ 4E72                  ; 2. Disegna la testa a Row 20 (Y=160)
+ 437+ 4E72 06 A0            ld   b, 160
  438+ 4E74 DD 21 ED A6      ld   ix, Willy + (0 * 8)       ; 1° tile: HEAD_GRAPH_RIGHT
  439+ 4E78 CD 6F 46         call Gfx_DrawPixelSprite8x8
  440+ 4E7B
- 441+ 4E7B                  ; 3. Disegna il corpo a Row 22 (Y=176)
+ 441+ 4E7B                  ; 3. Disegna il corpo a Row 21 (Y=168)
  442+ 4E7B                  ; Calcola frame animazione
  443+ 4E7B                  IF ENABLE_ANIMATE_LIVES != 0
  444+ 4E7B ~                ld   a, (counter)
@@ -3787,7 +3787,7 @@
  466+ 4E89
  467+ 4E89 C1               pop  bc
  468+ 4E8A C5               push bc                        ; C = X pixel
- 469+ 4E8B 06 B0            ld   b, 176
+ 469+ 4E8B 06 A8            ld   b, 168
  470+ 4E8D CD 6F 46         call Gfx_DrawPixelSprite8x8
  471+ 4E90 C1               pop  bc
  472+ 4E91 D1               pop  de
@@ -3797,13 +3797,13 @@
  476+ 4E93 CD 2C 43         call VDP_SpectrumAttrToMSXColor
  477+ 4E96 57               ld   d, a                      ; D = Colore MSX (Ink/Paper)
  478+ 4E97
- 479+ 4E97                  ; Colore testa: Row 21, Col E
- 480+ 4E97 06 15            ld   b, 21
+ 479+ 4E97                  ; Colore testa: Row 20, Col E
+ 480+ 4E97 06 14            ld   b, 20
  481+ 4E99 4B               ld   c, e
  482+ 4E9A CD E7 4E         call VDP_SetCellColor
  483+ 4E9D
- 484+ 4E9D                  ; Colore corpo: Row 22, Col E
- 485+ 4E9D 06 16            ld   b, 22
+ 484+ 4E9D                  ; Colore corpo: Row 21, Col E
+ 485+ 4E9D 06 15            ld   b, 21
  486+ 4E9F CD E7 4E         call VDP_SetCellColor
  487+ 4EA2
  488+ 4EA2 E1               pop  hl
@@ -3813,7 +3813,7 @@
  492+ 4EA6
  493+ 4EA6              ;---------------------------------------------------------------------------
  494+ 4EA6              ; Gfx_EraseWillyLifeIcon
- 495+ 4EA6              ; Cancella l'icona di una vita alla colonna specificata (Righe 21 e 22)
+ 495+ 4EA6              ; Cancella l'icona di una vita alla colonna specificata (Righe 20 e 21)
  496+ 4EA6              ; Input: C = Colonna (0..31)
  497+ 4EA6              ;---------------------------------------------------------------------------
  498+ 4EA6              Gfx_EraseWillyLifeIcon:
@@ -3826,17 +3826,17 @@
  505+ 4EAC 87               add  a, a
  506+ 4EAD 4F               ld   c, a                      ; C = X pixel
  507+ 4EAE
- 508+ 4EAE 06 A8            ld   b, 168                    ; Row 21
+ 508+ 4EAE 06 A0            ld   b, 160                    ; Row 20
  509+ 4EB0 CD C8 4E         call Gfx_ClearPixelSprite8x8
- 510+ 4EB3 06 B0            ld   b, 176                    ; Row 22
+ 510+ 4EB3 06 A8            ld   b, 168                    ; Row 21
  511+ 4EB5 CD C8 4E         call Gfx_ClearPixelSprite8x8
  512+ 4EB8
  513+ 4EB8                  ; Azzera colori
  514+ 4EB8 16 11            ld   d, $11                    ; Nero su Nero
- 515+ 4EBA 06 15            ld   b, 21
+ 515+ 4EBA 06 14            ld   b, 20
  516+ 4EBC 4B               ld   c, e
  517+ 4EBD CD E7 4E         call VDP_SetCellColor
- 518+ 4EC0 06 16            ld   b, 22
+ 518+ 4EC0 06 15            ld   b, 21
  519+ 4EC2 CD E7 4E         call VDP_SetCellColor
  520+ 4EC5
  521+ 4EC5 D1               pop  de

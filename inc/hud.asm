@@ -51,10 +51,10 @@ InitHUD:
     ld   hl, (counter)
     ld   (time_last_counter), hl
 
-    ; Disegna le righe di stato iniziali (Righe 18 e 19)
+    ; Disegna le righe di stato iniziali (Righe 18 e 23)
     call Gfx_DrawStatusLineFull
 
-    ; Disegna le icone delle vite di Willy (Righe 21-22)
+    ; Disegna le icone delle vite di Willy (Righe 20-21)
     call Gfx_PrintWillyLives
 
     pop  bc
@@ -90,7 +90,7 @@ Gfx_DrawStatusLineSegment:
 
 ;---------------------------------------------------------------------------
 ; Gfx_DrawRemainingLineSegment
-; Disegna una porzione della riga items remaining a riga 19
+; Disegna una porzione della riga items remaining all'ultima riga (Riga 23)
 ; Input: C = Colonna iniziale (0..31), B = Numero di caratteri
 ;---------------------------------------------------------------------------
 Gfx_DrawRemainingLineSegment:
@@ -106,7 +106,7 @@ Gfx_DrawRemainingLineSegment:
     add  hl, de
     ld   d, (hl)                   ; D = Colore MSX precalcolato
 
-    ld   b, 19                     ; Riga 19
+    ld   b, 23                     ; Riga 23 (Ultima riga)
     call VDP_PrintChar
 
     pop  bc
@@ -116,7 +116,7 @@ Gfx_DrawRemainingLineSegment:
 
 ;---------------------------------------------------------------------------
 ; Gfx_DrawStatusLineFull
-; Disegna l'intera riga di stato a riga 18 e la riga rimanenti a riga 19
+; Disegna l'intera riga di stato a riga 18 e la riga rimanenti a riga 23
 ;---------------------------------------------------------------------------
 Gfx_DrawStatusLineFull:
     push af
@@ -172,7 +172,7 @@ FormatByteTo3Digits:
 
 ;---------------------------------------------------------------------------
 ; Gfx_UpdateItemsCollectedDisplay
-; Formatta i contatori raccolti (Riga 18) e rimanenti (Riga 19) e aggiorna video
+; Formatta i contatori raccolti (Riga 18) e rimanenti (Riga 23) e aggiorna video
 ;---------------------------------------------------------------------------
 Gfx_UpdateItemsCollectedDisplay:
     push af
@@ -189,7 +189,7 @@ Gfx_UpdateItemsCollectedDisplay:
     ld   b, 3
     call Gfx_DrawStatusLineSegment
 
-    ; 2. Aggiorna Items remaining a riga 19
+    ; 2. Aggiorna Items remaining a riga 23
     ld   a, TOTAL_ITEMS
     ld   hl, items_collected
     sub  (hl)
@@ -366,7 +366,7 @@ LifeColorsTable:
 
 ;---------------------------------------------------------------------------
 ; Gfx_PrintWillyLives
-; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 21-22
+; Disegna o cancella le icone delle vite di Willy (fino a 7) nelle righe 20-21
 ;---------------------------------------------------------------------------
 Gfx_PrintWillyLives:
     push hl
@@ -406,7 +406,7 @@ Gfx_PrintWillyLives:
 
 ;---------------------------------------------------------------------------
 ; Gfx_DrawWillyLifeIcon
-; Disegna una singola icona di vita (testa a Row 21, corpo animato a Row 22)
+; Disegna una singola icona di vita (testa a Row 20, corpo animato a Row 21)
 ; Input: C = Colonna (0..31), A = Attributo colore Spectrum
 ;---------------------------------------------------------------------------
 Gfx_DrawWillyLifeIcon:
@@ -427,18 +427,18 @@ Gfx_DrawWillyLifeIcon:
     push de
     push bc
 
-    ; 1. Cancella testa (Row 21, Y=168) e corpo (Row 22, Y=176)
-    ld   b, 168
+    ; 1. Cancella testa (Row 20, Y=160) e corpo (Row 21, Y=168)
+    ld   b, 160
     call Gfx_ClearPixelSprite8x8
-    ld   b, 176
+    ld   b, 168
     call Gfx_ClearPixelSprite8x8
 
-    ; 2. Disegna la testa a Row 21 (Y=168)
-    ld   b, 168
+    ; 2. Disegna la testa a Row 20 (Y=160)
+    ld   b, 160
     ld   ix, Willy + (0 * 8)       ; 1° tile: HEAD_GRAPH_RIGHT
     call Gfx_DrawPixelSprite8x8
 
-    ; 3. Disegna il corpo a Row 22 (Y=176)
+    ; 3. Disegna il corpo a Row 21 (Y=168)
     ; Calcola frame animazione
     IF ENABLE_ANIMATE_LIVES != 0
     ld   a, (counter)
@@ -466,7 +466,7 @@ Gfx_DrawWillyLifeIcon:
 
     pop  bc
     push bc                        ; C = X pixel
-    ld   b, 176
+    ld   b, 168
     call Gfx_DrawPixelSprite8x8
     pop  bc
     pop  de
@@ -476,13 +476,13 @@ Gfx_DrawWillyLifeIcon:
     call VDP_SpectrumAttrToMSXColor
     ld   d, a                      ; D = Colore MSX (Ink/Paper)
 
-    ; Colore testa: Row 21, Col E
-    ld   b, 21
+    ; Colore testa: Row 20, Col E
+    ld   b, 20
     ld   c, e
     call VDP_SetCellColor
 
-    ; Colore corpo: Row 22, Col E
-    ld   b, 22
+    ; Colore corpo: Row 21, Col E
+    ld   b, 21
     call VDP_SetCellColor
 
     pop  hl
@@ -492,7 +492,7 @@ Gfx_DrawWillyLifeIcon:
 
 ;---------------------------------------------------------------------------
 ; Gfx_EraseWillyLifeIcon
-; Cancella l'icona di una vita alla colonna specificata (Righe 21 e 22)
+; Cancella l'icona di una vita alla colonna specificata (Righe 20 e 21)
 ; Input: C = Colonna (0..31)
 ;---------------------------------------------------------------------------
 Gfx_EraseWillyLifeIcon:
@@ -505,17 +505,17 @@ Gfx_EraseWillyLifeIcon:
     add  a, a
     ld   c, a                      ; C = X pixel
 
-    ld   b, 168                    ; Row 21
+    ld   b, 160                    ; Row 20
     call Gfx_ClearPixelSprite8x8
-    ld   b, 176                    ; Row 22
+    ld   b, 168                    ; Row 21
     call Gfx_ClearPixelSprite8x8
 
     ; Azzera colori
     ld   d, $11                    ; Nero su Nero
-    ld   b, 21
+    ld   b, 20
     ld   c, e
     call VDP_SetCellColor
-    ld   b, 22
+    ld   b, 21
     call VDP_SetCellColor
 
     pop  de
