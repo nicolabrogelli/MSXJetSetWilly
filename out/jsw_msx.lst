@@ -15942,7 +15942,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   47++9526 00 00 00 00
   48++952A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
   48++952E 00 00 00 00
-  49++9532 AA AA AA 00  	DEFB 170,170,170,0,0,0,0,0
+  49++9532 AA AA AA AA  	DEFB 170,170,170,170,0,0,0,0
   49++9536 00 00 00 00
   50++953A
   51++953A              OnTopOfTheHouseTile:
