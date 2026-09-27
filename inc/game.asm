@@ -125,6 +125,9 @@ ShowTitleScreen:
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
 
+    ld   a, 1
+    ld   (game_over_active), a
+
     ; Disegna banner e informazioni
     ld   hl, TitleTable1
     call PrintStringTable
@@ -213,6 +216,7 @@ ResetFullGameState:
     ld   (willy_lives), a
 
     xor  a
+    ld   (game_over_active), a
     ld   (items_collected), a
     ld   (body_state), a
     ld   (direction), a
@@ -568,6 +572,9 @@ TriggerGameOver:
     ; Ferma immediatamente la musica e tutti i canali audio PSG
     call Audio_Init
 
+    ld   a, 1
+    ld   (game_over_active), a
+
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
@@ -616,16 +623,20 @@ TriggerGameOver:
     pop  bc
     push bc
 
-    ; A Y=96, cancella Willy prima che il piede atterri
+    ; A Y=96, cancella Willy prima che il piede atterri (copre sia Col 15 che Col 16)
     ld   a, b
     cp   96
     jr   nz, .draw_foot_sprite
     push bc
     ld   b, 96
-    ld   c, 124
+    ld   c, 120
+    call Gfx_ClearPixelSprite8x8
+    ld   c, 128
     call Gfx_ClearPixelSprite8x8
     ld   b, 104
-    ld   c, 124
+    ld   c, 120
+    call Gfx_ClearPixelSprite8x8
+    ld   c, 128
     call Gfx_ClearPixelSprite8x8
     pop  bc
 
@@ -650,6 +661,19 @@ TriggerGameOver:
 .foot_pause:
     halt
     djnz .foot_pause
+
+    ; Pulisci attributi colore PCT (colonne 15 e 16, righe 0..11) attraversate dal piede
+    ld   d, $11
+    ld   b, 12
+.clean_pct_loop:
+    push bc
+    dec  b
+    ld   c, 15
+    call VDP_SetCellColor
+    ld   c, 16
+    call VDP_SetCellColor
+    pop  bc
+    djnz .clean_pct_loop
 
     ld   hl, GameOverTable
     call PrintStringTable
@@ -719,6 +743,7 @@ ContinueGameAfterGameOver:
 
     ; 3. Reset delle variabili di movimento e fisica
     xor  a
+    ld   (game_over_active), a
     ld   (body_state), a
     ld   (direction), a
     ld   (velocity_y), a

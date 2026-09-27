@@ -14,20 +14,20 @@ after realtime 3.5 {
             set items [debug read "memory" 0xC00A]
             puts $f [format "Initial room_ptr: 0x%04X, lives: %d, items: %d" $r_ptr $lives $items]
 
-            # Simulate collecting item 45 and being in Master Bedroom (0x8AAC, room 34)
+            # Simulate collecting item 45 and being in Master Bedroom (0x8ADF, room 34)
             # Valid ground position in Master Bedroom: X=200, Y=104
             debug write "memory" 0xC00A 1
-            debug write "memory" 0xC84D 1
-            debug write "memory" 0xC030 0xAC
+            debug write "memory" 0xC84E 1
+            debug write "memory" 0xC030 0xDF
             debug write "memory" 0xC031 0x8A
             debug write "memory" 0xC026 34
-            # Set room_entry_positions for room 34 (0xC0A3 + 34*2 = 0xC0E7): X=200, Y=104
-            debug write "memory" 0xC0E7 200
-            debug write "memory" 0xC0E8 104
+            # Set room_entry_positions for room 34 (0xC0A4 + 34*2 = 0xC0E8): X=200, Y=104
+            debug write "memory" 0xC0E8 200
+            debug write "memory" 0xC0E9 104
 
-            # 2. Trigger Game Over
+            # 2. Trigger Game Over (0x6200)
             debug write "memory" 0xC00D 0
-            reg PC 0x61F2
+            reg PC 0x6200
 
             # Foot animation is ~48 frames + 35 frames pause = ~83 frames = ~1.66s.
             # Wait 3.0s to ensure we are in .game_over_choice
@@ -47,13 +47,13 @@ after realtime 3.5 {
                         set y_r_ptr [expr {$y_r_low | ($y_r_high << 8)}]
                         set y_lives [debug read "memory" 0xC00D]
                         set y_items [debug read "memory" 0xC00A]
-                        set y_item45 [debug read "memory" 0xC84D]
+                        set y_item45 [debug read "memory" 0xC84E]
                         set y_room [debug read "memory" 0xC026]
                         puts $f [format "room_ptr: 0x%04X, room_id: %d, lives: %d, items: %d, item45_flag: %d" $y_r_ptr $y_room $y_lives $y_items $y_item45]
 
                         # Now trigger Game Over again to test 'N'
                         debug write "memory" 0xC00D 0
-                        reg PC 0x61F2
+                        reg PC 0x6200
 
                         after realtime 3.0 {
                             puts $f "=== STAGE 4: IN SECOND GAME OVER SCREEN ==="
@@ -69,7 +69,7 @@ after realtime 3.5 {
                                     set n_r_ptr [expr {$n_r_low | ($n_r_high << 8)}]
                                     set n_lives [debug read "memory" 0xC00D]
                                     set n_items [debug read "memory" 0xC00A]
-                                    set n_item45 [debug read "memory" 0xC84D]
+                                    set n_item45 [debug read "memory" 0xC84E]
                                     set n_room [debug read "memory" 0xC026]
                                     puts $f [format "room_ptr: 0x%04X, room_id: %d, lives: %d, items: %d, item45_flag: %d" $n_r_ptr $n_room $n_lives $n_items $n_item45]
                                     close $f
