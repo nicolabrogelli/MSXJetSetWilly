@@ -9059,8 +9059,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  114++6A22 80 02 28 40      DEFB $80, UCCELLO, 40, 64, 232
  114++6A26 E8
  115++6A27              TheDriveEnemy4:
- 116++6A27 A0 02 00 28      DEFB $A0, UCCELLO, 0, 40, 80
- 116++6A2B 50
+ 116++6A27 00 00 00 00      DEFB 0, 0, 0, 0, 0 ;$A0, UCCELLO, 0, 40, 80
+ 116++6A2B 00
  117++6A2C              TheDriveEnemy5:
  118++6A2C 80 04 50 68      DEFB $80, UOVO, 80, 104, 240
  118++6A30 F0
@@ -16971,150 +16971,167 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++9B6E
   32++9B6E              ; Room layout for Room  (ToolShed)
   33++9B6E              ToolShedLayout:
-  34++9B6E 00 00 02 AA  	DEFB 0,0,2,170,160,0,0,0	;Room layout
-  34++9B72 A0 00 00 00
-  35++9B76 00 00 0A AA  	DEFB 0,0,10,170,160,0,0,0
-  35++9B7A A0 00 00 00
-  36++9B7E 00 00 2A AA  	DEFB 0,0,42,170,170,170,170,170
-  36++9B82 AA AA AA AA
-  37++9B86 00 00 00 00  	DEFB 0,0,0,0,192,0,0,0
-  37++9B8A C0 00 00 00
-  38++9B8E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  38++9B92 00 00 00 00
-  39++9B96 00 00 00 00  	DEFB 0,0,0,0,0,0,0,170
-  39++9B9A 00 00 00 AA
-  40++9B9E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,170
-  40++9BA2 00 00 00 AA
-  41++9BA6 00 00 00 00  	DEFB 0,0,0,0,0,0,0,170
-  41++9BAA 00 00 00 AA
-  42++9BAE AA A8 00 41  	DEFB 170,168,0,65,0,64,42,170
-  42++9BB2 00 40 2A AA
-  43++9BB6 AA A8 00 00  	DEFB 170,168,0,0,0,0,42,170
-  43++9BBA 00 00 2A AA
-  44++9BBE AA A8 00 00  	DEFB 170,168,0,0,0,0,106,170
-  44++9BC2 00 00 6A AA
-  45++9BC6 AA A8 11 00  	DEFB 170,168,17,0,16,0,42,170
-  45++9BCA 10 00 2A AA
-  46++9BCE AA A8 00 00  	DEFB 170,168,0,0,0,64,42,170
-  46++9BD2 00 40 2A AA
-  47++9BD6 AA A8 00 00  	DEFB 170,168,0,0,0,0,106,170
-  47++9BDA 00 00 6A AA
-  48++9BDE AA A8 00 00  	DEFB 170,168,0,0,0,0,234,170
-  48++9BE2 00 00 EA AA
-  49++9BE6 AA AA AA AA  	DEFB 170,170,170,170,170,170,170,170
-  49++9BEA AA AA AA AA
-  50++9BEE
-  51++9BEE              ToolShedTile:
-  52++9BEE              ;The next 32 bytes are copied to 32896 and specify the room name.
-  53++9BEE 20 20 20 20      DEFM "           Tool  Shed           "   ;Room name
-  53++9BF2 20 20 20 20
-  53++9BF6 20 20 20 54
-  53++9BFA 6F 6F 6C 20
-  53++9BFE 20 53 68 65
-  53++9C02 64 20 20 20
-  53++9C06 20 20 20 20
-  53++9C0A 20 20 20 20
-  54++9C0E
-  55++9C0E              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
-  56++9C0E              ToolShedBackground:
-  57++9C0E 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
-  57++9C12 00 00 00 00
-  57++9C16 00
-  58++9C17
-  59++9C17              ToolShedFloor:
-  60++9C17 05 5A FF 22      DEFB 5,90,255,34,68,34,64,0,0     ; Floor Solid
-  60++9C1B 44 22 40 00
-  60++9C1F 00
-  61++9C20
-  62++9C20              ToolShedWall:
-  63++9C20 1E 55 AA 44      DEFB 30,85,170,68,34,85,170,68,34  ; Wall Solid
-  63++9C24 22 55 AA 44
-  63++9C28 22
-  64++9C29
-  65++9C29              ToolShedNasty:
-  66++9C29 06 04 04 04      DEFB 6,4,4,4,136,80,32,16,8  ; Nastry
-  66++9C2D 88 50 20 10
-  66++9C31 08
-  67++9C32
-  68++9C32              ToolShedRamp:
-  69++9C32 07 03 03 0C      DEFB 7,3,3,12,12,48,48,192,192         ; Ramp Solid
-  69++9C36 0C 30 30 C0
-  69++9C3A C0
-  70++9C3B
-  71++9C3B              ToolShedConveyor:
-  72++9C3B 44 E0 AA 00      DEFB 68,224,170,0,102,102,102,102,102                   ; Conveyor Solid
-  72++9C3F 66 66 66 66
-  72++9C43 66
-  73++9C44
-  74++9C44              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
-  75++9C44              ToolShedConveyorData:
-  76++9C44 01               DEFB 1	                                ;Direction (right)
-  77++9C45 E7 5F            DEFW 24551	                                ;Location in the attribute buffer at 24064: (15,12)
-  78++9C47 12               DEFB 18	                                ;Length
-  79++9C48
-  80++9C48              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
-  81++9C48              ToolShedRampData:
-  82++9C48 01               DEFB 1	                                ;Direction (up to the right)
-  83++9C49 E3 5E            DEFW 24291                              ;Location in the attribute buffer at 24064: (14,7)
-  84++9C4B 08               DEFB 8	                                ;Length
-  85++9C4C
-  86++9C4C              ;The next byte is copied to 32990 and specifies the border colour.
-  87++9C4C              ToolShedBorderColor:
-  88++9C4C 05               DEFB 5	                                ;Border colour
-  89++9C4D
-  90++9C4D              ;The next two bytes are copied to 32991, but are not used.
-  91++9C4D              ToolShedReserved:
-  92++9C4D 04 06 03 00      DEFB GREEN, YELLOW, MAGENTA, NONE     ; Enemy colors
-  93++9C51
-  94++9C51              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++9C51              ToolShedItem:
-  96++9C51 18 18 18 18      DEFB 24,24,24,24,24,155,127,59                ;Item graphic
-  96++9C55 18 9B 7F 3B
-  97++9C59
-  98++9C59              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++9C59              ToolShedDirection:
- 100++9C59              	ROOM RoomsListTable.TheBeachLayout		;Room to the left (The Beach)
- 100++9C59 38          >        db (RoomsListTable.TheBeachLayout - RoomsListTable) / 2
- 101++9C5A              	ROOM RoomsListTable.TheWineCellarLayout	;Room to the right (The Wine Cellar)
- 101++9C5A 2F          >        db (RoomsListTable.TheWineCellarLayout - RoomsListTable) / 2
- 102++9C5B              	ROOM RoomsListTable.BackDoorLayout		;Room above (Back Door)
- 102++9C5B 33          >        db (RoomsListTable.BackDoorLayout - RoomsListTable) / 2
- 103++9C5C FF           	DEFB BLOCK	                            ;Room below (The Off Licence)
- 104++9C5D
- 105++9C5D              ToolShedUnused:
- 106++9C5D 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
- 107++9C5E
- 108++9C5E              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++9C5E              ToolShedEnemy1:
- 110++9C5E 90 12 38 30      DEFB $90, TRONCHESE, 56, 48, 160
- 110++9C62 A0
- 111++9C63              ToolShedEnemy2:
- 112++9C63 A0 26 38 48      DEFB $A0, SWISSARMKIFE, 56, 72, 160
- 112++9C67 A0
- 113++9C68              ToolShedEnemy3:
- 114++9C68 80 01 38 68      DEFB $80, SEGA, 56, 104, 176
- 114++9C6C B0
- 115++9C6D              ToolShedEnemy4:
- 116++9C6D 00 00 00 00      DEFB $0, 0, 0, 0, 0
- 116++9C71 00
- 117++9C72              ToolShedEnemy5:
- 118++9C72 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++9C76 00
- 119++9C77              ToolShedEnemy6:
- 120++9C77 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++9C7B 00
- 121++9C7C              ToolShedEnemy7:
- 122++9C7C 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++9C80 00
- 123++9C81              ToolShedEnemy8:
- 124++9C81 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++9C85 00
- 125++9C86
- 126++9C86              ToolShedPosWilly:
- 127++9C86 64 65            db 100, 101                     ; Posizione di Willy
- 128++9C88
- 129++9C88              ToolShedEnemyColors5_8:
- 130++9C88 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+  34++9B6E              	;DEFB 0,0,2,170,160,0,0,0	;Room layout
+  35++9B6E              	;DEFB 0,0,10,170,160,0,0,0
+  36++9B6E              	;DEFB 0,0,42,170,170,170,170,170
+  37++9B6E              	;DEFB 0,0,0,0,192,0,0,0
+  38++9B6E              	;DEFB 0,0,0,0,0,0,0,0
+  39++9B6E              	;DEFB 0,0,0,0,0,0,0,170
+  40++9B6E              	;DEFB 0,0,0,0,0,0,0,170
+  41++9B6E              	;DEFB 0,0,0,0,0,0,0,170
+  42++9B6E              	;DEFB 170,168,0,65,0,64,42,170
+  43++9B6E              	;DEFB 170,168,0,0,0,0,42,170
+  44++9B6E              	;DEFB 170,168,0,0,0,0,106,170
+  45++9B6E              	;DEFB 170,168,17,0,16,0,42,170
+  46++9B6E              	;DEFB 170,168,0,0,0,64,42,170
+  47++9B6E              	;DEFB 170,168,0,0,0,0,106,170
+  48++9B6E              	;DEFB 170,168,0,0,0,0,234,170
+  49++9B6E              	;DEFB 170,170,170,170,170,170,170,170
+  50++9B6E
+  51++9B6E 00 00 02 AA      defb %00000000, %00000000, %00000010, %10101010, %10100000, %00000000, %00000000, %00000000 ; Riga 0
+  51++9B72 A0 00 00 00
+  52++9B76 00 00 0A AA      defb %00000000, %00000000, %00001010, %10101010, %10100000, %00000000, %00000000, %00000000 ; Riga 1
+  52++9B7A A0 00 00 00
+  53++9B7E 00 00 2A AA      defb %00000000, %00000000, %00101010, %10101010, %10101010, %10101010, %10101010, %10101010 ; Riga 2
+  53++9B82 AA AA AA AA
+  54++9B86 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %11000000, %00000000, %00000000, %00000000 ; Riga 3
+  54++9B8A C0 00 00 00
+  55++9B8E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  55++9B92 00 00 00 00
+  56++9B96 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010 ; Riga 5
+  56++9B9A 00 00 00 AA
+  57++9B9E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010 ; Riga 6
+  57++9BA2 00 00 00 AA
+  58++9BA6 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010 ; Riga 7
+  58++9BAA 00 00 00 AA
+  59++9BAE AA A8 04 41      defb %10101010, %10101000, %00000100, %01000001, %00000000, %01000000, %00101010, %10101010 ; Riga 8
+  59++9BB2 00 40 2A AA
+  60++9BB6 AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %00000000, %00000000, %00101010, %10101010 ; Riga 9
+  60++9BBA 00 00 2A AA
+  61++9BBE AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %00000000, %00000000, %01101010, %10101010 ; Riga 10
+  61++9BC2 00 00 6A AA
+  62++9BC6 AA A8 11 00      defb %10101010, %10101000, %00010001, %00000000, %00010000, %00000000, %00101010, %10101010 ; Riga 11
+  62++9BCA 10 00 2A AA
+  63++9BCE AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %00000000, %01000000, %00101010, %10101010 ; Riga 12
+  63++9BD2 00 40 2A AA
+  64++9BD6 AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %00000000, %00000000, %01101010, %10101010 ; Riga 13
+  64++9BDA 00 00 6A AA
+  65++9BDE AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %00000000, %00000000, %11101010, %10101010 ; Riga 14
+  65++9BE2 00 00 EA AA
+  66++9BE6 AA A9 55 55      defb %10101010, %10101001, %01010101, %01010101, %01010101, %01010101, %01101010, %10101010 ; Riga 15
+  66++9BEA 55 55 6A AA
+  67++9BEE
+  68++9BEE              ToolShedTile:
+  69++9BEE              ;The next 32 bytes are copied to 32896 and specify the room name.
+  70++9BEE 20 20 20 20      DEFM "           Tool  Shed           "   ;Room name
+  70++9BF2 20 20 20 20
+  70++9BF6 20 20 20 54
+  70++9BFA 6F 6F 6C 20
+  70++9BFE 20 53 68 65
+  70++9C02 64 20 20 20
+  70++9C06 20 20 20 20
+  70++9C0A 20 20 20 20
+  71++9C0E
+  72++9C0E              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
+  73++9C0E              ToolShedBackground:
+  74++9C0E 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
+  74++9C12 00 00 00 00
+  74++9C16 00
+  75++9C17
+  76++9C17              ToolShedFloor:
+  77++9C17 05 5A FF 22      DEFB 5,90,255,34,68,34,64,0,0     ; Floor Solid
+  77++9C1B 44 22 40 00
+  77++9C1F 00
+  78++9C20
+  79++9C20              ToolShedWall:
+  80++9C20 1E 55 AA 44      DEFB 30,85,170,68,34,85,170,68,34  ; Wall Solid
+  80++9C24 22 55 AA 44
+  80++9C28 22
+  81++9C29
+  82++9C29              ToolShedNasty:
+  83++9C29 06 04 04 04      DEFB 6,4,4,4,136,80,32,16,8  ; Nastry
+  83++9C2D 88 50 20 10
+  83++9C31 08
+  84++9C32
+  85++9C32              ToolShedRamp:
+  86++9C32 07 03 03 0C      DEFB 7,3,3,12,12,48,48,192,192         ; Ramp Solid
+  86++9C36 0C 30 30 C0
+  86++9C3A C0
+  87++9C3B
+  88++9C3B              ToolShedConveyor:
+  89++9C3B 44 E0 AA 00      DEFB 68,224,170,0,102,102,102,102,102                   ; Conveyor Solid
+  89++9C3F 66 66 66 66
+  89++9C43 66
+  90++9C44
+  91++9C44              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
+  92++9C44              ToolShedConveyorData:
+  93++9C44 01               DEFB 1	                                ;Direction (right)
+  94++9C45 E7 5F            DEFW 24551	                                ;Location in the attribute buffer at 24064: (15,12)
+  95++9C47 12               DEFB 18	                                ;Length
+  96++9C48
+  97++9C48              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
+  98++9C48              ToolShedRampData:
+  99++9C48 01               DEFB 1	                                ;Direction (up to the right)
+ 100++9C49 E3 5E            DEFW 24291                              ;Location in the attribute buffer at 24064: (14,7)
+ 101++9C4B 08               DEFB 8	                                ;Length
+ 102++9C4C
+ 103++9C4C              ;The next byte is copied to 32990 and specifies the border colour.
+ 104++9C4C              ToolShedBorderColor:
+ 105++9C4C 05               DEFB 5	                                ;Border colour
+ 106++9C4D
+ 107++9C4D              ;The next two bytes are copied to 32991, but are not used.
+ 108++9C4D              ToolShedReserved:
+ 109++9C4D 04 06 03 00      DEFB GREEN, YELLOW, MAGENTA, NONE     ; Enemy colors
+ 110++9C51
+ 111++9C51              ;The next eight bytes are copied to 32993 and define the item graphic.
+ 112++9C51              ToolShedItem:
+ 113++9C51 18 18 18 18      DEFB 24,24,24,24,24,155,127,59                ;Item graphic
+ 113++9C55 18 9B 7F 3B
+ 114++9C59
+ 115++9C59              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+ 116++9C59              ToolShedDirection:
+ 117++9C59              	ROOM RoomsListTable.TheBeachLayout		;Room to the left (The Beach)
+ 117++9C59 38          >        db (RoomsListTable.TheBeachLayout - RoomsListTable) / 2
+ 118++9C5A              	ROOM RoomsListTable.TheWineCellarLayout	;Room to the right (The Wine Cellar)
+ 118++9C5A 2F          >        db (RoomsListTable.TheWineCellarLayout - RoomsListTable) / 2
+ 119++9C5B              	ROOM RoomsListTable.BackDoorLayout		;Room above (Back Door)
+ 119++9C5B 33          >        db (RoomsListTable.BackDoorLayout - RoomsListTable) / 2
+ 120++9C5C FF           	DEFB BLOCK	                            ;Room below (The Off Licence)
+ 121++9C5D
+ 122++9C5D              ToolShedUnused:
+ 123++9C5D 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 124++9C5E
+ 125++9C5E              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 126++9C5E              ToolShedEnemy1:
+ 127++9C5E 90 12 38 30      DEFB $90, TRONCHESE, 56, 48, 160
+ 127++9C62 A0
+ 128++9C63              ToolShedEnemy2:
+ 129++9C63 A0 26 38 48      DEFB $A0, SWISSARMKIFE, 56, 72, 160
+ 129++9C67 A0
+ 130++9C68              ToolShedEnemy3:
+ 131++9C68 80 01 38 68      DEFB $80, SEGA, 56, 104, 176
+ 131++9C6C B0
+ 132++9C6D              ToolShedEnemy4:
+ 133++9C6D 00 00 00 00      DEFB $0, 0, 0, 0, 0
+ 133++9C71 00
+ 134++9C72              ToolShedEnemy5:
+ 135++9C72 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 135++9C76 00
+ 136++9C77              ToolShedEnemy6:
+ 137++9C77 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 137++9C7B 00
+ 138++9C7C              ToolShedEnemy7:
+ 139++9C7C 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 139++9C80 00
+ 140++9C81              ToolShedEnemy8:
+ 141++9C81 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 141++9C85 00
+ 142++9C86
+ 143++9C86              ToolShedPosWilly:
+ 144++9C86 64 65            db 100, 101                     ; Posizione di Willy
+ 145++9C88
+ 146++9C88              ToolShedEnemyColors5_8:
+ 147++9C88 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
 # file closed: rooms/ToolShed.asm
  119+ 9C8C                  include "../rooms/BackStairway.asm"                ; ID 50
 # file opened: rooms/BackStairway.asm
