@@ -16142,139 +16142,156 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   26++962B
   27++962B              ; Room layout for Room 2 (Under The Drive)
   28++962B              UnderTheDriveLayout:
-  29++962B A0 00 00 00  	DEFB 160,0,0,0,0,0,170,170	;Room layout
-  29++962F 00 00 AA AA
-  30++9633 A0 00 00 00  	DEFB 160,0,0,0,0,0,170,170
-  30++9637 00 00 AA AA
-  31++963B A0 00 00 00  	DEFB 160,0,0,0,0,0,170,170
-  31++963F 00 00 AA AA
-  32++9643 A0 00 00 00  	DEFB 160,0,0,0,0,5,170,170
-  32++9647 00 05 AA AA
-  33++964B A8 00 00 00  	DEFB 168,0,0,0,0,0,170,170
-  33++964F 00 00 AA AA
-  34++9653 AA 00 00 00  	DEFB 170,0,0,0,16,0,2,170
-  34++9657 10 00 02 AA
-  35++965B AA 80 00 00  	DEFB 170,128,0,0,0,80,0,170
-  35++965F 00 50 00 AA
-  36++9663 AA A0 00 00  	DEFB 170,160,0,0,0,0,0,10
-  36++9667 00 00 00 0A
-  37++966B AA A8 00 00  	DEFB 170,168,0,0,80,0,0,0
-  37++966F 50 00 00 00
-  38++9673 AA AA 00 00  	DEFB 170,170,0,0,0,192,0,0
-  38++9677 00 C0 00 00
-  39++967B AA AA 80 00  	DEFB 170,170,128,0,0,0,0,0
-  39++967F 00 00 00 00
-  40++9683 AA AA A0 00  	DEFB 170,170,160,0,0,0,0,0
-  40++9687 00 00 00 00
-  41++968B AA AA A8 00  	DEFB 170,170,168,0,0,0,0,0
-  41++968F 00 00 00 00
-  42++9693 AA AA AA 00  	DEFB 170,170,170,0,0,0,0,0
-  42++9697 00 00 00 00
-  43++969B AA AA AA 80  	DEFB 170,170,170,128,48,12,12,0
-  43++969F 30 0C 0C 00
-  44++96A3 AA AA AA AA  	DEFB 170,170,170,170,170,170,170,170
-  44++96A7 AA AA AA AA
-  45++96AB
-  46++96AB              UnderTheDriveTile:
-  47++96AB 20 20 20 20  	DEFM "          Under the Drive       "
-  47++96AF 20 20 20 20
-  47++96B3 20 20 55 6E
-  47++96B7 64 65 72 20
-  47++96BB 74 68 65 20
-  47++96BF 44 72 69 76
-  47++96C3 65 20 20 20
-  47++96C7 20 20 20 20
-  48++96CB
-  49++96CB              UnderTheDriveBackground:                    ; Background
-  50++96CB 07 00 00 00      DEFB $07,0,0,0,0,0,0,0,0
-  50++96CF 00 00 00 00
-  50++96D3 00
-  51++96D4
-  52++96D4              UnderTheDriveFloor:
-  53++96D4 06 FF FF A5      DEFB 6,255,255,165,88,36,66,32,0       ; Floor Solid
-  53++96D8 58 24 42 20
-  53++96DC 00
-  54++96DD
-  55++96DD              UnderTheDriveWall:
-  56++96DD 0C 10 2A 55      DEFB 12,16,42,85,160,16,32,16,8   ; Wall Solid
-  56++96E1 A0 10 20 10
-  56++96E5 08
-  57++96E6
-  58++96E6              UnderTheDriveNasty:
-  59++96E6 04 18 18 14      DEFB 4,24,24,20,34,34,85,17,40  ; Nastry
-  59++96EA 22 22 55 11
-  59++96EE 28
-  60++96EF
-  61++96EF              UnderTheDriveRamp:
-  62++96EF 07 80 40 A0      DEFB 7,128,64,160,80,168,84,170,85              ; Ramp Solid
-  62++96F3 50 A8 54 AA
-  62++96F7 55
-  63++96F8
-  64++96F8              UnderTheDriveConveyor:
-  65++96F8 02 E0 AA F8      DEFB 2,224,170,248,0,255,255,102,102                      ; Conveyor Solid
-  65++96FC 00 FF FF 66
-  65++9700 66
-  66++9701
-  67++9701              UnderTheDriveConveyorData:
-  68++9701 00               DEFB 0
-  69++9702 52 5F            DEFW 24402
-  70++9704 0E               DEFB 14
-  71++9705
-  72++9705              UnderTheDriveRampData:
-  73++9705 00               DEFB 0
-  74++9706 CD 5F            DEFW 24525
-  75++9708 0C               DEFB 12
-  76++9709
-  77++9709              UnderTheDriveBorderColor:
-  78++9709 04               DEFB 4
-  79++970A
-  80++970A              UnderTheDriveReserved:
-  81++970A 06 05 03 00      DEFB YELLOW, CYAN, MAGENTA, NONE     ; Enemy colors
-  82++970E
-  83++970E              UnderTheDriveItem:
-  84++970E 81 64 CD 0F      DEFB 129,100,205,15,97,218,51,26
-  84++9712 61 DA 33 1A
-  85++9716
-  86++9716              UnderTheDriveDirection:
-  87++9716 FF           	DEFB BLOCK                          					;Room to the left (Bloccata)
-  88++9717              	ROOM RoomsListTable.TreeRootLayout						;Room to the right (Tree Root)
-  88++9717 2D          >        db (RoomsListTable.TreeRootLayout - RoomsListTable) / 2
-  89++9718              	ROOM RoomsListTable.TheDriveLayout						;Room above (The Drive)
-  89++9718 04          >        db (RoomsListTable.TheDriveLayout - RoomsListTable) / 2
-  90++9719 FF           	DEFB BLOCK                          					;Room below (The Off Licence)
-  91++971A
-  92++971A              UnderTheDriveUnused:
-  93++971A 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
-  94++971B
-  95++971B              UnderTheDriveEnemy1:
-  96++971B 80 02 60 58      DEFB $80, UCCELLO, 96, 88, 232
-  96++971F E8
-  97++9720              UnderTheDriveEnemy2:
-  98++9720 C0 0F 90 00      DEFB $C0, FACCIA_PALLA, 144, 0, 64
-  98++9724 40
-  99++9725              UnderTheDriveEnemy3:
- 100++9725 80 08 A8 40      DEFB $80, ROBOT, 168, 64, 240
- 100++9729 F0
- 101++972A              UnderTheDriveEnemy4:
- 102++972A 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 102++972E 00
- 103++972F              UnderTheDriveEnemy5:
- 104++972F 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 104++9733 00
- 105++9734              UnderTheDriveEnemy6:
- 106++9734 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 106++9738 00
- 107++9739              UnderTheDriveEnemy7:
- 108++9739 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 108++973D 00
- 109++973E              UnderTheDriveEnemy8:
- 110++973E 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 110++9742 00
- 111++9743
- 112++9743              UnderTheDrivePosWilly:
- 113++9743 C8 60            db 200, 96                     ; Posizione sicura di Willy sul pavimento
- 114++9745              UnderTheDriveEnemyColors5_8:
- 115++9745 02 03 04 07      DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
+  29++962B              	;DEFB 160,0,0,0,0,0,170,170	;Room layout
+  30++962B              	;DEFB 160,0,0,0,0,0,170,170
+  31++962B              	;DEFB 160,0,0,0,0,0,170,170
+  32++962B              	;DEFB 160,0,0,0,0,5,170,170
+  33++962B              	;DEFB 168,0,0,0,0,0,170,170
+  34++962B              	;DEFB 170,0,0,0,16,0,2,170
+  35++962B              	;DEFB 170,128,0,0,0,80,0,170
+  36++962B              	;DEFB 170,160,0,0,0,0,0,10
+  37++962B              	;DEFB 170,168,0,0,80,0,0,0
+  38++962B              	;DEFB 170,170,0,0,0,192,0,0
+  39++962B              	;DEFB 170,170,128,0,0,0,0,0
+  40++962B              	;DEFB 170,170,160,0,0,0,0,0
+  41++962B              	;DEFB 170,170,168,0,0,0,0,0
+  42++962B              	;DEFB 170,170,170,0,0,0,0,0
+  43++962B              	;DEFB 170,170,170,128,48,12,12,0
+  44++962B              	;DEFB 170,170,170,170,170,170,170,170
+  45++962B
+  46++962B A0 00 00 00      defb %10100000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010, %10101010 ; Riga 0
+  46++962F 00 00 AA AA
+  47++9633 A0 00 00 00      defb %10100000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010, %10101010 ; Riga 1
+  47++9637 00 00 AA AA
+  48++963B A0 00 00 00      defb %10100000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010, %10101010 ; Riga 2
+  48++963F 00 00 AA AA
+  49++9643 A0 00 00 00      defb %10100000, %00000000, %00000000, %00000000, %00000000, %00000101, %10101010, %10101010 ; Riga 3
+  49++9647 00 05 AA AA
+  50++964B A8 00 00 00      defb %10101000, %00000000, %00000000, %00000000, %00000000, %00000000, %10101010, %10101010 ; Riga 4
+  50++964F 00 00 AA AA
+  51++9653 AA 00 00 00      defb %10101010, %00000000, %00000000, %00000000, %00010000, %00000000, %00000000, %10101010 ; Riga 5
+  51++9657 10 00 00 AA
+  52++965B AA 80 00 00      defb %10101010, %10000000, %00000000, %00000000, %00000000, %01010000, %00000000, %00001010 ; Riga 6
+  52++965F 00 50 00 0A
+  53++9663 AA A0 00 00      defb %10101010, %10100000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000010 ; Riga 7
+  53++9667 00 00 00 02
+  54++966B AA A8 00 00      defb %10101010, %10101000, %00000000, %00000000, %01010000, %00000000, %00000000, %00000000 ; Riga 8
+  54++966F 50 00 00 00
+  55++9673 AA AA 00 00      defb %10101010, %10101010, %00000000, %00000000, %00000000, %11000000, %00000000, %00000000 ; Riga 9
+  55++9677 00 C0 00 00
+  56++967B AA AA 80 00      defb %10101010, %10101010, %10000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 10
+  56++967F 00 00 00 00
+  57++9683 AA AA A0 00      defb %10101010, %10101010, %10100000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 11
+  57++9687 00 00 00 00
+  58++968B AA AA A8 00      defb %10101010, %10101010, %10101000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 12
+  58++968F 00 00 00 00
+  59++9693 AA AA AA 00      defb %10101010, %10101010, %10101010, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 13
+  59++9697 00 00 00 00
+  60++969B AA AA AA 80      defb %10101010, %10101010, %10101010, %10000000, %00110000, %00001100, %00001100, %00000000 ; Riga 14
+  60++969F 30 0C 0C 00
+  61++96A3 AA AA AA AA      defb %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010 ; Riga 15
+  61++96A7 AA AA AA AA
+  62++96AB
+  63++96AB              UnderTheDriveTile:
+  64++96AB 20 20 20 20  	DEFM "          Under the Drive       "
+  64++96AF 20 20 20 20
+  64++96B3 20 20 55 6E
+  64++96B7 64 65 72 20
+  64++96BB 74 68 65 20
+  64++96BF 44 72 69 76
+  64++96C3 65 20 20 20
+  64++96C7 20 20 20 20
+  65++96CB
+  66++96CB              UnderTheDriveBackground:                    ; Background
+  67++96CB 07 00 00 00      DEFB $07,0,0,0,0,0,0,0,0
+  67++96CF 00 00 00 00
+  67++96D3 00
+  68++96D4
+  69++96D4              UnderTheDriveFloor:
+  70++96D4 06 FF FF A5      DEFB 6,255,255,165,88,36,66,32,0       ; Floor Solid
+  70++96D8 58 24 42 20
+  70++96DC 00
+  71++96DD
+  72++96DD              UnderTheDriveWall:
+  73++96DD 0C 10 2A 55      DEFB 12,16,42,85,160,16,32,16,8   ; Wall Solid
+  73++96E1 A0 10 20 10
+  73++96E5 08
+  74++96E6
+  75++96E6              UnderTheDriveNasty:
+  76++96E6 04 18 18 14      DEFB 4,24,24,20,34,34,85,17,40  ; Nastry
+  76++96EA 22 22 55 11
+  76++96EE 28
+  77++96EF
+  78++96EF              UnderTheDriveRamp:
+  79++96EF 07 80 40 A0      DEFB 7,128,64,160,80,168,84,170,85              ; Ramp Solid
+  79++96F3 50 A8 54 AA
+  79++96F7 55
+  80++96F8
+  81++96F8              UnderTheDriveConveyor:
+  82++96F8 02 E0 AA F8      DEFB 2,224,170,248,0,255,255,102,102                      ; Conveyor Solid
+  82++96FC 00 FF FF 66
+  82++9700 66
+  83++9701
+  84++9701              UnderTheDriveConveyorData:
+  85++9701 00               DEFB 0
+  86++9702 52 5F            DEFW 24402
+  87++9704 0E               DEFB 14
+  88++9705
+  89++9705              UnderTheDriveRampData:
+  90++9705 00               DEFB 0
+  91++9706 CD 5F            DEFW 24525
+  92++9708 0C               DEFB 12
+  93++9709
+  94++9709              UnderTheDriveBorderColor:
+  95++9709 04               DEFB 4
+  96++970A
+  97++970A              UnderTheDriveReserved:
+  98++970A 06 05 03 00      DEFB YELLOW, CYAN, MAGENTA, NONE     ; Enemy colors
+  99++970E
+ 100++970E              UnderTheDriveItem:
+ 101++970E 81 64 CD 0F      DEFB 129,100,205,15,97,218,51,26
+ 101++9712 61 DA 33 1A
+ 102++9716
+ 103++9716              UnderTheDriveDirection:
+ 104++9716 FF           	DEFB BLOCK                          					;Room to the left (Bloccata)
+ 105++9717              	ROOM RoomsListTable.TreeRootLayout						;Room to the right (Tree Root)
+ 105++9717 2D          >        db (RoomsListTable.TreeRootLayout - RoomsListTable) / 2
+ 106++9718              	ROOM RoomsListTable.TheDriveLayout						;Room above (The Drive)
+ 106++9718 04          >        db (RoomsListTable.TheDriveLayout - RoomsListTable) / 2
+ 107++9719 FF           	DEFB BLOCK                          					;Room below (The Off Licence)
+ 108++971A
+ 109++971A              UnderTheDriveUnused:
+ 110++971A 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 111++971B
+ 112++971B              UnderTheDriveEnemy1:
+ 113++971B 80 02 60 58      DEFB $80, UCCELLO, 96, 88, 232
+ 113++971F E8
+ 114++9720              UnderTheDriveEnemy2:
+ 115++9720 C0 0F 90 00      DEFB $C0, FACCIA_PALLA, 144, 0, 64
+ 115++9724 40
+ 116++9725              UnderTheDriveEnemy3:
+ 117++9725 80 08 A8 40      DEFB $80, ROBOT, 168, 64, 240
+ 117++9729 F0
+ 118++972A              UnderTheDriveEnemy4:
+ 119++972A 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 119++972E 00
+ 120++972F              UnderTheDriveEnemy5:
+ 121++972F 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 121++9733 00
+ 122++9734              UnderTheDriveEnemy6:
+ 123++9734 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 123++9738 00
+ 124++9739              UnderTheDriveEnemy7:
+ 125++9739 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 125++973D 00
+ 126++973E              UnderTheDriveEnemy8:
+ 127++973E 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 127++9742 00
+ 128++9743
+ 129++9743              UnderTheDrivePosWilly:
+ 130++9743 C8 60            db 200, 96                     ; Posizione sicura di Willy sul pavimento
+ 131++9745              UnderTheDriveEnemyColors5_8:
+ 132++9745 02 03 04 07      DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
 # file closed: rooms/UnderTheDrive.asm
  114+ 9749                  include "../rooms/TreeRoot.asm"                    ; ID 45
 # file opened: rooms/TreeRoot.asm
