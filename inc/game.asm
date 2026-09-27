@@ -10,6 +10,7 @@ title_str_start:    db "> > PRESS ENTER TO START < <"
 title_str_ctrl_hdr: db "CONTROLS:"
 title_str_ctrl_1:   db "O: LEFT       P: RIGHT"
 title_str_ctrl_2:   db "Z: JUMP   ENTER: START"
+title_str_credit:   db "2026 8BIT SOFTWARE PROJECT"
 
 game_over_str:      db "GAME OVER"
 
@@ -97,6 +98,8 @@ TitleTable2:
     dw title_str_ctrl_2
     db 19, 2, 28, $51
     dw title_str_sep
+    db 22, 3, 26, $71
+    dw title_str_credit
     db $FF
 
 GameOverTable:
