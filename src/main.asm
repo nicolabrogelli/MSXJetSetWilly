@@ -14,8 +14,8 @@
     db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0   ; Reserved
 
     ; --- System & Architecture Modules ---
-    include "settings.asm"
-    include "physics_config.asm"
+    include "../config/settings.asm"
+    include "../config/physics_config.asm"
     include "constants.asm"
     include "macro.asm"
     include "bios.asm"

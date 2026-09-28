@@ -18,8 +18,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   14  400C 00 00 00 00
   15  4010
   16  4010                  ; --- System & Architecture Modules ---
-  17  4010                  include "settings.asm"
-# file opened: inc/settings.asm
+  17  4010                  include "../config/settings.asm"
+# file opened: config/settings.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; settings.asm - Configuration flags for Jet Set Willy MSX1
    3+ 4010              ;===========================================================================
@@ -82,9 +82,9 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   60+ 4010              ENABLE_VICTORY_SCREEN EQU 1
   61+ 4010                  ENDIF
   62+ 4010
-# file closed: inc/settings.asm
-  18  4010                  include "physics_config.asm"
-# file opened: inc/physics_config.asm
+# file closed: config/settings.asm
+  18  4010                  include "../config/physics_config.asm"
+# file opened: config/physics_config.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; physics_config.asm - Physics parameters for Jet Set Willy MSX1
    3+ 4010              ;===========================================================================
@@ -133,7 +133,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   46+ 4010              JUMP_BUFFER_FRAMES EQU 5
   47+ 4010                  ENDIF
   48+ 4010
-# file closed: inc/physics_config.asm
+# file closed: config/physics_config.asm
   19  4010                  include "constants.asm"
 # file opened: inc/constants.asm
    1+ 4010              ;===========================================================================
