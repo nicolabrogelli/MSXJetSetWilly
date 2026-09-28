@@ -249,7 +249,10 @@ ResetFullGameState:
     ; Inizializza HUD (orologio, vite, status line)
     call InitHUD
 
-    ; Stanza iniziale di default: The Bathroom (oppure TheOffLicenceLayout se preferito)
+    ; Stanza iniziale di default: The Bathroom (ID 32)
+    ld   a, 32
+    ld   (current_room), a
+    call Mapper_SelectRoomBank
     ld   hl, TheBathroomLayout
     ld   (room_ptr), hl
 
@@ -266,6 +269,11 @@ ResetFullGameState:
 TriggerRoomChange:
     cp   TOTAL_ROOMS
     ret  nc
+
+    ld   (current_room), a             ; Salva ID stanza
+    push af
+    call Mapper_SelectRoomBank         ; Mappa il banco della nuova stanza in Pagina 2
+    pop  af
 
     push bc
     ld   hl, RoomsListTable

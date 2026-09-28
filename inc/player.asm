@@ -213,10 +213,17 @@ LoadPositionPlayeinRoom:
 ; di default di ciascuna stanza all'avvio del gioco.
 ; -------------------------------------------------------------------
 InitRoomEntryPositions:
+    ; Salva banco corrente
+    ld   a, (current_bank_page2)
+    push af
+
+    ; 1. Elabora stanze 00..29 nel Banco 1
+    ld   a, 1
+    call Mapper_SetBankPage2
     ld   hl, RoomsListTable
     ld   de, room_entry_positions
-    ld   b, TOTAL_ROOMS
-.loop:
+    ld   b, 30
+.loop_bank1:
     push bc
     push de
     ld   e, (hl)
@@ -241,7 +248,42 @@ InitRoomEntryPositions:
     inc  de
 
     pop  bc
-    djnz .loop
+    djnz .loop_bank1
+
+    ; 2. Elabora stanze 30..58 nel Banco 2
+    ld   a, 2
+    call Mapper_SetBankPage2
+    ld   b, 29
+.loop_bank2:
+    push bc
+    push de
+    ld   e, (hl)
+    inc  hl
+    ld   d, (hl)
+    inc  hl
+    push hl
+
+    ld   hl, OFFSET_POS_WILLY
+    add  hl, de
+    ld   c, (hl)           ; X
+    inc  hl
+    ld   b, (hl)           ; Y
+
+    pop  hl
+    pop  de
+    ld   a, c
+    ld   (de), a
+    inc  de
+    ld   a, b
+    ld   (de), a
+    inc  de
+
+    pop  bc
+    djnz .loop_bank2
+
+    ; Ripristina banco precedente
+    pop  af
+    call Mapper_SetBankPage2
     ret
 
 ; -------------------------------------------------------------------

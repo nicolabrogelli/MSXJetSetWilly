@@ -9,6 +9,7 @@
           "--inc=./inc",
           "--inc=./config",
           "--fullpath",
+          "--longptr",
           "--lst=${workspaceFolder}/out/jsw_msx.lst",
           "--sym=${workspaceFolder}/out/jsw_msx.sym",
           "${workspaceFolder}/src/main.asm"
@@ -27,7 +28,9 @@
           "-machine",
           "Sony_HB-75P",
           "-cart",
-          "${workspaceFolder}/out/jsw_msx.rom"
+          "${workspaceFolder}/out/jsw_msx.rom",
+          "-romtype",
+          "ASCII16"
         ],
         "dependsOn": "buildMSX",
         "problemMatcher": []

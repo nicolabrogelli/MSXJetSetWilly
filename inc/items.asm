@@ -175,8 +175,24 @@ DetermineCurrentRoomID:
     push bc
     ld   de, (room_ptr)
     ld   hl, RoomsListTable
-    ld   b, TOTAL_ROOMS
+    ld   a, (current_bank_page2)
+    cp   2
+    jr   z, .search_bank2
+
+    ; Banco 1: Stanze 0..29
+    ld   b, 30
     ld   c, 0
+    jr   .loop
+
+.search_bank2:
+    ; Banco 2: Stanze 30..58 (offset 30 * 2 = 60 byte)
+    push de
+    ld   de, 60
+    add  hl, de
+    pop  de
+    ld   b, 29
+    ld   c, 30
+
 .loop:
     ld   a, (hl)
     cp   e

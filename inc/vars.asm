@@ -110,7 +110,9 @@ sprite_staging_col:     EQU sprite_staging_pat + 48 ; 48 byte (3 col x 16 scanli
 status_line:            EQU sprite_staging_col + 48 ; 32 byte: buffer per riga di stato testo
 status_line_remaining:  EQU status_line + 32        ; 32 byte: buffer per riga items remaining
 item_collected_flags:   EQU status_line_remaining + 32 ; 80 byte: flag raccolto per ogni item (0=no, 1=sì)
+current_bank_page2:     EQU item_collected_flags + 80  ; 1 byte: banco attualmente mappato in Pagina 2 ($8000..$BFFF)
 
-__RAM_VARS_END:         EQU item_collected_flags + 80
+__RAM_VARS_END:         EQU current_bank_page2 + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
+
 
