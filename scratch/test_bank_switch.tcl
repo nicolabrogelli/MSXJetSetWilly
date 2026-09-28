@@ -13,50 +13,60 @@ after realtime 6.5 {
             set rptr [expr {$rptr_l | ($rptr_h << 8)}]
             puts $f [format "INITIAL (The Bathroom): room=%d, bank=%d, room_ptr=0x%04X" $r $b $rptr]
             flush $f
+            screenshot [file normalize "scratch/bathroom_bank3_sprites.png"]
             
-            # Press A (Row 2, Bit 6 = 64) to go prev room: 32 -> 31
-            keymatrixdown 2 64
-            after realtime 0.3 {
-                keymatrixup 2 64
-                after realtime 0.5 {
-                    set r [debug read memory 0xC026]
-                    set b [debug read memory 0xC871]
-                    puts $f [format "AFTER 1st A: room=%d, bank=%d" $r $b]
-                    flush $f
+            # Press P (walk right, testing Willy animation and tile restoration from RAM)
+            keymatrixdown 4 32
+            after realtime 0.5 {
+                keymatrixup 4 32
+                after realtime 0.3 {
+                    screenshot [file normalize "scratch/bathroom_after_walk.png"]
                     
-                    # Press A: 31 -> 30
+                    # Press A (32 -> 31)
                     keymatrixdown 2 64
                     after realtime 0.3 {
                         keymatrixup 2 64
                         after realtime 0.5 {
                             set r [debug read memory 0xC026]
                             set b [debug read memory 0xC871]
-                            puts $f [format "AFTER 2nd A: room=%d, bank=%d" $r $b]
+                            puts $f [format "AFTER 1st A: room=%d, bank=%d" $r $b]
                             flush $f
                             
-                            # Press A: 30 -> 29 (Crossing Bank 2 -> Bank 1!)
+                            # Press A (31 -> 30)
                             keymatrixdown 2 64
                             after realtime 0.3 {
                                 keymatrixup 2 64
-                                after realtime 1.0 {
+                                after realtime 0.5 {
                                     set r [debug read memory 0xC026]
                                     set b [debug read memory 0xC871]
-                                    puts $f [format "AFTER 3rd A (cross to Bank 1): room=%d, bank=%d" $r $b]
+                                    puts $f [format "AFTER 2nd A: room=%d, bank=%d" $r $b]
                                     flush $f
-                                    screenshot [file normalize "scratch/room29_bank1.png"]
                                     
-                                    # Press Q (Row 4, Bit 6 = 64): 29 -> 30 (Crossing Bank 1 -> Bank 2!)
-                                    keymatrixdown 4 64
+                                    # Press A (30 -> 29, loads Bank 1 then Pagina 2 returns to Bank 3)
+                                    keymatrixdown 2 64
                                     after realtime 0.3 {
-                                        keymatrixup 4 64
+                                        keymatrixup 2 64
                                         after realtime 1.0 {
                                             set r [debug read memory 0xC026]
                                             set b [debug read memory 0xC871]
-                                            puts $f [format "AFTER Q (cross back to Bank 2): room=%d, bank=%d" $r $b]
+                                            puts $f [format "AFTER 3rd A (room 29): room=%d, bank=%d" $r $b]
                                             flush $f
-                                            screenshot [file normalize "scratch/room30_bank2.png"]
-                                            close $f
-                                            exit
+                                            screenshot [file normalize "scratch/room29_bank3_sprites.png"]
+                                            
+                                            # Press Q (29 -> 30, loads Bank 2 then Pagina 2 returns to Bank 3)
+                                            keymatrixdown 4 64
+                                            after realtime 0.3 {
+                                                keymatrixup 4 64
+                                                after realtime 1.0 {
+                                                    set r [debug read memory 0xC026]
+                                                    set b [debug read memory 0xC871]
+                                                    puts $f [format "AFTER Q (room 30): room=%d, bank=%d" $r $b]
+                                                    flush $f
+                                                    screenshot [file normalize "scratch/room30_bank3_sprites.png"]
+                                                    close $f
+                                                    exit
+                                                }
+                                            }
                                         }
                                     }
                                 }

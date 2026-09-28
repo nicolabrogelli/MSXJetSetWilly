@@ -339,11 +339,11 @@ GetCellFromUnpacked:
 
 ;---------------------------------------------------------------------------
 ;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
 ; GetRoomTilePtr
 ; Calcola il puntatore al tile (9 byte) nella stanza corrente
 ; Input: A = tipo cella (0=BG, 1=Floor, 2=Wall, 3=Nasty, 4=Ramp, 5=Conveyor)
-;        DE = (room_ptr)
-; Output: HL = puntatore al tile nella stanza
+; Output: HL = puntatore al tile (in room_tiles_data in RAM)
 ; Preserva: DE, BC
 ;---------------------------------------------------------------------------
 GetRoomTilePtr:
@@ -353,9 +353,9 @@ GetRoomTilePtr:
     add  a, a                  ; *4
     add  a, a                  ; *8
     add  a, l                  ; *9
-    add  a, OFFSET_BG
     ld   l, a
     ld   h, 0
+    ld   de, room_tiles_data
     add  hl, de
     pop  de
     ret
@@ -390,18 +390,25 @@ GetCellTileType:
 
 ;---------------------------------------------------------------------------
 ; InitRoomTileTable
-; Inizializza la tabella dei puntatori bitmap per i 6 tipi di tile (0..5)
-; e il puntatore alla bitmap item della stanza corrente
+; Copia i 6 tile (54 byte), la bitmap dell'item (8 byte) e le 4 uscite (4 byte)
+; dalla stanza corrente in ROM ai buffer in RAM, e popola room_tile_table
+; con i puntatori alle bitmap in RAM
 ;---------------------------------------------------------------------------
 InitRoomTileTable:
     push hl
     push de
     push bc
 
+    ; 1. Copia i 6 tile (9 byte ciascuno = 54 byte) da ROM a room_tiles_data in RAM
     ld   hl, (room_ptr)
-    ld   de, OFFSET_BG + 1
-    add  hl, de                ; HL = room_ptr + 161 (Tile 0 bitmap)
+    ld   de, OFFSET_BG
+    add  hl, de                ; HL = room_ptr + 160 (Tile 0 in ROM)
+    ld   de, room_tiles_data   ; DE = buffer RAM (54 byte)
+    ld   bc, 54
+    ldir
 
+    ; 2. Popola room_tile_table con i puntatori ai bitmap in RAM (offset +1 per saltare l'attributo colore)
+    ld   hl, room_tiles_data + 1 ; HL = primo byte bitmap del Tile 0 in RAM
     ld   de, room_tile_table
     ld   b, 6
 .init_tile_loop:
@@ -411,17 +418,31 @@ InitRoomTileTable:
     ld   a, h
     ld   (de), a
     inc  de
-    push de
-    ld   de, 9
-    add  hl, de
-    pop  de
+    ld   a, 9
+    add  a, l
+    ld   l, a
+    jr   nc, .no_c_init
+    inc  h
+.no_c_init:
     djnz .init_tile_loop
 
-    ; Puntatore bitmap item della stanza
+    ; 3. Copia l'item graphic (8 byte) in room_item_bitmap in RAM
     ld   hl, (room_ptr)
     ld   de, OFFSET_ITEM_GRAPHIC
     add  hl, de
+    ld   de, room_item_bitmap
+    ld   bc, 8
+    ldir
+    ld   hl, room_item_bitmap
     ld   (room_item_graphic_ptr), hl
+
+    ; 4. Copia le 4 stanze di uscita (offset 235..238) in RAM
+    ld   hl, (room_ptr)
+    ld   de, 235
+    add  hl, de
+    ld   de, room_exit_left
+    ld   bc, 4
+    ldir
 
     pop  bc
     pop  de

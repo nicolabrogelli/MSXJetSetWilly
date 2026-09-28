@@ -112,7 +112,15 @@ status_line_remaining:  EQU status_line + 32        ; 32 byte: buffer per riga i
 item_collected_flags:   EQU status_line_remaining + 32 ; 80 byte: flag raccolto per ogni item (0=no, 1=sì)
 current_bank_page2:     EQU item_collected_flags + 80  ; 1 byte: banco attualmente mappato in Pagina 2 ($8000..$BFFF)
 
-__RAM_VARS_END:         EQU current_bank_page2 + 1
+; --- Cache Dati Stanza in RAM (permette Pagina 2 = Banco 3 Sprite durante il gameplay) ---
+room_tiles_data:        EQU current_bank_page2 + 1     ; 54 byte: 6 tile * 9 byte (1 byte colore + 8 byte bitmap)
+room_item_bitmap:       EQU room_tiles_data + 54       ; 8 byte: bitmap 8x8 dell'item della stanza
+room_exit_left:         EQU room_item_bitmap + 8       ; 1 byte: ID stanza a sinistra
+room_exit_right:        EQU room_exit_left + 1         ; 1 byte: ID stanza a destra
+room_exit_up:           EQU room_exit_right + 1        ; 1 byte: ID stanza sopra
+room_exit_down:         EQU room_exit_up + 1           ; 1 byte: ID stanza sotto
+
+__RAM_VARS_END:         EQU room_exit_down + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 

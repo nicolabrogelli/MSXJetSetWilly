@@ -96,9 +96,6 @@ Begin:
     ; --- Tabelle Risorse Stanze (RoomsListTable, RoomsBankTable) ---
     include "resources.asm"
 
-    ; --- Grafica Guardiani e Willy (6.4 KB, sempre disponibile nel Banco 0) ---
-    include "../data/datasprite.asm"
-
 ; --- Riempimento Banco 0 a 16 KB ($4000..$7FFF) ---
     ds   $8000 - $
 Bank0_End:
@@ -127,10 +124,11 @@ Bank2_End:
 
 ; ===========================================================================
 ; BANCO 3 (16 KB, mappabile in Pagina 2: $8000..$BFFF)
-; Riservato per future espansioni
+; Contiene la Grafica di Willy e di tutti i Guardiani (Sprite)
 ; ===========================================================================
 Bank3_Start:
     DISP $8000
+    include "../data/datasprite.asm"
     ds   $C000 - $
     ENT
 Bank3_End:

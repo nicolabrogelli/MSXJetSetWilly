@@ -164,56 +164,14 @@ ItemsTableEnd:
 TOTAL_ITEMS: EQU (ItemsTableEnd - ItemsTable) / 4
 
 ;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
 ; DetermineCurrentRoomID
-; Determina l'indice numerico (0..TOTAL_ROOMS-1) della stanza confrontando
-; room_ptr con gli indirizzi in RoomsListTable.
-; Output: A = current_room (0..TOTAL_ROOMS-1), current_room aggiornata in RAM
+; Restituisce l'indice numerico (0..TOTAL_ROOMS-1) della stanza corrente
+; Output: A = current_room (0..TOTAL_ROOMS-1)
+; Preserva: BC, DE, HL
 ;---------------------------------------------------------------------------
 DetermineCurrentRoomID:
-    push hl
-    push de
-    push bc
-    ld   de, (room_ptr)
-    ld   hl, RoomsListTable
-    ld   a, (current_bank_page2)
-    cp   2
-    jr   z, .search_bank2
-
-    ; Banco 1: Stanze 0..29
-    ld   b, 30
-    ld   c, 0
-    jr   .loop
-
-.search_bank2:
-    ; Banco 2: Stanze 30..58 (offset 30 * 2 = 60 byte)
-    push de
-    ld   de, 60
-    add  hl, de
-    pop  de
-    ld   b, 29
-    ld   c, 30
-
-.loop:
-    ld   a, (hl)
-    cp   e
-    jr   nz, .next
-    inc  hl
-    ld   a, (hl)
-    cp   d
-    jr   z, .found
-    dec  hl
-.next:
-    inc  hl
-    inc  hl
-    inc  c
-    djnz .loop
-    ld   c, 0                  ; Default a 0 se non trovato
-.found:
-    ld   a, c
-    ld   (current_room), a
-    pop  bc
-    pop  de
-    pop  hl
+    ld   a, (current_room)
     ret
 
 ;---------------------------------------------------------------------------

@@ -10,15 +10,15 @@ MAPPER_PAGE2_REG:       EQU $7000   ; Scrittura seleziona il banco per Pagina 2 
 ; Mapper_Init
 ; Inizializza il mapper ASCII-16:
 ;   - Pagina 1 ($4000..$7FFF) -> Banco 0 (Fisso)
-;   - Pagina 2 ($8000..$BFFF) -> Banco 1 (Stanze 00..29)
+;   - Pagina 2 ($8000..$BFFF) -> Banco 3 (Sprite Willy e Guardiani)
 ;---------------------------------------------------------------------------
 Mapper_Init:
     ; 1. Seleziona Banco 0 in Pagina 1
     xor  a
     ld   (MAPPER_PAGE1_REG), a
 
-    ; 2. Seleziona Banco 1 in Pagina 2
-    inc  a                             ; A = 1
+    ; 2. Seleziona Banco 3 in Pagina 2
+    ld   a, 3
     ld   (current_bank_page2), a
     ld   (MAPPER_PAGE2_REG), a
     ret
@@ -53,6 +53,7 @@ Mapper_SetBankPage2:
 ; Preserva: BC, DE, HL (o i registri chiamanti)
 ;---------------------------------------------------------------------------
 Mapper_SelectRoomBank:
+    push af
     push hl
     push bc
     ld   c, a
@@ -63,4 +64,5 @@ Mapper_SelectRoomBank:
     call Mapper_SetBankPage2
     pop  bc
     pop  hl
+    pop  af
     ret

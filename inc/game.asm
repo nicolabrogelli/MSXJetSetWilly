@@ -123,6 +123,10 @@ VictoryTable:
 ; Schermata iniziale: disegna titolo, comandi e attende SPACE o FIRE
 ;---------------------------------------------------------------------------
 ShowTitleScreen:
+    ; Imposta Pagina 2 sul Banco 3 (Sprite) per la schermata iniziale
+    ld   a, 3
+    call Mapper_SetBankPage2
+
     ; Imposta bordo a nero e pulisci schermo
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
@@ -370,6 +374,22 @@ TriggerRoomChange:
 ; Carica, allestisce e visualizza la stanza corrente (room_ptr)
 ;---------------------------------------------------------------------------
 LoadRoomAndRestart:
+    ; 1. Seleziona il banco della stanza corrente (Banco 1 o 2) in Pagina 2
+    ld   a, (current_room)
+    call Mapper_SelectRoomBank
+
+    ; 2. Sincronizza room_ptr con il layout di current_room
+    ld   a, (current_room)
+    ld   e, a
+    ld   d, 0
+    ld   hl, RoomsListTable
+    add  hl, de
+    add  hl, de
+    ld   e, (hl)
+    inc  hl
+    ld   d, (hl)
+    ld   (room_ptr), de
+
     call DetermineCurrentRoomID
     call Phys_LoadRoomSettings
 
@@ -401,6 +421,10 @@ LoadRoomAndRestart:
     and  7
     ld   (room_border_color), a
     call VDP_SetBorderColor
+
+    ; 2. Commuta Pagina 2 sul Banco 3 (Sprite Willy e Guardiani) per il gameplay
+    ld   a, 3
+    call Mapper_SetBankPage2
 
     ; Riga di stato HUD e icone vite
     call Gfx_DrawStatusLineFull

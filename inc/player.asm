@@ -89,10 +89,7 @@ movePlayer_left:
 
 .clamp_left:
     ; Controlla se c'è una stanza a sinistra
-    ld   hl, (room_ptr)
-    ld   de, 235           ; Offset per stanza a sinistra
-    add  hl, de
-    ld   a, (hl)
+    ld   a, (room_exit_left)
     cp   $FF
     jr   z, .no_left_transition
 
@@ -156,10 +153,7 @@ movePlayer_right:
     jr   save_x
 
 .clamp_right:
-    ld   hl, (room_ptr)
-    ld   de, 236           ; Offset per stanza a destra
-    add  hl, de
-    ld   a, (hl)
+    ld   a, (room_exit_right)
     cp   $FF
     jr   z, .no_right_transition
 

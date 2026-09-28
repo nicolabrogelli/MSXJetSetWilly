@@ -550,10 +550,7 @@ Phys_ApplyGravity:
     cp   113
     jr   c, .check_floor_collision
     
-    ld   hl, (room_ptr)
-    ld   de, 238           ; Offset per stanza sotto
-    add  hl, de
-    ld   a, (hl)           ; A = ID stanza sotto
+    ld   a, (room_exit_down)   ; A = ID stanza sotto
     cp   $FF
     jr   nz, .no_collision_checks
 
@@ -642,10 +639,7 @@ Phys_ApplyGravity:
     
     ; Willy sta andando sopra il bordo superiore (Y < 0)
     ; Controlla se c'è una stanza sopra
-    ld   hl, (room_ptr)
-    ld   de, 237           ; Offset per stanza sopra
-    add  hl, de
-    ld   a, (hl)           ; A = ID stanza sopra
+    ld   a, (room_exit_up)     ; A = ID stanza sopra
     cp   $FF
     jr   z, .no_up_transition
     
@@ -668,10 +662,7 @@ Phys_ApplyGravity:
     
     ; Willy sta andando sotto il bordo inferiore (Y >= 113)
     ; Controlla se c'è una stanza sotto
-    ld   hl, (room_ptr)
-    ld   de, 238           ; Offset per stanza sotto
-    add  hl, de
-    ld   a, (hl)           ; A = ID stanza sotto
+    ld   a, (room_exit_down)   ; A = ID stanza sotto
     cp   $FF
     jr   z, .no_down_transition
     
@@ -909,10 +900,7 @@ Phys_ApplyConveyor:
     jr   z, .store_x
     
     ; Controlla se c'è una stanza a destra
-    ld   hl, (room_ptr)
-    ld   de, 236           ; Offset per stanza a destra
-    add  hl, de
-    ld   a, (hl)           ; A = ID stanza a destra
+    ld   a, (room_exit_right)  ; A = ID stanza a destra
     cp   $FF
     jr   z, .no_right_conveyor_transition
     
@@ -933,10 +921,7 @@ Phys_ApplyConveyor:
     jr   nc, .store_x
     
     ; Controlla se c'è una stanza a sinistra
-    ld   hl, (room_ptr)
-    ld   de, 235           ; Offset per stanza a sinistra
-    add  hl, de
-    ld   a, (hl)           ; A = ID stanza a sinistra
+    ld   a, (room_exit_left)   ; A = ID stanza a sinistra
     cp   $FF
     jr   z, .no_left_conveyor_transition
     
