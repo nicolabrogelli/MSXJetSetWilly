@@ -119,8 +119,9 @@ room_exit_left:         EQU room_item_bitmap + 8       ; 1 byte: ID stanza a sin
 room_exit_right:        EQU room_exit_left + 1         ; 1 byte: ID stanza a destra
 room_exit_up:           EQU room_exit_right + 1        ; 1 byte: ID stanza sopra
 room_exit_down:         EQU room_exit_up + 1           ; 1 byte: ID stanza sotto
+room_name:              EQU room_exit_down + 1         ; 32 byte: nome della stanza (caratteri ASCII)
 
-__RAM_VARS_END:         EQU room_exit_down + 1
+__RAM_VARS_END:         EQU room_name + 32
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 

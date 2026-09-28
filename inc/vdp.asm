@@ -444,6 +444,14 @@ InitRoomTileTable:
     ld   bc, 4
     ldir
 
+    ; 5. Copia il nome della stanza (32 byte, offset 128..159) in RAM
+    ld   hl, (room_ptr)
+    ld   de, 128
+    add  hl, de
+    ld   de, room_name
+    ld   bc, 32
+    ldir
+
     pop  bc
     pop  de
     pop  hl
@@ -785,15 +793,13 @@ VDP_PrintString:
 
 ;---------------------------------------------------------------------------
 ; VDP_PrintRoomName
-; Stampa il nome della stanza corrente alla riga 16
+; Stampa il nome della stanza corrente alla riga 16 leggendo dalla cache in RAM
 ;---------------------------------------------------------------------------
 VDP_PrintRoomName:
     push hl
     push de
     push bc
-    ld   hl, (room_ptr)
-    ld   de, 128               ; Offset nome stanza nella struttura (32 byte)
-    add  hl, de
+    ld   hl, room_name         ; 32 caratteri memorizzati in RAM
     ld   b, 16                 ; Riga 16
     ld   c, 0                  ; Colonna 0
     ld   e, 32                 ; 32 caratteri
