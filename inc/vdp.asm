@@ -900,7 +900,12 @@ Gfx_GetBackgroundByte:
     cp   128
     jr   nc, .quick_zero
 
-    ; 2. Se room_ptr è nullo (es. Title Screen o boot), sfondo pulito a nero (0)
+    ; 2. Se Game Over attivo, sfondo pulito a nero (0)
+    ld   a, (game_over_active)
+    or   a
+    jr   nz, .quick_zero
+
+    ; 3. Se room_ptr è nullo (es. Title Screen o boot), sfondo pulito a nero (0)
     ld   a, (room_ptr + 1)
     or   a
     jr   z, .quick_zero

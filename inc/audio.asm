@@ -32,6 +32,7 @@ Audio_Init:
     ld   (Audio_jump_sound_note), a
     xor  a
     ld   (Audio_jump_sound_timer), a
+    ld   (Audio_collect_sound_timer), a
     IF ENABLE_MUSIC != 0
     ld   a, 34
     ld   (Audio_music_note_idx), a
@@ -190,12 +191,15 @@ Audio_Music_Notes:
 
 ;---------------------------------------------------------------------------
 ; Audio_PlayCollectSound
-; Effetto sonoro retro per la raccolta di un oggetto su Canale C del PSG
+; Avvia l'effetto sonoro retro per la raccolta di un oggetto su Canale C del PSG
+; Non bloccante: imposta la prima nota e avvia il timer per l'aggiornamento a frame
 ;---------------------------------------------------------------------------
 Audio_PlayCollectSound:
+    IF ENABLE_EFFECTS != 0
     push af
     push bc
     push de
+    push hl
 
     ; Nota 1: Periodo Canale C = 180 (Reg 4 = 180, Reg 5 = 0)
     ld   a, 4
@@ -210,28 +214,58 @@ Audio_PlayCollectSound:
     ld   e, 14
     call WRTPSG
 
-    ; Breve ritardo (~15ms)
-    ld   b, 15
-.collect_delay1:
-    halt
-    djnz .collect_delay1
+    ; Durata effetto: 8 frame totali (4 frame prima nota, 4 frame seconda nota)
+    ld   a, 8
+    ld   (Audio_collect_sound_timer), a
 
-    ; Nota 2: Periodo Canale C = 110 (tono più acuto)
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ENDIF
+    ret
+
+;---------------------------------------------------------------------------
+; Audio_UpdateCollectSound
+; Gestisce l'effetto sonoro di raccolta frame-by-frame sul Canale C del PSG
+;---------------------------------------------------------------------------
+Audio_UpdateCollectSound:
+    IF ENABLE_EFFECTS != 0
+    push af
+    push bc
+    push de
+    push hl
+
+    ld   a, (Audio_collect_sound_timer)
+    or   a
+    jr   z, .done
+
+    dec  a
+    ld   (Audio_collect_sound_timer), a
+    jr   z, .silence_collect
+
+    cp   4
+    jr   nz, .done
+
+    ; Passa alla Nota 2: Periodo Canale C = 110 (tono più acuto)
     ld   a, 4
     ld   e, 110
     call WRTPSG
+    ld   a, 5
+    ld   e, 0
+    call WRTPSG
+    jr   .done
 
-    ld   b, 15
-.collect_delay2:
-    halt
-    djnz .collect_delay2
-
+.silence_collect:
     ; Silenzia Canale C
     ld   a, 10
     ld   e, 0
     call WRTPSG
 
+.done:
+    pop  hl
     pop  de
     pop  bc
     pop  af
+    ENDIF
     ret

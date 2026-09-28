@@ -46,7 +46,7 @@ OnTopOfTheHouseLayout:
 	DEFB 146,170,170,0,0,0,0,0
 	DEFB 16,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
-	DEFB 170,170,170,0,0,0,0,0
+	DEFB 170,170,170,170,0,0,0,0
 	
 OnTopOfTheHouseTile:
 ;The next 32 bytes are copied to 32896 and specify the room name.

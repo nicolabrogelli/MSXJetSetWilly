@@ -74,9 +74,10 @@ enemy_was_updated:      EQU player_old_body + 1
 willy_safety_timer:     EQU enemy_was_updated + 1
 willy_needs_redraw:     EQU willy_safety_timer + 1
 willy_on_ramp:          EQU willy_needs_redraw + 1
+game_over_active:       EQU willy_on_ramp + 1
 
 ; --- Gestione Tempo (Orologio) ---
-time_hours:             EQU willy_on_ramp + 1   ; Ora (07..12)
+time_hours:             EQU game_over_active + 1   ; Ora (07..12)
 time_minutes:           EQU time_hours + 1      ; Minuti (0..59)
 time_period:            EQU time_minutes + 1    ; 0 = AM, 1 = PM
 time_last_counter:      EQU time_period + 1     ; 2 byte: contatore tick ultimo scatto
@@ -87,9 +88,10 @@ Audio_jump_sound_note:  EQU game_objective_completed + 1
 Audio_jump_sound_timer: EQU Audio_jump_sound_note + 1
 Audio_music_note_idx:   EQU Audio_jump_sound_timer + 1
 Audio_music_frame_counter: EQU Audio_music_note_idx + 1
+Audio_collect_sound_timer: EQU Audio_music_frame_counter + 1
 
 ; --- Hook VBlank ---
-OldHook:                EQU Audio_music_frame_counter + 1 ; 5 byte: vecchio hook HTIMI BIOS
+OldHook:                EQU Audio_collect_sound_timer + 1 ; 5 byte: vecchio hook HTIMI BIOS
 
 ; --- Buffer Dati ---
 current_room_items:     EQU OldHook + 5         ; 80 byte (16 item max * 5 byte per stanza)

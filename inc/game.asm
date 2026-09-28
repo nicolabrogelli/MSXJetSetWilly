@@ -10,9 +10,11 @@ title_str_start:    db "> > PRESS ENTER TO START < <"
 title_str_ctrl_hdr: db "CONTROLS:"
 title_str_ctrl_1:   db "O: LEFT       P: RIGHT"
 title_str_ctrl_2:   db "Z: JUMP   ENTER: START"
+title_str_credit:   db "2026 8BIT SOFTWARE PROJECT"
 
 game_over_str:      db "GAME OVER"
-play_again_str:     db "PLAY AGAIN? (Y/N)"
+
+play_again_str:     db " CONTINUE? (Y/N) "
 
 victory_str_1:      db "CONGRATULATIONS!"
 victory_str_2:      db "WILLY HAS CLEANED THE MANSION!"
@@ -96,6 +98,8 @@ TitleTable2:
     dw title_str_ctrl_2
     db 19, 2, 28, $51
     dw title_str_sep
+    db 22, 3, 26, $71
+    dw title_str_credit
     db $FF
 
 GameOverTable:
@@ -123,6 +127,9 @@ ShowTitleScreen:
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
+
+    ld   a, 1
+    ld   (game_over_active), a
 
     ; Disegna banner e informazioni
     ld   hl, TitleTable1
@@ -212,6 +219,7 @@ ResetFullGameState:
     ld   (willy_lives), a
 
     xor  a
+    ld   (game_over_active), a
     ld   (items_collected), a
     ld   (body_state), a
     ld   (direction), a
@@ -446,6 +454,7 @@ MainGameLoop:
     ; 4. Audio
     IF ENABLE_EFFECTS != 0
     call Audio_UpdateJumpSound
+    call Audio_UpdateCollectSound
     ENDIF
     IF ENABLE_MUSIC != 0
     call Audio_UpdateMusic
@@ -566,6 +575,9 @@ TriggerGameOver:
     ; Ferma immediatamente la musica e tutti i canali audio PSG
     call Audio_Init
 
+    ld   a, 1
+    ld   (game_over_active), a
+
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
@@ -614,16 +626,20 @@ TriggerGameOver:
     pop  bc
     push bc
 
-    ; A Y=96, cancella Willy prima che il piede atterri
+    ; A Y=96, cancella Willy prima che il piede atterri (copre sia Col 15 che Col 16)
     ld   a, b
     cp   96
     jr   nz, .draw_foot_sprite
     push bc
     ld   b, 96
-    ld   c, 124
+    ld   c, 120
+    call Gfx_ClearPixelSprite8x8
+    ld   c, 128
     call Gfx_ClearPixelSprite8x8
     ld   b, 104
-    ld   c, 124
+    ld   c, 120
+    call Gfx_ClearPixelSprite8x8
+    ld   c, 128
     call Gfx_ClearPixelSprite8x8
     pop  bc
 
@@ -649,6 +665,19 @@ TriggerGameOver:
     halt
     djnz .foot_pause
 
+    ; Pulisci attributi colore PCT (colonne 15 e 16, righe 0..11) attraversate dal piede
+    ld   d, $11
+    ld   b, 12
+.clean_pct_loop:
+    push bc
+    dec  b
+    ld   c, 15
+    call VDP_SetCellColor
+    ld   c, 16
+    call VDP_SetCellColor
+    pop  bc
+    djnz .clean_pct_loop
+
     ld   hl, GameOverTable
     call PrintStringTable
 
@@ -657,37 +686,134 @@ TriggerGameOver:
 .game_over_choice:
     halt
 
-    ; Tasto 'Y' (Row 5, Bit 6)
+    ; Tasto 'Y' (Row 5, Bit 6) -> Continua dall'ultima stanza visitata
     ld   a, 5
     call SNSMAT
     bit  6, a
     jr   z, .play_again_yes
 
-    ; Tasto 'N' (Row 4, Bit 3)
+    ; Tasto 'N' (Row 4, Bit 3) -> Riavvia completamente la partita dall'inizio
     ld   a, 4
     call SNSMAT
     bit  3, a
     jr   z, .play_again_no
 
-    ; Space / Return -> torna al titolo
-    ld   a, 8
-    call SNSMAT
-    bit  0, a
-    jr   z, .play_again_no
+    ; Return (Row 7, Bit 7) -> Riavvia completamente la partita dall'inizio
     ld   a, 7
     call SNSMAT
     bit  7, a
     jr   z, .play_again_no
 
+    ; Space (Row 8, Bit 0) -> Riavvia completamente la partita dall'inizio
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .play_again_no
+
+    ; ESC (Row 7, Bit 2) -> Torna alla schermata del titolo
+    ld   a, 7
+    call SNSMAT
+    bit  2, a
+    jp   z, ShowTitleScreen
+
     jr   .game_over_choice
 
 .play_again_yes:
+    call ContinueGameAfterGameOver
+    jp   LoadRoomAndRestart
+
+.play_again_no:
     call VDP_ClearScreenBlack
     call ResetFullGameState
     jp   LoadRoomAndRestart
 
-.play_again_no:
-    jp   ShowTitleScreen
+;---------------------------------------------------------------------------
+; ContinueGameAfterGameOver
+; Continua la partita dall'ultima stanza visitata mantenendo:
+; - Stanza corrente non alterata (room_ptr)
+; - Oggetti gia' raccolti preservati (item_collected_flags inalterato)
+; - Conteggio items_collected e HUD preservati
+; - Orologio coerente (se era mezzanotte, reimposta a 07:00 AM)
+; - Ripristino vite a INITIAL_LIVES e reset fisica/sicurezza
+;---------------------------------------------------------------------------
+ContinueGameAfterGameOver:
+    ; 1. Audio PSG mutato e azzerato
+    call Audio_Init
+
+    ; 2. Ripristina il numero di vite
+    ld   a, INITIAL_LIVES
+    ld   (willy_lives), a
+
+    ; 3. Reset delle variabili di movimento e fisica
+    xor  a
+    ld   (game_over_active), a
+    ld   (body_state), a
+    ld   (direction), a
+    ld   (velocity_y), a
+    ld   (jump_pressed), a
+    ld   (jump_prev), a
+    ld   (coyote_timer), a
+    ld   (jump_frame), a
+    ld   (jump_dir), a
+    ld   (jump_start_y), a
+    ld   (ramp_entry_guard), a
+    ld   (willy_on_ramp), a
+    ld   (w_warp_state), a
+    ld   (current_input_dir), a
+    ld   a, 1
+    ld   (on_ground), a
+    ld   (enemy_update_rate), a
+    ld   a, RESPAWN_SAFETY_TIME
+    ld   (willy_safety_timer), a
+    ld   a, 3
+    ld   (player_speed), a
+    dec  a
+    ld   (player_air_speed), a
+
+    ; 4. Coerenza orologio:
+    ;    Se il Game Over e' avvenuto per mezzanotte (12:00 AM), ripristina a 07:00 AM.
+    ;    Altrimenti preserva ore, minuti e periodo.
+    ld   a, (time_period)
+    or   a
+    jr   nz, .clock_ok
+    ld   a, (time_hours)
+    cp   12
+    jr   nz, .clock_ok
+    ld   a, (time_minutes)
+    or   a
+    jr   nz, .clock_ok
+    ld   a, 7
+    ld   (time_hours), a
+    xor  a
+    ld   (time_minutes), a
+    ld   (time_period), a
+.clock_ok:
+    ld   hl, (counter)
+    ld   (time_last_counter), hl
+    ld   (last_frame_counter), hl
+
+    call Gfx_UpdateTimeDisplay
+    call Gfx_UpdateItemsCollectedDisplay
+
+    ; 5. Riposiziona Willy al punto di ingresso della stanza corrente
+    call DetermineCurrentRoomID
+    ld   hl, room_entry_positions
+    ld   e, a
+    ld   d, 0
+    add  hl, de
+    add  hl, de
+    ld   c, (hl)
+    inc  hl
+    ld   b, (hl)
+    ld   (PlayerPos), bc
+    ld   (PlayerPosOld), bc
+
+    ld   a, 1
+    ld   (transition_active), a
+
+    ; 6. Pulisci lo schermo per preparare il ridisegno della stanza
+    call VDP_ClearScreenBlack
+    ret
 
 ;---------------------------------------------------------------------------
 ; CheckVictoryCondition
