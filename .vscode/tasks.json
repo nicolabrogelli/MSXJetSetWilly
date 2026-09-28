@@ -7,6 +7,7 @@
         "command": "\"C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe\"",
         "args": [
           "--inc=./inc",
+          "--inc=./config",
           "--fullpath",
           "--lst=${workspaceFolder}/out/jsw_msx.lst",
           "--sym=${workspaceFolder}/out/jsw_msx.sym",
