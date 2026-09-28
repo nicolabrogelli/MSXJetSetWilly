@@ -159,9 +159,10 @@ PerformRoomChangePrev:
 
 PerformRoomChangeApply:
     ld   (current_room), a
-    push af
-    call Mapper_SelectRoomBank
-    pop  af
+    ; Commentato questo codice perchè ridondante
+    ;push af
+    ;call Mapper_SelectRoomBank
+    ;pop  af
     ld   e, a
     ld   d, 0
     ld   hl, RoomsListTable

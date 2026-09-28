@@ -26,7 +26,7 @@ Bank0_Start:
     include "bios.asm"
     include "mapper.asm"
     include "hooks.asm"
-    include "input.asm"
+    ;include "input.asm"   ;Spostato nel segmento 3
     include "audio.asm"
     include "vdp.asm"
 
@@ -128,7 +128,8 @@ Bank2_End:
 ; ===========================================================================
 Bank3_Start:
     DISP $8000
-    include "../data/datasprite.asm"
+    include "../data/datasprite.asm"    ;Occupa da $8000..$98FF ~6400byte
+    include "input.asm"                 ;Occupa da $9900..$9A00 ~250byte
     ds   $C000 - $
     ENT
 Bank3_End:
