@@ -250,15 +250,15 @@ ResetFullGameState:
     ; Tabella ingressi stanze
     call InitRoomEntryPositions
 
-    ; Inizializza HUD (orologio, vite, status line)
-    call InitHUD
-
     ; Stanza iniziale di default: The Bathroom (ID 32)
     ld   a, 32
     ld   (current_room), a
     call Mapper_SelectRoomBank
     ld   hl, TheBathroomLayout
     ld   (room_ptr), hl
+
+    ; Inizializza HUD (orologio, vite, status line)
+    call InitHUD
 
     ; Inizializza sincronizzazione frame counter
     ld   hl, (counter)

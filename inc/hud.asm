@@ -6,7 +6,7 @@ status_line_template:
     db "Items collected 000 Time  7:00am"
 
 status_line_rem_template:
-    db "Items remaining 000             "
+    db "Items remaining 000  Room 00    "
 
 status_line_attrs:
     db $51, $81, $D1, $31, $71, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $F1, $B1, $71, $31, $D1, $81, $51
@@ -38,6 +38,11 @@ InitHUD:
     sub  (hl)
     ld   hl, status_line_remaining + 16
     call FormatByteTo3Digits
+
+    ; Formatta il numero della stanza corrente iniziale
+    ld   a, (current_room)
+    ld   hl, status_line_remaining + 26
+    call FormatByteTo2Digits
 
     ; Inizializza l'orologio alle 07:00 AM
     ld   a, 7
@@ -124,6 +129,11 @@ Gfx_DrawStatusLineFull:
     push de
     push hl
 
+    ; Aggiorna il numero della stanza corrente (Riga 23, colonne 26..27)
+    ld   a, (current_room)
+    ld   hl, status_line_remaining + 26
+    call FormatByteTo2Digits
+
     ld   c, 0                      ; Colonna 0
     ld   b, 32                     ; 32 colonne
     call Gfx_DrawStatusLineSegment
@@ -156,6 +166,28 @@ FormatByteTo3Digits:
 .done100:
     ld   (hl), c
     inc  hl
+    ld   c, '0'
+.loop10:
+    cp   10
+    jr   c, .done10
+    sub  10
+    inc  c
+    jr   .loop10
+.done10:
+    ld   (hl), c
+    inc  hl
+    add  a, '0'
+    ld   (hl), a
+    ret
+
+;---------------------------------------------------------------------------
+; FormatByteTo2Digits
+; Converte un valore a 8 bit (0..99) in 2 cifre ASCII decimali nel buffer HL
+; Input: A = valore numerico (0..99), HL = puntatore a 2 byte in RAM
+; Output: buffer a (HL..HL+1) popolato con cifre '0'..'9'
+; Modifica: A, C, HL
+;---------------------------------------------------------------------------
+FormatByteTo2Digits:
     ld   c, '0'
 .loop10:
     cp   10
