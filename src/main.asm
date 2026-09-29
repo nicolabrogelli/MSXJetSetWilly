@@ -4,7 +4,7 @@
 ; Target: Z80 @ 3.58MHz, TMS9918A VDP SCREEN 2, AY-3-8910 PSG, ASCII-16 Mapper
 ;===========================================================================
 
-    OUTPUT "out/jsw_msx.rom"
+    OUTPUT "out/WakeUpWilly.rom"
 
 ; ===========================================================================
 ; BANCO 0 (16 KB, Pagina 1: $4000..$7FFF) - Fisso

@@ -10,8 +10,8 @@
           "--inc=./config",
           "--fullpath",
           "--longptr",
-          "--lst=${workspaceFolder}/out/jsw_msx.lst",
-          "--sym=${workspaceFolder}/out/jsw_msx.sym",
+          "--lst=${workspaceFolder}/out/WakeUpWilly.lst",
+          "--sym=${workspaceFolder}/out/WakeUpWilly.sym",
           "${workspaceFolder}/src/main.asm"
         ],
         "group": {
@@ -28,7 +28,7 @@
           "-machine",
           "Sony_HB-75P",
           "-cart",
-          "${workspaceFolder}/out/jsw_msx.rom",
+          "${workspaceFolder}/out/WakeUpWilly.rom",
           "-romtype",
           "ASCII16"
         ],
@@ -40,7 +40,7 @@
         "type": "shell",
         "command": "\"C:\\Users\\87003101\\msxgl-workspace\\Emulicious-with-Java64\\Emulicious.exe\"",
         "args": [
-          "${workspaceFolder}/out/jsw_msx.rom"
+          "${workspaceFolder}/out/WakeUpWilly.rom"
         ],
         "dependsOn": "buildMSX",
         "problemMatcher": []
@@ -50,9 +50,9 @@
         "type": "shell",
         "command":"\"C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe\"",
         "args": [
-          "--sld=${workspaceFolder}/jet set willy.sld",
+          "--sld=${workspaceFolder}/WakeUpWilly.sld",
           "--fullpath",
-          "--lst=${workspaceFolder}/jet set willy.list",
+          "--lst=${workspaceFolder}/WakeUpWilly.list",
           "jet set willy.asm"
         ],
         "problemMatcher": []

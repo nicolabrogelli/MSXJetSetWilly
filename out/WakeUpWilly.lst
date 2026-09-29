@@ -6,7 +6,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
    4  0000              ; Target: Z80 @ 3.58MHz, TMS9918A VDP SCREEN 2, AY-3-8910 PSG, ASCII-16 Mapper
    5  0000              ;===========================================================================
    6  0000
-   7  0000                  OUTPUT "out/jsw_msx.rom"
+   7  0000                  OUTPUT "out/WakeUpWilly.rom"
    8  0000
    9  0000              ; ===========================================================================
   10  0000              ; BANCO 0 (16 KB, Pagina 1: $4000..$7FFF) - Fisso
