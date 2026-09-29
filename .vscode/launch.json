@@ -8,7 +8,7 @@
       "preLaunchTask": "start openMSX",
       "args": [],
       "cwd": "${workspaceFolder}",
-      "program": "false"
+      //"program": "false"
     },
     {
       "name": "Wake Up Willy (Emulicious Debugger)",
