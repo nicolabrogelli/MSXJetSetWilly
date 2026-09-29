@@ -299,14 +299,22 @@ TriggerRoomChange:
     ld   a, (on_ground)
     ld   (room_change_grounded), a
 
-    ; Reset fisica
+    ; Se Willy si trova in aria / in fase di salto (on_ground == 0),
+    ; preserva la traiettoria del salto (velocity_y, jump_dir, jump_frame, jump_start_y).
+    or   a
+    jr   z, .skip_jump_reset
+
+    ; Reset fisica solo se Willy era a terra
     xor  a
     ld   (velocity_y), a
     ld   (jump_start_y), a
-    ld   (jump_pressed), a
-    ld   (coyote_timer), a
     ld   (jump_frame), a
     ld   (jump_dir), a
+
+.skip_jump_reset:
+    xor  a
+    ld   (jump_pressed), a
+    ld   (coyote_timer), a
     ld   (on_ground), a
 
     ; Rampa
@@ -319,6 +327,7 @@ TriggerRoomChange:
     ; Transizione verticale
     xor  a
     ld   (ramp_entry_guard), a
+    ld   (jump_start_y), a
     ld   a, b
     cp   48
     jr   c, .check_vert_ramp
