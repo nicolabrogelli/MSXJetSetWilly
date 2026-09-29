@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-JETSETWILLY/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Jet Set Willy for MSX1
@@ -7067,9 +7068,9 @@
    2+ 5D7A              ; game.asm - Game Loop, Transitions, Life/Death, Screens & Victory for MSX1
    3+ 5D7A              ;===========================================================================
    4+ 5D7A
-   5+ 5D7A 20 20 20 4A  title_str_1:        db "   JET SET WILLY    " ;db "JET SET WILLY - MSX1"
-   5+ 5D7E 45 54 20 53
-   5+ 5D82 45 54 20 57
+   5+ 5D7A 20 20 20 57  title_str_1:        db "   WAKE UP WILLY    "; db "   JET SET WILLY    "
+   5+ 5D7E 41 4B 45 20
+   5+ 5D82 55 50 20 57
    5+ 5D86 49 4C 4C 59
    5+ 5D8A 20 20 20 20
    6+ 5D8E 20 20 20 20  title_str_2:        db "     THE MSX ADVENTURE     " ;db "ORIGINALLY BY MATTHEW SMITH"
