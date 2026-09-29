@@ -1507,6 +1507,30 @@ Gfx_SetEnemyColorAttributes:
     jr   z, .set_col_cell_ok
     jr   nc, .set_col_row_done
 .set_col_cell_ok:
+    ; Non sovrascrivere gli attributi colore se la cella contiene un item attivo
+    push hl
+    ld   l, h
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   a, b
+    add  a, l
+    ld   l, a
+    jr   nc, .set_no_c_item
+    inc  h
+.set_no_c_item:
+    push de
+    ld   de, items_grid
+    add  hl, de
+    ld   a, (hl)
+    pop  de
+    pop  hl
+    or   a
+    jr   nz, .set_skip_item_cell
+
     ; Scrivi 8 byte di colore D nella cella (H = Row, B = Col)
     push bc
     push hl
@@ -1527,6 +1551,7 @@ Gfx_SetEnemyColorAttributes:
     pop  hl
     pop  bc
 
+.set_skip_item_cell:
     inc  b
     jr   .set_col_col_loop
 

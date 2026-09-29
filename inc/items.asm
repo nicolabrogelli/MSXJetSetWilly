@@ -322,45 +322,29 @@ DrawItemGraphic:
     push bc
     push de
     push hl
+    push ix
 
-    ; 1. Calcola indirizzo PGT: H = B, L = C * 8
+    push hl
+    pop  ix                    ; IX = bitmap pointer (8 byte)
+
+    ; 1. Calcola indirizzo VRAM PGT: H = B, L = C * 8
     ld   a, c
     rlca
     rlca
     rlca
     and  $F8
-    ld   e, a
-    ld   d, b                      ; DE = Indirizzo PGT ($0000..$0FFF)
+    ld   l, a
+    ld   h, b                  ; HL = Indirizzo PGT ($0000..$0FFF)
 
-    ex   de, hl                    ; HL = Indirizzo PGT, DE = bitmap pointer
-    call VDP_SetWriteAddress
-    ex   de, hl                    ; HL = bitmap pointer, DE = Indirizzo PGT
-
-    ; Scrivi gli 8 byte di bitmap a VRAM
-    ld   c, VDP_DATA
-    ld   b, 8
-.pat_loop:
-    ld   a, (hl)
-    out  (c), a
-    inc  hl
-    djnz .pat_loop
-
-    ; 2. Calcola indirizzo PCT: DE + $2000 (set bit 5 di D)
-    set  5, d
-    ex   de, hl                    ; HL = Indirizzo PCT
+    ; 2. Imposta indirizzo di scrittura PGT
     call VDP_SetWriteAddress
 
-    ; Recupera il colore originale salvato nello stack
-    pop  hl                        ; HL bitmap pointer originale
-    pop  de                        ; E = colore attributo Spectrum originale
-    push de
-    push hl
+    ; 3. Converti l'attributo Spectrum in colore MSX SCREEN 2
+    ld   a, e                  ; E = attributo Spectrum originale
+    call VDP_SpectrumAttrToMSXColor
+    ld   d, a                  ; D = byte colore MSX (Ink/Paper)
 
-    ld   a, e
-    call VDP_SpectrumAttrToMSXColor ; A = byte colore MSX (Ink/Paper)
-    ld   d, a
-
-    ; Salva colore MSX nella cache RAM per la cella
+    ; 4. Salva nella cache RAM room_cell_colors (B = Row, C = Col)
     push hl
     push de
     ld   l, b
@@ -376,16 +360,34 @@ DrawItemGraphic:
     ld   de, room_cell_colors
     add  hl, de
     pop  de
-    ld   (hl), d               ; Salva colore MSX
+    ld   (hl), d               ; Salva colore MSX in room_cell_colors!
     pop  hl
 
-    ; Scrivi gli 8 byte di colore a VRAM PCT
+    ; 5. Invia gli 8 byte di bitmap a VRAM PGT
+    push hl                    ; Salva indirizzo PGT
+    ld   c, VDP_DATA
+    ld   b, 8
+.pat_loop:
+    ld   a, (ix+0)
+    out  (c), a
+    inc  ix
+    djnz .pat_loop
+    pop  hl                    ; Ripristina indirizzo PGT in HL
+
+    ; 6. Calcola indirizzo VRAM PCT: HL = PGT_Addr + $2000
+    set  5, h                  ; Bit 13 = 1 -> aggiunge $2000
+
+    ; 7. Imposta indirizzo di scrittura PCT
+    call VDP_SetWriteAddress
+
+    ; 8. Invia gli 8 byte di colore a VRAM PCT (D = colore MSX)
     ld   c, VDP_DATA
     ld   b, 8
 .col_loop:
     out  (c), d
     djnz .col_loop
 
+    pop  ix
     pop  hl
     pop  de
     pop  bc
