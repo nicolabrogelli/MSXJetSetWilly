@@ -9146,8 +9146,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  110++8568 80 02 70 50      DEFB $80, UCCELLO, 112, 80, 232
  110++856C E8
  111++856D              TheDriveEnemy2:
- 112++856D B0 02 80 58      DEFB $B0, UCCELLO, 128, 88, 232
- 112++8571 E8
+ 112++856D B0 02 80 58      DEFB $B0, UCCELLO, 128, 88, 220
+ 112++8571 DC
  113++8572              TheDriveEnemy3:
  114++8572 80 02 28 40      DEFB $80, UCCELLO, 40, 64, 232
  114++8576 E8
