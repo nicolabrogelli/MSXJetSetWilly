@@ -1,19 +1,19 @@
 ;===========================================================================
-; input.asm - MSX Keyboard Input Driver for Jet Set Willy
+; input.asm - MSX Keyboard & Joystick Input Driver for Jet Set Willy
 ; Supports:
-; - Arrow Left = Left, Arrow Right = Right
-; - Space = Jump
-; - Q = Next Room, A = Prev Room
+; - MSX Arrow keys (Left, Right) + Space (Jump)
+; - MSX Joystick Port 1 & Port 2 (Left, Right, Trigger A/B = Jump)
+; - Debug keys: Q (Next Room), A (Prev Room)
 ;===========================================================================
 
 ;---------------------------------------------------------------------------
 ; Input_CheckCtrl
-; Legge la tastiera MSX e popola il registro D con i controlli
+; Legge tastiera e joystick MSX e popola il registro D con i controlli
 ; Output:
 ;   D = bitmask:
-;       bit 0 -> Sinistra (Freccia Sinistra)
-;       bit 1 -> Destra (Freccia Destra)
-;       bit 2 -> Salto (Barra Spaziatrice)
+;       bit 0 -> Sinistra (Freccia Sinistra / Joystick Sinistra)
+;       bit 1 -> Destra (Freccia Destra / Joystick Destra)
+;       bit 2 -> Salto (Barra Spaziatrice / Joystick Trigger)
 ;---------------------------------------------------------------------------
 Input_CheckCtrl:
     xor  a
@@ -84,8 +84,17 @@ Input_CheckCtrl:
 .check_jump:
     ; Controllo Salto: Barra Spaziatrice (Row 8, Bit 0 = 0)
     bit  0, b
-    jr   nz, .process_direction
+    jr   nz, .check_joysticks
     set  2, d                  ; Salto attivo
+
+.check_joysticks:
+    ; Controlla Joystick Porta 1
+    ld   a, 1
+    call .read_joy_port
+
+    ; Controlla Joystick Porta 2
+    ld   a, 2
+    call .read_joy_port
 
 .process_direction:
     ; Aggiorna direction (1 = Sinistra, 2 = Destra)
@@ -134,6 +143,62 @@ Input_CheckCtrl:
     xor  a
     ld   (jump_pressed), a
     ld   (jump_prev), a
+    ret
+
+;---------------------------------------------------------------------------
+; .read_joy_port
+; Helper: legge direzione e trigger del joystick per la porta in A (1 o 2)
+; Input:
+;   A = porta joystick (1 o 2)
+; Output:
+;   D aggiornato con bit 0 (Sinistra), bit 1 (Destra), bit 2 (Salto)
+; Registri modificati: A, C (preserva DE)
+;---------------------------------------------------------------------------
+.read_joy_port:
+    ld   c, a                  ; C = porta (1 o 2)
+    push de
+    call GTSTCK                ; A = direzione (0..8)
+    pop  de
+
+    ; Controllo Sinistra: 6 <= A <= 8 (6=Sud-Ovest, 7=Ovest, 8=Nord-Ovest)
+    cp   6
+    jr   c, .joy_chk_right
+    cp   9
+    jr   nc, .joy_chk_right
+    set  0, d                  ; Sinistra attivo
+    jr   .joy_chk_trigger
+
+.joy_chk_right:
+    ; Controllo Destra: 2 <= A <= 4 (2=Nord-Est, 3=Est, 4=Sud-Est)
+    cp   2
+    jr   c, .joy_chk_trigger
+    cp   5
+    jr   nc, .joy_chk_trigger
+    set  1, d                  ; Destra attivo
+
+.joy_chk_trigger:
+    ; Se il salto è già attivo, non serve controllare i trigger
+    bit  2, d
+    ret  nz
+
+    push de
+    ld   a, c                  ; A = porta (1 o 2)
+    call GTTRIG                ; Trigger A
+    pop  de
+    or   a
+    jr   nz, .joy_trigger_on
+
+    ; Controlla anche Trigger B (A = porta + 2: 3 per porta 1, 4 per porta 2)
+    ld   a, c
+    add  a, 2
+    push de
+    call GTTRIG                ; Trigger B
+    pop  de
+    or   a
+    ret  z
+
+.joy_trigger_on:
+    set  2, d                  ; Salto attivo
     ret
 
     IF ENABLE_ROOM_SKIP_KEYS != 0

@@ -192,14 +192,22 @@ ShowTitleScreen:
     bit  7, a
     jr   z, .start_pressed
 
-    ; Controlla Joystick 1 Trigger
-    ld   a, 0
+    ; Controlla Joystick 1 Trigger (Trigger A e B)
+    ld   a, 1
+    call GTTRIG
+    or   a
+    jr   nz, .start_pressed
+    ld   a, 3
     call GTTRIG
     or   a
     jr   nz, .start_pressed
 
-    ; Controlla Joystick 2 Trigger
-    ld   a, 1
+    ; Controlla Joystick 2 Trigger (Trigger A e B)
+    ld   a, 2
+    call GTTRIG
+    or   a
+    jr   nz, .start_pressed
+    ld   a, 4
     call GTTRIG
     or   a
     jr   nz, .start_pressed
@@ -751,6 +759,16 @@ TriggerGameOver:
     bit  0, a
     jr   z, .play_again_no
 
+    ; Joystick 1 / 2 Trigger -> Riavvia completamente la partita dall'inizio
+    ld   a, 1
+    call GTTRIG
+    or   a
+    jr   nz, .play_again_no
+    ld   a, 2
+    call GTTRIG
+    or   a
+    jr   nz, .play_again_no
+
     ; ESC (Row 7, Bit 2) -> Torna alla schermata del titolo
     ld   a, 7
     call SNSMAT
@@ -970,7 +988,7 @@ TriggerVictory:
 
 .victory_wait:
     halt
-    ; Attende Space o Return
+    ; Attende Space o Return o Joystick Trigger
     ld   a, 8
     call SNSMAT
     bit  0, a
@@ -979,6 +997,14 @@ TriggerVictory:
     call SNSMAT
     bit  7, a
     jr   z, .victory_done
+    ld   a, 1
+    call GTTRIG
+    or   a
+    jr   nz, .victory_done
+    ld   a, 2
+    call GTTRIG
+    or   a
+    jr   nz, .victory_done
     jr   .victory_wait
 
 .victory_done:
