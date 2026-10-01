@@ -100,7 +100,7 @@ TheAtticDirection:
 	ROOM RoomsListTable.UnderTheRoofLayout		;Room to the left (Under the Roof)
 	ROOM RoomsListTable.DrJonesWillNeverBelieveThisLayout		;Room to the right (Dr Jones will never believe this)
 	DEFB BLOCK	;Room above (The Off Licence)
-	ROOM RoomsListTable.TopLandingLayout		;Room below (Top Landing)
+	DEFB BLOCK ;ROOM RoomsListTable.TopLandingLayout		;Room below (Top Landing)
 
 TheAtticUnused:
     DEFB 0                          ; Padding byte to keep Enemy1 offset at 240

@@ -15635,8 +15635,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  101++8C18              	ROOM RoomsListTable.DrJonesWillNeverBelieveThisLayout		;Room to the right (Dr Jones will never believe this)
  101++8C18 27          >        db (RoomsListTable.DrJonesWillNeverBelieveThisLayout - RoomsListTable) / 2
  102++8C19 FF           	DEFB BLOCK	;Room above (The Off Licence)
- 103++8C1A              	ROOM RoomsListTable.TopLandingLayout		;Room below (Top Landing)
- 103++8C1A 21          >        db (RoomsListTable.TopLandingLayout - RoomsListTable) / 2
+ 103++8C1A FF           	DEFB BLOCK ;ROOM RoomsListTable.TopLandingLayout		;Room below (Top Landing)
  104++8C1B
  105++8C1B              TheAtticUnused:
  106++8C1B 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
