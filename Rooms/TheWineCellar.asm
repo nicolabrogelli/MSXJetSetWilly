@@ -107,13 +107,13 @@ TheWineCellarUnused:
 
 ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
 TheWineCellarEnemy1:
-    DEFB $80, FRATE, 0, 24, 216    
+    DEFB $A0, FRATE, 0, 24, 216    
 TheWineCellarEnemy2:
     DEFB $80, FRATE, 32, 48, 216  
 TheWineCellarEnemy3:
-    DEFB $80, FRATE, 16, 72, 216 
+    DEFB $B0, FRATE, 16, 72, 216 
 TheWineCellarEnemy4:
-    DEFB $80, SEGA, 56, 104, 176 
+    DEFB $90, SEGA, 56, 104, 176 
 TheWineCellarEnemy5:
     DEFB 0, 0, 0, 0, 0
 TheWineCellarEnemy6:

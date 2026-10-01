@@ -95,6 +95,10 @@ Phys_ApplyGravity:
     ld   (Audio_jump_sound_timer), a
     ld   (coyote_timer), a
 
+    ; Salva se il salto proviene da terra (on_ground != 0) o da coyote time (on_ground == 0)
+    ld   a, (on_ground)
+    ld   e, a                   ; E != 0 se da terra, E == 0 se da coyote time
+
     ld   a, (room_jump_strength)
     ld   (velocity_y), a
     xor  a
@@ -103,7 +107,19 @@ Phys_ApplyGravity:
     ld   (jump_frame), a
     ld   a, b                    ; B = PlayerY
     ld   (jump_start_y), a
-    ld   a, (current_input_dir)
+
+    ld   a, e
+    or   a
+    jr   nz, .ground_jump_dir
+
+    ; Salto in coyote time (dopo essere scesi dal bordo): mantieni la direzione di corsa
+    ld   a, (direction)
+    jr   .store_jump_dir
+
+.ground_jump_dir:
+    ld   a, (current_input_dir)  ; 0 = salto verticale, 1 = sinistra, 2 = destra
+
+.store_jump_dir:
     ld   (jump_dir), a
     jp   .in_air
 

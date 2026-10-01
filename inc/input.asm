@@ -97,6 +97,17 @@ Input_CheckCtrl:
     call .read_joy_port
 
 .process_direction:
+    ; Se Willy si trova in aria (on_ground == 0), la direzione è bloccata per tutta la durata del salto:
+    ; non aggiornare direction né current_input_dir da tastiera o joystick
+    ld   a, (on_ground)
+    or   a
+    jr   nz, .ground_dir_input
+
+    ld   hl, flags
+    res  0, (hl)
+    jr   .check_jump_edge
+
+.ground_dir_input:
     ; Aggiorna direction (1 = Sinistra, 2 = Destra)
     bit  0, d
     jr   z, .not_left
