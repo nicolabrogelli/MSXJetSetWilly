@@ -1,8 +1,8 @@
 ;===========================================================================
 ; input.asm - MSX Keyboard Input Driver for Jet Set Willy
 ; Supports:
-; - O = Left, P = Right
-; - Z = Jump
+; - Arrow Left = Left, Arrow Right = Right
+; - Space = Jump
 ; - Q = Next Room, A = Prev Room
 ;===========================================================================
 
@@ -11,9 +11,9 @@
 ; Legge la tastiera MSX e popola il registro D con i controlli
 ; Output:
 ;   D = bitmask:
-;       bit 0 -> Sinistra (O)
-;       bit 1 -> Destra (P)
-;       bit 2 -> Salto (Z)
+;       bit 0 -> Sinistra (Freccia Sinistra)
+;       bit 1 -> Destra (Freccia Destra)
+;       bit 2 -> Salto (Barra Spaziatrice)
 ;---------------------------------------------------------------------------
 Input_CheckCtrl:
     xor  a
@@ -64,28 +64,26 @@ Input_CheckCtrl:
     ; --- Lettura Movimento (Sinistra / Destra / Salto) ---
     ld   d, 0                  ; Azzera maschera output D
 
-    ; 1. Legge Row 4 (O = Left, P = Right):
-    ; Bit 4 = O, Bit 5 = P
-    ld   a, 4
+    ; Legge Row 8 (Frecce e Spazio):
+    ; Bit 0 = Space, Bit 4 = Left, Bit 7 = Right
+    ld   a, 8
     call SNSMAT
-    ld   c, a                  ; C = Row 4
+    ld   b, a                  ; B = Row 8
 
-    ; Controllo Sinistra: Tasto O (Row 4, Bit 4 = 0)
-    bit  4, c
+    ; Controllo Sinistra: Freccia Sinistra (Row 8, Bit 4 = 0)
+    bit  4, b
     jr   nz, .check_right
     set  0, d                  ; Sinistra attivo
 
 .check_right:
-    ; Controllo Destra: Tasto P (Row 4, Bit 5 = 0)
-    bit  5, c
+    ; Controllo Destra: Freccia Destra (Row 8, Bit 7 = 0)
+    bit  7, b
     jr   nz, .check_jump
     set  1, d                  ; Destra attivo
 
 .check_jump:
-    ; Controllo Salto: Tasto Z (Row 5, Bit 7 = 0)
-    ld   a, 5
-    call SNSMAT
-    bit  7, a
+    ; Controllo Salto: Barra Spaziatrice (Row 8, Bit 0 = 0)
+    bit  0, b
     jr   nz, .process_direction
     set  2, d                  ; Salto attivo
 

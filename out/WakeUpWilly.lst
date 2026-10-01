@@ -20795,8 +20795,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
    1+ 9900              ;===========================================================================
    2+ 9900              ; input.asm - MSX Keyboard Input Driver for Jet Set Willy
    3+ 9900              ; Supports:
-   4+ 9900              ; - O = Left, P = Right
-   5+ 9900              ; - Z = Jump
+   4+ 9900              ; - Arrow Left = Left, Arrow Right = Right
+   5+ 9900              ; - Space = Jump
    6+ 9900              ; - Q = Next Room, A = Prev Room
    7+ 9900              ;===========================================================================
    8+ 9900
@@ -20805,9 +20805,9 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   11+ 9900              ; Legge la tastiera MSX e popola il registro D con i controlli
   12+ 9900              ; Output:
   13+ 9900              ;   D = bitmask:
-  14+ 9900              ;       bit 0 -> Sinistra (O)
-  15+ 9900              ;       bit 1 -> Destra (P)
-  16+ 9900              ;       bit 2 -> Salto (Z)
+  14+ 9900              ;       bit 0 -> Sinistra (Freccia Sinistra)
+  15+ 9900              ;       bit 1 -> Destra (Freccia Destra)
+  16+ 9900              ;       bit 2 -> Salto (Barra Spaziatrice)
   17+ 9900              ;---------------------------------------------------------------------------
   18+ 9900              Input_CheckCtrl:
   19+ 9900 AF               xor  a
@@ -20828,7 +20828,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   34+ 9913 3E 01            ld   a, 1
   35+ 9915 32 17 C0         ld   (q_prev), a
   36+ 9918 E1               pop  hl                    ; Rimuove indirizzo di ritorno di Input_CheckCtrl
-  37+ 9919 C3 A6 99         jp   PerformRoomChangeNext ; Salta al cambio stanza avanti
+  37+ 9919 C3 A1 99         jp   PerformRoomChangeNext ; Salta al cambio stanza avanti
   38+ 991C              .q_not_pressed:
   39+ 991C AF               xor  a
   40+ 991D 32 17 C0         ld   (q_prev), a
@@ -20848,7 +20848,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   54+ 992F 3E 01            ld   a, 1
   55+ 9931 32 18 C0         ld   (a_prev), a
   56+ 9934 E1               pop  hl
-  57+ 9935 C3 B1 99         jp   PerformRoomChangePrev ; Salta al cambio stanza indietro
+  57+ 9935 C3 AC 99         jp   PerformRoomChangePrev ; Salta al cambio stanza indietro
   58+ 9938              .a_not_pressed:
   59+ 9938 AF               xor  a
   60+ 9939 32 18 C0         ld   (a_prev), a
@@ -20858,134 +20858,132 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   64+ 993C                  ; --- Lettura Movimento (Sinistra / Destra / Salto) ---
   65+ 993C 16 00            ld   d, 0                  ; Azzera maschera output D
   66+ 993E
-  67+ 993E                  ; 1. Legge Row 4 (O = Left, P = Right):
-  68+ 993E                  ; Bit 4 = O, Bit 5 = P
-  69+ 993E 3E 04            ld   a, 4
+  67+ 993E                  ; Legge Row 8 (Frecce e Spazio):
+  68+ 993E                  ; Bit 0 = Space, Bit 4 = Left, Bit 7 = Right
+  69+ 993E 3E 08            ld   a, 8
   70+ 9940 CD 41 01         call SNSMAT
-  71+ 9943 4F               ld   c, a                  ; C = Row 4
+  71+ 9943 47               ld   b, a                  ; B = Row 8
   72+ 9944
-  73+ 9944                  ; Controllo Sinistra: Tasto O (Row 4, Bit 4 = 0)
-  74+ 9944 CB 61            bit  4, c
+  73+ 9944                  ; Controllo Sinistra: Freccia Sinistra (Row 8, Bit 4 = 0)
+  74+ 9944 CB 60            bit  4, b
   75+ 9946 20 02            jr   nz, .check_right
   76+ 9948 CB C2            set  0, d                  ; Sinistra attivo
   77+ 994A
   78+ 994A              .check_right:
-  79+ 994A                  ; Controllo Destra: Tasto P (Row 4, Bit 5 = 0)
-  80+ 994A CB 69            bit  5, c
+  79+ 994A                  ; Controllo Destra: Freccia Destra (Row 8, Bit 7 = 0)
+  80+ 994A CB 78            bit  7, b
   81+ 994C 20 02            jr   nz, .check_jump
   82+ 994E CB CA            set  1, d                  ; Destra attivo
   83+ 9950
   84+ 9950              .check_jump:
-  85+ 9950                  ; Controllo Salto: Tasto Z (Row 5, Bit 7 = 0)
-  86+ 9950 3E 05            ld   a, 5
-  87+ 9952 CD 41 01         call SNSMAT
-  88+ 9955 CB 7F            bit  7, a
-  89+ 9957 20 02            jr   nz, .process_direction
-  90+ 9959 CB D2            set  2, d                  ; Salto attivo
-  91+ 995B
-  92+ 995B              .process_direction:
-  93+ 995B                  ; Aggiorna direction (1 = Sinistra, 2 = Destra)
-  94+ 995B CB 42            bit  0, d
-  95+ 995D 28 0F            jr   z, .not_left
-  96+ 995F 3E 01            ld   a, 1
-  97+ 9961 32 07 C0         ld   (direction), a
-  98+ 9964 32 16 C0         ld   (current_input_dir), a
-  99+ 9967 21 08 C0         ld   hl, flags
- 100+ 996A CB C6            set  0, (hl)               ; Movimento rilevato
- 101+ 996C 18 18            jr   .check_jump_edge
- 102+ 996E
- 103+ 996E              .not_left:
- 104+ 996E CB 4A            bit  1, d
- 105+ 9970 28 0F            jr   z, .not_right
- 106+ 9972 3E 02            ld   a, 2
- 107+ 9974 32 07 C0         ld   (direction), a
- 108+ 9977 32 16 C0         ld   (current_input_dir), a
- 109+ 997A 21 08 C0         ld   hl, flags
- 110+ 997D CB C6            set  0, (hl)               ; Movimento rilevato
- 111+ 997F 18 05            jr   .check_jump_edge
- 112+ 9981
- 113+ 9981              .not_right:
- 114+ 9981 21 08 C0         ld   hl, flags
- 115+ 9984 CB 86            res  0, (hl)               ; Nessun movimento orizzontale
- 116+ 9986
- 117+ 9986              .check_jump_edge:
- 118+ 9986                  ; Rilevamento fronte di salita (edge detection) per il salto
- 119+ 9986 CB 52            bit  2, d
- 120+ 9988 28 14            jr   z, .jump_released
- 121+ 998A
- 122+ 998A 3A 11 C0         ld   a, (jump_prev)
- 123+ 998D B7               or   a
- 124+ 998E 20 09            jr   nz, .jump_hold
- 125+ 9990 3E 01            ld   a, 1
- 126+ 9992 32 10 C0         ld   (jump_pressed), a     ; Salto appena premuto
- 127+ 9995 32 11 C0         ld   (jump_prev), a
- 128+ 9998 C9               ret
- 129+ 9999
- 130+ 9999              .jump_hold:
- 131+ 9999 AF               xor  a
- 132+ 999A 32 10 C0         ld   (jump_pressed), a
- 133+ 999D C9               ret
- 134+ 999E
- 135+ 999E              .jump_released:
- 136+ 999E AF               xor  a
- 137+ 999F 32 10 C0         ld   (jump_pressed), a
- 138+ 99A2 32 11 C0         ld   (jump_prev), a
- 139+ 99A5 C9               ret
- 140+ 99A6
- 141+ 99A6                  IF ENABLE_ROOM_SKIP_KEYS != 0
- 142+ 99A6              ;---------------------------------------------------------------------------
- 143+ 99A6              ; PerformRoomChangeNext / PerformRoomChangePrev
- 144+ 99A6              ; Scorre ciclicamente alla stanza successiva (Q) o precedente (A)
- 145+ 99A6              ;---------------------------------------------------------------------------
- 146+ 99A6              PerformRoomChangeNext:
- 147+ 99A6 3A 26 C0         ld   a, (current_room)
- 148+ 99A9 3C               inc  a
- 149+ 99AA FE 3B            cp   TOTAL_ROOMS
- 150+ 99AC 38 0C            jr   c, PerformRoomChangeApply
- 151+ 99AE AF               xor  a
- 152+ 99AF 18 09            jr   PerformRoomChangeApply
- 153+ 99B1
- 154+ 99B1              PerformRoomChangePrev:
- 155+ 99B1 3A 26 C0         ld   a, (current_room)
- 156+ 99B4 D6 01            sub  1
- 157+ 99B6 30 02            jr   nc, PerformRoomChangeApply
- 158+ 99B8 3E 3A            ld   a, TOTAL_ROOMS - 1
- 159+ 99BA
- 160+ 99BA              PerformRoomChangeApply:
- 161+ 99BA 32 26 C0         ld   (current_room), a
- 162+ 99BD                  ; Commentato questo codice perchè ridondante
- 163+ 99BD                  ;push af
- 164+ 99BD                  ;call Mapper_SelectRoomBank
- 165+ 99BD                  ;pop  af
- 166+ 99BD 5F               ld   e, a
- 167+ 99BE 16 00            ld   d, 0
- 168+ 99C0 21 78 64         ld   hl, RoomsListTable
- 169+ 99C3 19               add  hl, de
- 170+ 99C4 19               add  hl, de
- 171+ 99C5 5E               ld   e, (hl)
- 172+ 99C6 23               inc  hl
- 173+ 99C7 56               ld   d, (hl)
- 174+ 99C8 ED 53 30 C0      ld   (room_ptr), de
- 175+ 99CC
- 176+ 99CC                  ; Reset variabili di transizione e fisica
- 177+ 99CC AF               xor  a
- 178+ 99CD 32 36 C0         ld   (transition_active), a
- 179+ 99D0 32 0E C0         ld   (velocity_y), a
- 180+ 99D3 32 10 C0         ld   (jump_pressed), a
- 181+ 99D6 32 15 C0         ld   (jump_frame), a
- 182+ 99D9 32 12 C0         ld   (coyote_timer), a
- 183+ 99DC 32 14 C0         ld   (jump_dir), a
- 184+ 99DF 32 37 C0         ld   (ramp_entry_guard), a
- 185+ 99E2 3E 01            ld   a, 1
- 186+ 99E4 32 0F C0         ld   (on_ground), a
- 187+ 99E7 3E 00            ld   a, RESPAWN_SAFETY_TIME
- 188+ 99E9 32 40 C0         ld   (willy_safety_timer), a
- 189+ 99EC
- 190+ 99EC C3 D3 60         jp   LoadRoomAndRestart
- 191+ 99EF                  ENDIF
- 192+ 99EF
+  85+ 9950                  ; Controllo Salto: Barra Spaziatrice (Row 8, Bit 0 = 0)
+  86+ 9950 CB 40            bit  0, b
+  87+ 9952 20 02            jr   nz, .process_direction
+  88+ 9954 CB D2            set  2, d                  ; Salto attivo
+  89+ 9956
+  90+ 9956              .process_direction:
+  91+ 9956                  ; Aggiorna direction (1 = Sinistra, 2 = Destra)
+  92+ 9956 CB 42            bit  0, d
+  93+ 9958 28 0F            jr   z, .not_left
+  94+ 995A 3E 01            ld   a, 1
+  95+ 995C 32 07 C0         ld   (direction), a
+  96+ 995F 32 16 C0         ld   (current_input_dir), a
+  97+ 9962 21 08 C0         ld   hl, flags
+  98+ 9965 CB C6            set  0, (hl)               ; Movimento rilevato
+  99+ 9967 18 18            jr   .check_jump_edge
+ 100+ 9969
+ 101+ 9969              .not_left:
+ 102+ 9969 CB 4A            bit  1, d
+ 103+ 996B 28 0F            jr   z, .not_right
+ 104+ 996D 3E 02            ld   a, 2
+ 105+ 996F 32 07 C0         ld   (direction), a
+ 106+ 9972 32 16 C0         ld   (current_input_dir), a
+ 107+ 9975 21 08 C0         ld   hl, flags
+ 108+ 9978 CB C6            set  0, (hl)               ; Movimento rilevato
+ 109+ 997A 18 05            jr   .check_jump_edge
+ 110+ 997C
+ 111+ 997C              .not_right:
+ 112+ 997C 21 08 C0         ld   hl, flags
+ 113+ 997F CB 86            res  0, (hl)               ; Nessun movimento orizzontale
+ 114+ 9981
+ 115+ 9981              .check_jump_edge:
+ 116+ 9981                  ; Rilevamento fronte di salita (edge detection) per il salto
+ 117+ 9981 CB 52            bit  2, d
+ 118+ 9983 28 14            jr   z, .jump_released
+ 119+ 9985
+ 120+ 9985 3A 11 C0         ld   a, (jump_prev)
+ 121+ 9988 B7               or   a
+ 122+ 9989 20 09            jr   nz, .jump_hold
+ 123+ 998B 3E 01            ld   a, 1
+ 124+ 998D 32 10 C0         ld   (jump_pressed), a     ; Salto appena premuto
+ 125+ 9990 32 11 C0         ld   (jump_prev), a
+ 126+ 9993 C9               ret
+ 127+ 9994
+ 128+ 9994              .jump_hold:
+ 129+ 9994 AF               xor  a
+ 130+ 9995 32 10 C0         ld   (jump_pressed), a
+ 131+ 9998 C9               ret
+ 132+ 9999
+ 133+ 9999              .jump_released:
+ 134+ 9999 AF               xor  a
+ 135+ 999A 32 10 C0         ld   (jump_pressed), a
+ 136+ 999D 32 11 C0         ld   (jump_prev), a
+ 137+ 99A0 C9               ret
+ 138+ 99A1
+ 139+ 99A1                  IF ENABLE_ROOM_SKIP_KEYS != 0
+ 140+ 99A1              ;---------------------------------------------------------------------------
+ 141+ 99A1              ; PerformRoomChangeNext / PerformRoomChangePrev
+ 142+ 99A1              ; Scorre ciclicamente alla stanza successiva (Q) o precedente (A)
+ 143+ 99A1              ;---------------------------------------------------------------------------
+ 144+ 99A1              PerformRoomChangeNext:
+ 145+ 99A1 3A 26 C0         ld   a, (current_room)
+ 146+ 99A4 3C               inc  a
+ 147+ 99A5 FE 3B            cp   TOTAL_ROOMS
+ 148+ 99A7 38 0C            jr   c, PerformRoomChangeApply
+ 149+ 99A9 AF               xor  a
+ 150+ 99AA 18 09            jr   PerformRoomChangeApply
+ 151+ 99AC
+ 152+ 99AC              PerformRoomChangePrev:
+ 153+ 99AC 3A 26 C0         ld   a, (current_room)
+ 154+ 99AF D6 01            sub  1
+ 155+ 99B1 30 02            jr   nc, PerformRoomChangeApply
+ 156+ 99B3 3E 3A            ld   a, TOTAL_ROOMS - 1
+ 157+ 99B5
+ 158+ 99B5              PerformRoomChangeApply:
+ 159+ 99B5 32 26 C0         ld   (current_room), a
+ 160+ 99B8                  ; Commentato questo codice perchè ridondante
+ 161+ 99B8                  ;push af
+ 162+ 99B8                  ;call Mapper_SelectRoomBank
+ 163+ 99B8                  ;pop  af
+ 164+ 99B8 5F               ld   e, a
+ 165+ 99B9 16 00            ld   d, 0
+ 166+ 99BB 21 78 64         ld   hl, RoomsListTable
+ 167+ 99BE 19               add  hl, de
+ 168+ 99BF 19               add  hl, de
+ 169+ 99C0 5E               ld   e, (hl)
+ 170+ 99C1 23               inc  hl
+ 171+ 99C2 56               ld   d, (hl)
+ 172+ 99C3 ED 53 30 C0      ld   (room_ptr), de
+ 173+ 99C7
+ 174+ 99C7                  ; Reset variabili di transizione e fisica
+ 175+ 99C7 AF               xor  a
+ 176+ 99C8 32 36 C0         ld   (transition_active), a
+ 177+ 99CB 32 0E C0         ld   (velocity_y), a
+ 178+ 99CE 32 10 C0         ld   (jump_pressed), a
+ 179+ 99D1 32 15 C0         ld   (jump_frame), a
+ 180+ 99D4 32 12 C0         ld   (coyote_timer), a
+ 181+ 99D7 32 14 C0         ld   (jump_dir), a
+ 182+ 99DA 32 37 C0         ld   (ramp_entry_guard), a
+ 183+ 99DD 3E 01            ld   a, 1
+ 184+ 99DF 32 0F C0         ld   (on_ground), a
+ 185+ 99E2 3E 00            ld   a, RESPAWN_SAFETY_TIME
+ 186+ 99E4 32 40 C0         ld   (willy_safety_timer), a
+ 187+ 99E7
+ 188+ 99E7 C3 D3 60         jp   LoadRoomAndRestart
+ 189+ 99EA                  ENDIF
+ 190+ 99EA
 # file closed: inc/input.asm
- 133  99EF 00 00 00...      ds   $C000 - $
+ 133  99EA 00 00 00...      ds   $C000 - $
  134  C000                  ENT
  135  4000              Bank3_End:
  136  4000
