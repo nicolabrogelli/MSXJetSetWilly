@@ -540,86 +540,99 @@ Phys_ApplyGravity:
     ld   (jump_start_y), a
     ld   (jump_dir), a
     ld   (jump_frame), a
-    jr   .save_pos          ; Esegui controllo transizione di stanza verso l'alto!
+    jp   .save_pos          ; Esegui controllo transizione di stanza verso l'alto!
     
 .no_ramp_landing:
     pop  bc
-    ; Se Willy sta cadendo oltre il bordo inferiore (new_Y >= 113) e c'è una stanza sotto,
-    ; salta il controllo del terreno a riga 15 ed esegui la transizione verso la nuova stanza!
-    ld   a, b              ; B = new_Y
-    cp   113
-    jr   c, .check_floor_collision
-    
-    ld   a, (room_exit_down)   ; A = ID stanza sotto
-    cp   $FF
-    jr   nz, .no_collision_checks
 
 .check_floor_collision:
-    ; --- CONTROLLO COLLISIONE CON IL TERRENO DURANTE LA CADUTA ---
-    ; Controlliamo solo al piede effettivo (Y + 16) per evitare che Willy atterri su blocchi orizzontali di lato
-    ld   a, b
-    add  a, 16
+    ; --- CONTROLLO COLLISIONE CONTINUA (CCD) CON IL TERRENO DURANTE LA CADUTA ---
+    ; Determina l'intervallo di righe attraversate dai piedi tra old_feet e new_feet:
+    ; r_start = (old_feet + 4) / 8
+    ; r_end   = min(new_feet, 127) / 8
+    ld   a, (PlayerPos+1)      ; A = old_Y
+    add  a, 16                 ; A = old_feet
+    add  a, 4                  ; Tolleranza 3px: (old_feet + 4) / 8 seleziona la prima riga valida
+    srl  a
+    srl  a
+    srl  a                     ; A = r_start (0..15)
+    cp   16
+    jr   c, .r_start_ok
+    ld   a, 15
+.r_start_ok:
+    ld   d, a                  ; D = r_start
+
+    ld   a, b                  ; B = new_Y
+    add  a, 16                 ; A = new_feet
     cp   128
-    jr   c, .y_ok_fall
-    ld   a, 127
-.y_ok_fall:
-    ld   b, a              ; B = Nuovo Y + 16 (clampato)
-    
-    ; Controlla se il piede sinistro tocca solido a Y + 16
+    jr   c, .new_feet_ok
+    ld   a, 127                ; Clamp a 127 (riga 15)
+.new_feet_ok:
+    srl  a
+    srl  a
+    srl  a                     ; A = r_end (0..15)
+    ld   e, a                  ; E = r_end
+
+    ; Verifica se r_start <= r_end
+    ld   a, d
+    cp   e
+    jr   z, .check_row_loop
+    jr   c, .check_row_loop
+    jr   .no_collision_checks  ; r_start > r_end: nessun piano valido attraversato
+
+.check_row_loop:
+    ; Calcola coordinata Y della riga D: B = D * 8
+    ld   a, d                  ; A = riga r
+    add  a, a                  ; *2
+    add  a, a                  ; *4
+    add  a, a                  ; *8
+    ld   b, a                  ; B = r * 8
+
+    ; Controlla piede sinistro a (PlayerX, r * 8)
+    push de
+    push bc
     call Phys_CheckSolid
-    jr   c, .check_landing
-    
-    ; Controlla se il piede destro tocca solido a Y + 16
+    pop  bc
+    pop  de
+    jr   c, .do_landing
+
+    ; Controlla piede destro a (PlayerX + 7, r * 8)
     ld   a, c
     add  a, 7
-    ld   c, a              ; C = PlayerX + 7
+    ld   c, a                  ; C = PlayerX + 7
+    push de
+    push bc
     call Phys_CheckSolid
-    jr   c, .check_landing
-    
-    ; Nessun atterraggio
-    jr   .no_collision_checks
+    pop  bc
+    pop  de
+    ld   a, (PlayerPos)        ; Ripristina C = PlayerX originale
+    ld   c, a
+    jr   c, .do_landing
 
-.check_landing:
-    ; Abbiamo toccato una cella solida durante la caduta!
-    ld   a, b
-    srl  a
-    srl  a
-    srl  a                 ; A = r (0..15), riga di layout della tile
-    
-    ld   e, a              ; E = r
-    add  a, a              ; *2
-    add  a, a              ; *4
-    add  a, a              ; *8
-    add  a, 3              ; Tolleranza di 3 pixel sulla superficie superiore della tile
-    ld   d, a              ; D = r * 8 + 3 (limite per l'aggancio della superficie)
-    
-    ; Posizione precedente dei piedi: Vecchio Y + 16
-    ld   a, (PlayerPos+1)  ; A = Vecchio Y
-    add  a, 16             ; A = Vecchio Y + 16
-    
-    cp   d                 ; Confronta Vecchio Y + 16 con (r * 8 + 3)
-    jr   z, .do_landing    ; Se == (entro i primi 3px dalla superficie), atterra
-    jr   c, .do_landing    ; Se < (era sopra la superficie prima di cadere), atterra
-    
-    jr   .no_collision_checks ; Se era nella metà inferiore della tile (proveniva da sotto), NON atterrare! ; Se era sotto la superficie (proveniva da sotto), NON atterrare!
+    ; Prossima riga: se D == E abbiamo controllato fino a r_end, fine
+    ld   a, d
+    cp   e
+    jr   z, .no_collision_checks
+    inc  d
+    jr   .check_row_loop
 
 .do_landing:
-    ; Atterra sulla riga di layout E!
-    ld   a, e
-    add  a, a              ; *2
-    add  a, a              ; *4
-    add  a, a              ; *8
-    sub  16             ; A = PlayerY di atterraggio
-    
-    ld   bc, (PlayerPos)   ; Ripristina C = PlayerX
-    ld   b, a              ; B = Nuovo PlayerY
-    
+    ; Atterra sulla superficie della prima riga solida incontrata (riga D)!
+    ld   a, d                  ; A = r
+    add  a, a                  ; *2
+    add  a, a                  ; *4
+    add  a, a                  ; *8
+    sub  16                    ; A = PlayerY di atterraggio (r * 8 - 16)
+
+    ld   bc, (PlayerPos)       ; Ripristina C = PlayerX
+    ld   b, a                  ; B = Nuovo PlayerY
     ld   (PlayerPos), bc
+
     ld   a, 1
     ld   (on_ground), a
     xor  a
     ld   (velocity_y), a
-    ld   (jump_start_y), a  ; Reset jump Y
+    ld   (jump_start_y), a     ; Reset jump Y
     ld   (jump_dir), a
     ld   (jump_frame), a
     jp   .end
@@ -676,6 +689,9 @@ Phys_ApplyGravity:
     ld   (velocity_y), a
     ld   (jump_start_y), a
     ld   (jump_dir), a
+    ld   (jump_frame), a
+    ld   a, 1
+    ld   (on_ground), a
 
 .save_ok:
     ld   (PlayerPos), bc
