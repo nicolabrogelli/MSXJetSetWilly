@@ -14208,7 +14208,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   84++831B
   85++831B              ;The next two bytes are copied to 32991, but are not used.
   86++831B              TheBathroomReserved:
-  87++831B 04 00 00 00      DEFB 4, 0, 0, 0     ; Enemy colors
+  87++831B 04 07 00 00      DEFB 4, WHITE, 0, 0     ; Enemy colors
   88++831F
   89++831F              ;The next eight bytes are copied to 32993 and define the item graphic.
   90++831F              TheBathroomItem:
@@ -14234,8 +14234,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  105++832C B0 02 08 17      DEFB $B0, UCCELLO, 8, 23, 200
  105++8330 C8
  106++8331              TheBathroomEnemy2:
- 107++8331 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 107++8335 00
+ 107++8331 B0 2B DF 68      DEFB $B0, WC, 223, 104, 223
+ 107++8335 DF
  108++8336              TheBathroomEnemy3:
  109++8336 00 00 00 00      DEFB 0, 0, 0, 0, 0
  109++833A 00
