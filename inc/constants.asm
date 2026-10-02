@@ -124,7 +124,7 @@ SWISSARMKIFE:   EQU 38
 BOTTE:          EQU 39
 ONDA:           EQU 40
 PALAZZO:        EQU 41
-;VATER:			EQU 42  
-;WC:				EQU 43  
-;PACMAN:			EQU 44  
-;BERSAGLIO:		EQU 45  
+VATER:          EQU 42  
+WC:             EQU 43  
+PACMAN:         EQU 44  
+BERSAGLIO:      EQU 45  

@@ -511,10 +511,10 @@ EnemySpriteTable:
     dw BotteSprite, BotteSprite                     ; 39 BOTTE
     dw OndaSprite, OndaSprite                       ; 40 ONDA
     dw PalazzoSprite, PalazzoSprite                 ; 41 PALAZZO
-    ;dw VaterSprite, VaterSprite                     ; 42 VATER
-    ;dw WCSprite, WCSprite                           ; 43 WC
-    ;dw PacManSprite, PacManSprite                   ; 44 PACMAN
-    ;dw BersaglioSprite, BersaglioSprite             ; 45 BERSAGLIO 
+    dw VaterSpriteLeft, VaterSpriteRight            ; 42 VATER
+    dw WCSprite, WCSprite                           ; 43 WC
+    dw PacManSpriteLeft, PacManSpriteRight          ; 44 PACMAN
+    dw BersaglioSpriteLeft, BersaglioSpriteRight    ; 45 BERSAGLIO 
 
 Enemy_DrawSingleSlot:
     push bc
@@ -524,7 +524,7 @@ Enemy_DrawSingleSlot:
     ; Determina quale sprite usare basato sul tipo (Offset 1, Bit 5-0)
     ld   a, (ix+1)
     and  $3F
-    cp   42
+    cp   46
     jr   c, .type_ok
     xor  a
 .type_ok:
