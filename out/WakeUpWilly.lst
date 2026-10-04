@@ -73,10 +73,10 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   46+ 4010              ENABLE_FAST_CLOCK_TEST EQU 0
   47+ 4010                  ENDIF
   48+ 4010
-  49+ 4010                  IF ENABLE_FAST_CLOCK_TEST != 1
-  50+ 4010              CLOCK_TICKS_PER_MINUTE EQU 10    ; Test rapido: 1 secondo reale = 1 minuto di gioco
+  49+ 4010                  IF ENABLE_FAST_CLOCK_TEST != 0
+  50+ 4010 ~            CLOCK_TICKS_PER_MINUTE EQU 10    ; Test rapido: 1 secondo reale = 1 minuto di gioco
   51+ 4010                  ELSE
-  52+ 4010 ~            CLOCK_TICKS_PER_MINUTE EQU 2000  ; Normale: 40 secondi reali = 1 minuto di gioco (a 50Hz)
+  52+ 4010              CLOCK_TICKS_PER_MINUTE EQU 2000  ; Normale: 40 secondi reali = 1 minuto di gioco (a 50Hz)
   53+ 4010                  ENDIF
   54+ 4010
   55+ 4010                  IFNDEF ENABLE_MASTER_BEDROOM_VECCHIA
@@ -3565,14 +3565,14 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  329+ 4D61 ED 5B 47 C0      ld   de, (time_last_counter)
  330+ 4D65 B7               or   a
  331+ 4D66 ED 52            sbc  hl, de
- 332+ 4D68 11 0A 00         ld   de, CLOCK_TICKS_PER_MINUTE
+ 332+ 4D68 11 D0 07         ld   de, CLOCK_TICKS_PER_MINUTE
  333+ 4D6B B7               or   a
  334+ 4D6C ED 52            sbc  hl, de
  335+ 4D6E D8               ret  c                         ; Non ancora trascorso un minuto
  336+ 4D6F
  337+ 4D6F                  ; Aggiorna contatore
  338+ 4D6F 2A 47 C0         ld   hl, (time_last_counter)
- 339+ 4D72 11 0A 00         ld   de, CLOCK_TICKS_PER_MINUTE
+ 339+ 4D72 11 D0 07         ld   de, CLOCK_TICKS_PER_MINUTE
  340+ 4D75 19               add  hl, de
  341+ 4D76 22 47 C0         ld   (time_last_counter), hl
  342+ 4D79
