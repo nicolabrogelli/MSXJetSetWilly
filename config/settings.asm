@@ -46,8 +46,8 @@ ENABLE_GAME_OVER_RESTART EQU 1
 ENABLE_FAST_CLOCK_TEST EQU 0
     ENDIF
 
-    IF ENABLE_FAST_CLOCK_TEST != 0
-CLOCK_TICKS_PER_MINUTE EQU 50    ; Test rapido: 1 secondo reale = 1 minuto di gioco
+    IF ENABLE_FAST_CLOCK_TEST != 1
+CLOCK_TICKS_PER_MINUTE EQU 10    ; Test rapido: 1 secondo reale = 1 minuto di gioco
     ELSE
 CLOCK_TICKS_PER_MINUTE EQU 2000  ; Normale: 40 secondi reali = 1 minuto di gioco (a 50Hz)
     ENDIF

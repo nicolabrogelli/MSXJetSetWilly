@@ -366,9 +366,12 @@ Time_UpdateClock:
 
 .hours_ok:
     ld   (time_hours), a
+    jr   .update_display
 
 .minutes_ok:
     ld   (time_minutes), a
+
+.update_display:
     call Gfx_UpdateTimeDisplay
 
     ; Controlla se obiettivo completato
