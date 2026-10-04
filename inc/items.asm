@@ -112,10 +112,10 @@ ItemsTable:
     ITEM RoomsListTable.DrJonesWillNeverBelieveThisLayout, 19, 7, MAGENTA, 0
 
     ; Stanza 43 (Conservatory Roof)
-    ITEM RoomsListTable.ConservatoryRoofLayout, 22, 8, YELLOW, 0
-    ITEM RoomsListTable.ConservatoryRoofLayout, 25, 8, GREEN, 0
-    ITEM RoomsListTable.ConservatoryRoofLayout, 28, 8, CYAN, 0
-    ITEM RoomsListTable.ConservatoryRoofLayout, 31, 8, MAGENTA, 0
+    ITEM RoomsListTable.ConservatoryRoofLayout, 21, 8, YELLOW, 0
+    ITEM RoomsListTable.ConservatoryRoofLayout, 24, 8, GREEN, 0
+    ITEM RoomsListTable.ConservatoryRoofLayout, 27, 8, CYAN, 0
+    ITEM RoomsListTable.ConservatoryRoofLayout, 30, 8, MAGENTA, 0
 
     ; Stanza 44 (On top of the house)
     ITEM RoomsListTable.OnTopOfTheHouseLayout, 18, 4, RED, 0    

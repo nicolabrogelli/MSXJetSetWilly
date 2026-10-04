@@ -2623,14 +2623,14 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  112+ 495E 27 13 07 03 >        db (RoomsListTable.DrJonesWillNeverBelieveThisLayout - RoomsListTable) / 2, 19, 7, MAGENTA
  113+ 4962
  114+ 4962                  ; Stanza 43 (Conservatory Roof)
- 115+ 4962                  ITEM RoomsListTable.ConservatoryRoofLayout, 22, 8, YELLOW, 0
- 115+ 4962 2A 16 08 06 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 22, 8, YELLOW
- 116+ 4966                  ITEM RoomsListTable.ConservatoryRoofLayout, 25, 8, GREEN, 0
- 116+ 4966 2A 19 08 04 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 25, 8, GREEN
- 117+ 496A                  ITEM RoomsListTable.ConservatoryRoofLayout, 28, 8, CYAN, 0
- 117+ 496A 2A 1C 08 05 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 28, 8, CYAN
- 118+ 496E                  ITEM RoomsListTable.ConservatoryRoofLayout, 31, 8, MAGENTA, 0
- 118+ 496E 2A 1F 08 03 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 31, 8, MAGENTA
+ 115+ 4962                  ITEM RoomsListTable.ConservatoryRoofLayout, 21, 8, YELLOW, 0
+ 115+ 4962 2A 15 08 06 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 21, 8, YELLOW
+ 116+ 4966                  ITEM RoomsListTable.ConservatoryRoofLayout, 24, 8, GREEN, 0
+ 116+ 4966 2A 18 08 04 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 24, 8, GREEN
+ 117+ 496A                  ITEM RoomsListTable.ConservatoryRoofLayout, 27, 8, CYAN, 0
+ 117+ 496A 2A 1B 08 05 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 27, 8, CYAN
+ 118+ 496E                  ITEM RoomsListTable.ConservatoryRoofLayout, 30, 8, MAGENTA, 0
+ 118+ 496E 2A 1E 08 03 >        db (RoomsListTable.ConservatoryRoofLayout - RoomsListTable) / 2, 30, 8, MAGENTA
  119+ 4972
  120+ 4972                  ; Stanza 44 (On top of the house)
  121+ 4972                  ITEM RoomsListTable.OnTopOfTheHouseLayout, 18, 4, RED, 0
@@ -15953,8 +15953,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   57++8D9C 00 00 00 00
   58++8DA0 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00101010, %10101010, %10101010 ; Riga 7
   58++8DA4 00 2A AA AA
-  59++8DA8 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00110000, %11000011, %00001100 ; Riga 8
-  59++8DAC 00 30 C3 0C
+  59++8DA8 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000011, %00001100, %00110000 ; Riga 8
+  59++8DAC 00 03 0C 30
   60++8DB0 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 9
   60++8DB4 00 00 00 00
   61++8DB8 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 10
