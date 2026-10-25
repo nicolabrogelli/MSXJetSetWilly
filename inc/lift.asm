@@ -292,43 +292,42 @@ Lift_CheckCrushWilly:
 Lift_CheckSideCollision:
     ld   a, (lift_active)
     or   a
-    ret  z                     ; Carry clear
+    ret  z                     ; Carry CLEAR
 
     ld   a, (willy_on_lift)
     or   a
-    ret  nz                    ; Se e' sopra, non collide con i lati! Carry clear
+    ret  nz                    ; Se e' sopra, non collide con i lati! Carry CLEAR
 
     ; 1. Verifica sovrapposizione verticale:
-    ; B + 15 >= lift_y  E  B <= lift_y + 7
-    ld   a, (lift_y)
-    ld   d, a                  ; D = lift_y
+    ; Willy occupa Y da B a B + 15
+    ; L'ascensore occupa Y da lift_y a lift_y + 7
     ld   a, b
     add  a, 15
-    cp   d
-    ret  c                     ; B + 15 < lift_y -> completamente sopra, no collisione
+    ld   hl, lift_y
+    cp   (hl)
+    jr   c, .no_side_hit       ; B + 15 < lift_y -> Willy e' completamente sopra
 
-    ld   a, d
-    add  a, 7
+    ld   a, (hl)               ; A = lift_y
+    add  a, 7                  ; A = lift_y + 7
     cp   b
-    ret  c                     ; lift_y + 7 < B -> completamente sotto, no collisione
+    jr   c, .no_side_hit       ; lift_y + 7 < B -> Willy e' completamente sotto
 
     ; 2. Verifica sovrapposizione orizzontale:
-    ; lift_x <= C  E  C < lift_x + 24
-    ld   a, (lift_x)
-    cp   c
-    jr   z, .hit_side
-    jr   nc, .no_side_hit       ; lift_x > C -> fuori a sinistra
-    add  a, LIFT_WIDTH_PIXELS  ; lift_x + 24
-    cp   c
-    jr   c, .no_side_hit       ; C > lift_x + 24 -> fuori a destra
-    jr   z, .no_side_hit       ; C == lift_x + 24 -> fuori a destra
+    ; C deve trovarsi all'interno dell'intervallo [lift_x, lift_x + 23]
+    ld   a, c
+    ld   hl, lift_x
+    sub  (hl)                  ; A = C - lift_x
+    jr   c, .no_side_hit       ; C < lift_x -> a sinistra dell'ascensore
+    cp   LIFT_WIDTH_PIXELS     ; 24
+    jr   nc, .no_side_hit      ; C >= lift_x + 24 -> a destra dell'ascensore
 
-.hit_side:
+    ; Se siamo qui, c'e' sovrapposizione verticale E orizzontale:
+    ; Willy tocca il lato dell'ascensore!
     scf
     ret
 
 .no_side_hit:
-    or   a
+    or   a                     ; Carry CLEAR = nessuna collisione
     ret
 
 ;---------------------------------------------------------------------------
@@ -372,11 +371,11 @@ Lift_CheckHorizontalOverlap:
 Phys_CheckLiftLanding:
     ld   a, (lift_active)
     or   a
-    ret  z
+    ret  z                     ; Carry CLEAR
 
     ; 1. Sovrapposizione orizzontale
     call Lift_CheckHorizontalOverlap
-    ret  nc
+    ret  nc                    ; Carry CLEAR
 
     ; 2. Crossing verticale:
     ; Superficie ascensore: lift_y
@@ -387,7 +386,7 @@ Phys_CheckLiftLanding:
     ld   a, b
     add  a, 16                 ; A = new_feet
     cp   d
-    ret  c                     ; new_feet < lift_y -> ancora sopra, non tocca
+    jr   c, .no_landing        ; new_feet < lift_y -> ancora sopra, non tocca
 
     ; old_feet deve essere <= lift_y + 6 (tolleranza salita ascensore)
     ld   a, (PlayerPosOld+1)
@@ -396,14 +395,18 @@ Phys_CheckLiftLanding:
     ld   a, d
     add  a, 6
     cp   e
-    ret  c                     ; old_feet > lift_y + 6 -> era gia' sotto la superficie, non atterra!
+    jr   c, .no_landing        ; old_feet > lift_y + 6 -> era gia' sotto la superficie, non atterra!
 
     ; Willy e' atterrato! Aggancia a lift_y - 16
     ld   a, d
     sub  16
     ld   b, a
     ld   (PlayerPos+1), a
-    scf
+    scf                        ; Carry SET = atterrato!
+    ret
+
+.no_landing:
+    or   a                     ; Carry CLEAR = non atterrato
     ret
 
 ;---------------------------------------------------------------------------
@@ -415,15 +418,15 @@ Phys_CheckLiftLanding:
 Phys_CheckLiftWalkOn:
     ld   a, (lift_active)
     or   a
-    ret  z
+    ret  z                     ; Carry CLEAR
 
     ld   a, (willy_on_lift)
     or   a
-    ret  nz                    ; Gia' sopra
+    ret  nz                    ; Gia' sopra, Carry CLEAR
 
     ; Controlla sovrapposizione orizzontale
     call Lift_CheckHorizontalOverlap
-    ret  nc
+    ret  nc                    ; Fuori orizzontalmente, Carry CLEAR
 
     ; Controlla vicinanza verticale: | (PlayerY + 16) - lift_y | <= 4
     ld   a, b
@@ -435,7 +438,7 @@ Phys_CheckLiftWalkOn:
     neg
 .delta_pos:
     cp   5                     ; Tolleranza 4 pixel
-    ret  nc
+    jr   nc, .no_walk_on       ; Fuori tolleranza
 
     ; Aggancia Willy al lift!
     ld   a, 1
@@ -444,7 +447,11 @@ Phys_CheckLiftWalkOn:
     sub  16
     ld   b, a
     ld   (PlayerPos+1), a
-    scf
+    scf                        ; Carry SET = agganciato!
+    ret
+
+.no_walk_on:
+    or   a                     ; Carry CLEAR = non agganciato
     ret
 
 ;---------------------------------------------------------------------------
@@ -885,15 +892,15 @@ Lift_GetCellBgInfo:
 Phys_CheckLiftCeilingCollision:
     ld   a, (lift_active)
     or   a
-    ret  z
+    ret  z                     ; Carry CLEAR
 
     ld   a, (willy_on_lift)
     or   a
-    ret  nz                    ; Se e' sopra, non puo' sbattere la testa sotto!
+    ret  nz                    ; Se e' sopra, non puo' sbattere la testa sotto! Carry CLEAR
 
     ; 1. Sovrapposizione orizzontale
     call Lift_CheckHorizontalOverlap
-    ret  nc
+    ret  nc                    ; Carry CLEAR
 
     ; 2. Fondo ascensore = lift_y + 8
     ; old_head = PlayerPosOld.Y
@@ -906,14 +913,18 @@ Phys_CheckLiftCeilingCollision:
     ld   a, (PlayerPosOld+1)
     add  a, 2
     cp   d
-    ret  c                     ; old_head + 2 < lift_bottom -> era gia' sopra il fondo!
+    jr   c, .no_ceiling_hit    ; old_head + 2 < lift_bottom -> era gia' sopra il fondo!
 
     ; new_head deve aver raggiunto o superato il fondo (new_head <= lift_bottom)
     ld   a, d
     cp   b
-    ret  c                     ; lift_bottom < new_head -> non ha ancora toccato il fondo
+    jr   c, .no_ceiling_hit    ; lift_bottom < new_head -> non ha ancora toccato il fondo
 
     ; Ha colpito il fondo dell'ascensore!
     ld   b, d                  ; B = lift_bottom (clampata)
     scf
+    ret
+
+.no_ceiling_hit:
+    or   a                     ; Carry CLEAR = nessun urto
     ret
