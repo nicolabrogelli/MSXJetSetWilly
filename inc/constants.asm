@@ -80,6 +80,12 @@ OFFSET_ITEM_GRAPHIC:        EQU 227
 OFFSET_PHYSICS_SETTINGS:    EQU 239
 OFFSET_POS_WILLY:           EQU 280
 OFFSET_COLORS_5_8:          EQU 282
+OFFSET_LIFT_DATA:           EQU 286
+
+; --- Parametri Ascensore Mobile ---
+LIFT_WIDTH_TILES:           EQU 3
+LIFT_WIDTH_PIXELS:          EQU 24
+LIFT_SPEED:                 EQU 2
 
 ; ID Guardiani / Nemici
 LAMETTA:        EQU 0

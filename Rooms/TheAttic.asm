@@ -128,3 +128,7 @@ TheAtticPosWilly:
     
 TheAtticEnemyColors5_8:
     DEFB RED, CYAN, NONE, NONE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+TheAtticLift:
+    DEFB 0, 0, 0, 0

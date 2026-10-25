@@ -128,3 +128,7 @@ InsideTheMegaTrunkPosWilly:
 
 InsideTheMegaTrunkEnemyColors5_8:
     DEFB CYAN, GREEN, YELLOW, NONE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+InsideTheMegaTrunkLift:
+    DEFB 0, 0, 0, 0

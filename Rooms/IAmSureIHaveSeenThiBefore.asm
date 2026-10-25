@@ -118,3 +118,7 @@ IAmSureIHaveSeenThiBeforePosWilly:
     db 230, 56                     ; Posizione di Willy
 IAmSureIHaveSeenThiBeforeEnemyColors5_8:
     DEFB (BLUE * 8) + CYAN, NONE, NONE, NONE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+IAmSureIHaveSeenThiBeforeLift:
+    DEFB 0, 0, 0, 0

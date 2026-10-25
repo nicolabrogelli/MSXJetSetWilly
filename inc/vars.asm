@@ -121,7 +121,17 @@ room_exit_up:           EQU room_exit_right + 1        ; 1 byte: ID stanza sopra
 room_exit_down:         EQU room_exit_up + 1           ; 1 byte: ID stanza sotto
 room_name:              EQU room_exit_down + 1         ; 32 byte: nome della stanza (caratteri ASCII)
 
-__RAM_VARS_END:         EQU room_name + 32
+; --- Gestione Ascensore Mobile (Piattaforma) ---
+lift_active:            EQU room_name + 32  ; 1 byte: 0 = no lift, 1 = scende, 2 = sale
+lift_x:                 EQU lift_active + 1 ; 1 byte: coordinata X pixel (0..255)
+lift_y:                 EQU lift_x + 1      ; 1 byte: coordinata Y pixel corrente (0..127)
+lift_old_y:             EQU lift_y + 1      ; 1 byte: coordinata Y frame precedente ($FF = non ancora disegnato)
+lift_min_y:             EQU lift_old_y + 1  ; 1 byte: limite superiore (top)
+lift_max_y:             EQU lift_min_y + 1  ; 1 byte: limite inferiore (bottom)
+lift_dir:               EQU lift_max_y + 1  ; 1 byte: direzione corrente (1 = scende, 2 = sale)
+willy_on_lift:          EQU lift_dir + 1    ; 1 byte: 1 se Willy e' a bordo della piattaforma
+
+__RAM_VARS_END:         EQU willy_on_lift + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 

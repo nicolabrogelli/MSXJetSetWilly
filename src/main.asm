@@ -36,6 +36,7 @@ Bank0_Start:
     include "physics.asm"
     include "player.asm"
     include "enemy.asm"
+    include "lift.asm"
     include "game.asm"
 
 Begin:

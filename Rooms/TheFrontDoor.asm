@@ -127,3 +127,7 @@ TheFrontDoorPosWilly:
     db 50, 24                     ; Posizione di Willy
 TheFrontDoorEnemyColors5_8:
     DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+TheFrontDoorLift:
+    DEFB 0, 0, 0, 0

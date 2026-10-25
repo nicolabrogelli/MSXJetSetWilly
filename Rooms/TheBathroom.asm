@@ -122,3 +122,8 @@ TheBathroomPosWilly:
     db 200, 104                     ; Posizione di Willy
 TheBathroomEnemyColors5_8:
     DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+TheBathroomLift:
+    DEFB 1, 14, 5, 72
+

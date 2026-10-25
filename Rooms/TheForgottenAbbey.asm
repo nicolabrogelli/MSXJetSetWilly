@@ -118,3 +118,7 @@ TheForgottenAbbeyPosWilly:
     db 200, 104                     ; Posizione di Willy
 TheForgottenAbbeyEnemyColors5_8:
     DEFB YELLOW, BLUE, GREEN, RED     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+TheForgottenAbbeyLift:
+    DEFB 0, 0, 0, 0

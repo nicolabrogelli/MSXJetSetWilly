@@ -94,6 +94,7 @@ Phys_ApplyGravity:
     ld   (Audio_jump_sound_note), a
     ld   (Audio_jump_sound_timer), a
     ld   (coyote_timer), a
+    ld   (willy_on_lift), a
 
     ; Salva se il salto proviene da terra (on_ground != 0) o da coyote time (on_ground == 0)
     ld   a, (on_ground)
@@ -124,6 +125,59 @@ Phys_ApplyGravity:
     jp   .in_air
 
 .no_early_jump:
+    ; --- CONTROLLO ASCENSORE PER IL MOVIMENTO ---
+    ld   a, (willy_on_lift)
+    or   a
+    jr   z, .not_on_lift_movement
+
+    ; Willy e' a bordo dell'ascensore!
+    ; Gestisci il salto mentre siamo sull'ascensore
+    ld   a, (jump_pressed)
+    or   a
+    jr   z, .lift_stay_on
+
+    ; Willy salta dall'ascensore!
+    xor  a
+    ld   (Audio_jump_sound_note), a
+    ld   (Audio_jump_sound_timer), a
+    ld   (willy_on_lift), a
+    ld   (on_ground), a
+    ld   (jump_pressed), a
+    ld   (jump_frame), a
+    ld   a, (room_jump_strength)
+    ld   (velocity_y), a
+    ld   a, b                    ; B = PlayerY
+    ld   (jump_start_y), a
+    ld   a, (current_input_dir)
+    ld   (jump_dir), a
+    jp   .in_air
+
+.lift_stay_on:
+    ; Non sta saltando: allinea Willy alla quota del lift
+    ld   bc, (PlayerPos)
+    call Lift_CheckHorizontalOverlap
+    jr   nc, .lift_walked_off
+    jp   .end
+
+.lift_walked_off:
+    xor  a
+    ld   (willy_on_lift), a
+    ld   (on_ground), a
+    ld   (velocity_y), a
+    ld   a, COYOTE_TIME_FRAMES
+    ld   (coyote_timer), a
+    ld   a, (PlayerPos+1)
+    ld   (jump_start_y), a
+    jp   .in_air
+
+.not_on_lift_movement:
+    ld   a, (on_ground)
+    or   a
+    jr   z, .skip_walk_on_lift
+    call Phys_CheckLiftWalkOn
+    jr   c, .lift_stay_on
+.skip_walk_on_lift:
+
     ; --- CONTROLLO RAMPA PER IL MOVIMENTO ---
     ld   a, (on_ground)
     or   a
@@ -162,6 +216,7 @@ Phys_ApplyGravity:
     xor  a
     ld   (Audio_jump_sound_note), a
     ld   (Audio_jump_sound_timer), a
+    ld   (willy_on_lift), a
     
     ld   a, (room_jump_strength)
     ld   (velocity_y), a
@@ -334,6 +389,7 @@ Phys_ApplyGravity:
     xor  a
     ld   (Audio_jump_sound_note), a
     ld   (Audio_jump_sound_timer), a
+    ld   (willy_on_lift), a
     
     ld   a, (room_jump_strength)
     ld   (velocity_y), a
@@ -463,9 +519,21 @@ Phys_ApplyGravity:
     ld   c, a              ; C = PlayerX + 7
     call CheckWallCell
     jr   c, .ceiling_collision
+
+    ; Controlla se la testa colpisce il fondo dell'ascensore da sotto
+    pop  bc
+    push bc
+    call Phys_CheckLiftCeilingCollision
+    jr   c, .lift_ceiling_hit
     
     pop  bc
     jp   .no_collision_checks
+
+.lift_ceiling_hit:
+    pop  af
+    xor  a
+    ld   (velocity_y), a
+    jp   .save_pos
     
 .ceiling_collision:
     pop  bc                 ; Ripristina bc originale (C = PlayerX, B = new PlayerY)
@@ -560,6 +628,23 @@ Phys_ApplyGravity:
     
 .no_ramp_landing:
     pop  bc
+
+    ; --- CONTROLLO ATTERRAGGIO SU ASCENSORE ---
+    call Phys_CheckLiftLanding
+    jr   c, .landed_on_lift
+
+    jp   .check_floor_collision
+
+.landed_on_lift:
+    ld   a, 1
+    ld   (on_ground), a
+    ld   (willy_on_lift), a
+    xor  a
+    ld   (velocity_y), a
+    ld   (jump_start_y), a
+    ld   (jump_dir), a
+    ld   (jump_frame), a
+    jp   .end
 
 .check_floor_collision:
     ; --- CONTROLLO COLLISIONE CONTINUA (CCD) CON IL TERRENO DURANTE LA CADUTA ---
@@ -1239,9 +1324,14 @@ CheckWillyWallCollision:
     add  a, 15
     ld   b, a
     call CheckWallCell
+    jr   c, .wall_hit
+    pop  de
+    pop  bc
+    jp   Lift_CheckSideCollision
 .wall_hit:
     pop  de
     pop  bc
+    scf
     ret
 
 

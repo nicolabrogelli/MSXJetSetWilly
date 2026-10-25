@@ -416,6 +416,7 @@ LoadRoomAndRestart:
     call VDP_DrawRoom
     call VDP_DrawConveyorsAndRamps
     call VDP_PrintRoomName
+    call Lift_InitRoom
 
     ; Oggetti e nemici
     call Items_DrawRoom
@@ -450,6 +451,7 @@ LoadRoomAndRestart:
     call Gfx_PrintWillyLives
 
     ; Disegna Willy e inizializza stato rendering
+    call Lift_Render
     call Gfx_PrintPlayer
     ld   bc, (PlayerPos)
     ld   (player_drawn_pos), bc
@@ -493,6 +495,10 @@ MainGameLoop:
     ld   (willy_safety_timer), a
 .no_safety_dec:
 
+    ; 0. Ascensore mobile
+    call Lift_Update
+    call Lift_Render
+
     ; 1. Rendering nemici
     call Enemy_RenderRoom
 
@@ -523,8 +529,10 @@ MainGameLoop:
     ; 7. Input controlli
     call Input_CheckCtrl           ; Ritorna D: bit 0 = Sinistra, bit 1 = Destra
     call MovePlayer
+    call Lift_UpdateWillyPosition
     call Phys_ApplyGravity
     call Phys_ApplyConveyor
+    call Lift_CheckCrushWilly
     call Enemy_Update
     call Items_CheckCollision
 
@@ -819,6 +827,7 @@ ContinueGameAfterGameOver:
     ld   (jump_start_y), a
     ld   (ramp_entry_guard), a
     ld   (willy_on_ramp), a
+    ld   (willy_on_lift), a
     ld   (w_warp_state), a
     ld   (current_input_dir), a
     ld   a, 1

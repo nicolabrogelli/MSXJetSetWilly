@@ -130,3 +130,7 @@ UnderTheDrivePosWilly:
     db 200, 96                     ; Posizione sicura di Willy sul pavimento
 UnderTheDriveEnemyColors5_8:
     DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+UnderTheDriveLift:
+    DEFB 0, 0, 0, 0

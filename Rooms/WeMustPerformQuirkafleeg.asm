@@ -117,3 +117,7 @@ WeMustPerformQuirkafleegPosWilly:
     db 230, 56                     ; Posizione di Willy
 WeMustPerformQuirkafleegEnemyColors5_8:
     DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+WeMustPerformQuirkafleegLift:
+    DEFB 0, 0, 0, 0

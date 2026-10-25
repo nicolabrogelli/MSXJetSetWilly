@@ -146,3 +146,7 @@ ConservatoryRoofPosWilly:
     
 ConservatoryRoofEnemyColors5_8:
     DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+ConservatoryRoofLift:
+    DEFB 0, 0, 0, 0

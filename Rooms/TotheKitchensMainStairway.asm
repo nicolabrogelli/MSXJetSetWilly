@@ -128,3 +128,7 @@ TotheKitchensMainStairwayPosWilly:
     
 TotheKitchensMainStairwayEnemyColors5_8:
     DEFB (BLUE * 8) + GREEN, (BLUE * 8) + YELLOW, (BLUE * 8) + MAGENTA, (BLUE * 8) + WHITE     ; Colori per nemici 5-8
+
+; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+TotheKitchensMainStairwayLift:
+    DEFB 0, 0, 0, 0
