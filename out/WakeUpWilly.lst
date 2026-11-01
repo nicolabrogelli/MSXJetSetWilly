@@ -15464,7 +15464,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  125++8362
  126++8362              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
  127++8362              TheBathroomLift:
- 128++8362 01 0E 05 48      DEFB 1, 14, 5, 72
+ 128++8362 00 00 00 00      DEFB 0, 0, 0, 0; 1, 14, 5, 72
  129++8366
 # file closed: rooms/TheBathroom.asm
    9+ 8366                  include "../rooms/TopLanding.asm"                  ; ID 33
