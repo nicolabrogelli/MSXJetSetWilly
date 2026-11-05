@@ -487,6 +487,24 @@ Lift_Render:
     ret
 
 ;---------------------------------------------------------------------------
+; Lift_Redraw
+; Ridisegna l'ascensore alla posizione corrente (senza cancellare).
+; Chiamata dopo il rendering di nemici e Willy: le loro routine di
+; cancellazione ripristinano lo sfondo della stanza (che non conosce il lift)
+; e possono cancellare alcune linee della piattaforma.
+;---------------------------------------------------------------------------
+Lift_Redraw:
+    ld   a, (lift_active)
+    or   a
+    ret  z
+    push bc
+    ld   a, (lift_y)
+    ld   b, a
+    call Lift_Draw
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
 ; Lift_Draw
 ; Disegna la piattaforma larga 3 tile (24 pixel) x 8 scanline a coordinata Y in B.
 ; Usa il tile Wall della stanza:

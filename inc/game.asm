@@ -495,8 +495,9 @@ MainGameLoop:
     ld   (willy_safety_timer), a
 .no_safety_dec:
 
-    ; 0. Ascensore mobile
-    call Lift_Update
+    ; 0. Ascensore mobile: disegna la posizione calcolata nel frame logico
+    ;    precedente (Lift_Update viene eseguito insieme alla logica di Willy,
+    ;    cosi' lift_y e PlayerPos a video sono sempre coerenti)
     call Lift_Render
 
     ; 1. Rendering nemici
@@ -504,6 +505,10 @@ MainGameLoop:
 
     ; 2. Rendering giocatore
     call Gfx_UpdatePlayer
+
+    ; 2b. Ridisegna l'ascensore: la cancellazione software di Willy/nemici
+    ;     ripristina lo sfondo della stanza e puo' bucare le linee del lift
+    call Lift_Redraw
 
     ; 3. Aggiorna orologio
     call Time_UpdateClock
@@ -528,6 +533,7 @@ MainGameLoop:
 
     ; 7. Input controlli
     call Input_CheckCtrl           ; Ritorna D: bit 0 = Sinistra, bit 1 = Destra
+    call Lift_Update               ; Muovi il lift PRIMA della fisica di Willy
     call MovePlayer
     call Lift_UpdateWillyPosition
     call Phys_ApplyGravity
