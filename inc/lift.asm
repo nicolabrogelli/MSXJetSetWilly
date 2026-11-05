@@ -123,6 +123,7 @@ Lift_InitRoom:
     ld   (lift_old_y), a
 
 .init_done:
+    call HLift_InitRoom        ; Ascensore orizzontale (offset 290)
     pop  bc
     pop  de
     pop  hl
@@ -134,6 +135,7 @@ Lift_InitRoom:
 ; Chiamata ogni frame nel MainGameLoop.
 ;---------------------------------------------------------------------------
 Lift_Update:
+    call HLift_Update          ; Ascensore orizzontale
     ld   a, (lift_active)
     or   a
     ret  z
@@ -177,281 +179,388 @@ Lift_Update:
     ld   (lift_y), a
     ret
 
+;===========================================================================
+; FISICA ASCENSORI (verticale + orizzontale)
+; willy_on_lift: 0 = a terra/in aria, LIFT_ID_V = ascensore verticale,
+;                LIFT_ID_H = ascensore orizzontale
+; Le routine Lift_Probe* sono generiche: ricevono la piattaforma in
+; E = X pixel (bordo sinistro), D = Y pixel (superficie superiore).
+;===========================================================================
+
 ;---------------------------------------------------------------------------
-; Lift_UpdateWillyPosition
-; Se Willy si trova a bordo dell'ascensore, ne segue la quota Y (lift_y - 16).
-; Controlla se Willy ha camminato fuori dal bordo o se urta il soffitto/rampa.
+; Lift_CheckOverlapE
+; Sovrapposizione orizzontale tra Willy (8 px) e una piattaforma (24 px):
+; liftX <= PlayerX + 7  E  PlayerX < liftX + 24
+; (calcolata come differenza, senza overflow per liftX fino a 232)
+; Input: C = PlayerX, E = X piattaforma
+; Output: Carry SET se sovrapposti. Distrugge solo A.
 ;---------------------------------------------------------------------------
-Lift_UpdateWillyPosition:
-    ld   a, (lift_active)
-    or   a
-    ret  z
-
-    ld   a, (willy_on_lift)
-    or   a
-    ret  z
-
-    ; 1. Verifica se Willy e' ancora orizzontalmente sulla piattaforma
-    ld   bc, (PlayerPos)       ; C = PlayerX, B = PlayerY
-    call Lift_CheckHorizontalOverlap
-    jr   nc, .willy_fell_off   ; Se non sovrapposto, e' caduto dal bordo!
-
-    ; 2. Allinea Willy alla quota dell'ascensore: PlayerY = lift_y - 16
-    ld   a, (lift_y)
-    sub  16
-    ld   b, a
-    ld   (PlayerPos+1), a      ; Aggiorna PlayerY
-    ld   a, 1
-    ld   (on_ground), a
-    xor  a
-    ld   (velocity_y), a
-
-    ; 3. Se l'ascensore sta salendo, controlla se la testa di Willy tocca ostacoli solidi (soffitto, rampe)
-    ld   a, (lift_dir)
-    cp   2
-    ret  nz                    ; Se scende, non puo' sbattere la testa sul soffitto
-
-    ; Controlla collisione testa con ostacoli solidi (Floor, Wall, Ramp)
-    ; Angolo testa sinistro: (PlayerX, PlayerY)
-    ld   bc, (PlayerPos)
-    call Phys_CheckSolid
-    jr   c, .crushed_ceiling
-
-    ; Angolo testa destro: (PlayerX + 7, PlayerY)
-    ld   bc, (PlayerPos)
+Lift_CheckOverlapE:
     ld   a, c
-    add  a, 7
-    ld   c, a
-    call Phys_CheckSolid
-    ret  nc
-
-.crushed_ceiling:
-    ; Willy e' stato schiacciato contro il soffitto o una rampa!
-    jp   WillyDies
-
-.willy_fell_off:
-    xor  a
-    ld   (willy_on_lift), a
-    ld   (on_ground), a
-    ld   (velocity_y), a
-    ld   a, COYOTE_TIME_FRAMES
-    ld   (coyote_timer), a
+    sub  e                     ; A = PlayerX - liftX
+    jr   c, .left_side
+    cp   LIFT_WIDTH_PIXELS     ; Carry SET se PlayerX - liftX < 24
     ret
-
-;---------------------------------------------------------------------------
-; Lift_CheckCrushWilly
-; Se l'ascensore sta scendendo e Willy si trova sotto a terra,
-; verifica se viene schiacciato.
-;---------------------------------------------------------------------------
-Lift_CheckCrushWilly:
-    ld   a, (lift_active)
-    or   a
-    ret  z
-
-    ld   a, (willy_on_lift)
-    or   a
-    ret  nz                    ; Se e' sopra, non e' sotto!
-
-    ld   a, (on_ground)
-    or   a
-    ret  z                    ; Se e' a mezz'aria, non viene schiacciato contro il pavimento
-
-    ld   a, (lift_dir)
-    cp   1
-    ret  nz                    ; Solo se scende
-
-    ; Controlla se Willy e' orizzontalmente sotto l'ascensore
-    ld   bc, (PlayerPos)
-    call Lift_CheckHorizontalOverlap
-    ret  nc
-
-    ; Fondo dell'ascensore = lift_y + 8
-    ; Testa di Willy = PlayerY (in B)
-    ld   a, (lift_y)
-    add  a, 8
-    cp   b
-    ret  c                     ; lift_bottom < PlayerY -> ascensore ancora sopra Willy
-
-    ; lift_bottom >= PlayerY: controlla se lift_y < PlayerY + 8 (intersezione)
-    ld   a, b
-    add  a, 8
-    ld   hl, lift_y
-    cp   (hl)
-    ret  c                     ; lift_y > PlayerY + 8 -> ascensore gia' oltre
-
-    ; Willy e' schiacciato sotto l'ascensore!
-    jp   WillyDies
-
-;---------------------------------------------------------------------------
-; Lift_CheckSideCollision
-; Verifica se Willy collide orizzontalmente con il lato dell'ascensore.
-; Input: C = X pixel (da controllare), B = Y pixel
-; Output: Carry SET se bloccato dal lato dell'ascensore, RESET altrimenti
-; Preserva: BC, DE
-;---------------------------------------------------------------------------
-Lift_CheckSideCollision:
-    ld   a, (lift_active)
-    or   a
-    ret  z                     ; Carry CLEAR
-
-    ld   a, (willy_on_lift)
-    or   a
-    ret  nz                    ; Se e' sopra, non collide con i lati! Carry CLEAR
-
-    ; 1. Verifica sovrapposizione verticale:
-    ; Willy occupa Y da B a B + 15
-    ; L'ascensore occupa Y da lift_y a lift_y + 7
-    ld   a, b
-    add  a, 15
-    ld   hl, lift_y
-    cp   (hl)
-    jr   c, .no_side_hit       ; B + 15 < lift_y -> Willy e' completamente sopra
-
-    ld   a, (hl)               ; A = lift_y
-    add  a, 7                  ; A = lift_y + 7
-    cp   b
-    jr   c, .no_side_hit       ; lift_y + 7 < B -> Willy e' completamente sotto
-
-    ; 2. Verifica sovrapposizione orizzontale:
-    ; C deve trovarsi all'interno dell'intervallo [lift_x, lift_x + 23]
-    ld   a, c
-    ld   hl, lift_x
-    sub  (hl)                  ; A = C - lift_x
-    jr   c, .no_side_hit       ; C < lift_x -> a sinistra dell'ascensore
-    cp   LIFT_WIDTH_PIXELS     ; 24
-    jr   nc, .no_side_hit      ; C >= lift_x + 24 -> a destra dell'ascensore
-
-    ; Se siamo qui, c'e' sovrapposizione verticale E orizzontale:
-    ; Willy tocca il lato dell'ascensore!
-    scf
-    ret
-
-.no_side_hit:
-    or   a                     ; Carry CLEAR = nessuna collisione
+.left_side:
+    cp   $F9                   ; PlayerX < liftX: sovrapposto se liftX - PlayerX <= 7
+    ccf                        ; Carry SET se A >= $F9
     ret
 
 ;---------------------------------------------------------------------------
 ; Lift_CheckHorizontalOverlap
-; Verifica se Willy (PlayerX in C) si trova sopra l'intervallo dell'ascensore:
-; lift_x <= PlayerX + 7  E  PlayerX < lift_x + LIFT_WIDTH_PIXELS
-; Output: Carry SET se sovrapposto, RESET se fuori
-; Preserva: BC
+; Sovrapposizione con l'ascensore VERTICALE.
+; Input: C = PlayerX. Output: Carry SET se sovrapposto. Preserva BC, DE, HL.
 ;---------------------------------------------------------------------------
 Lift_CheckHorizontalOverlap:
-    push bc
-    ; 1. PlayerX + 7 >= lift_x
-    ld   a, c
-    add  a, 7
-    ld   hl, lift_x
-    cp   (hl)
-    jr   c, .not_overlap       ; PlayerX + 7 < lift_x -> fuori a sinistra
-
-    ; 2. PlayerX < lift_x + LIFT_WIDTH_PIXELS (24)
-    ld   a, (hl)
-    add  a, LIFT_WIDTH_PIXELS
-    cp   c
-    jr   z, .not_overlap       ; PlayerX == lift_x + 24 -> fuori a destra
-    jr   c, .not_overlap       ; PlayerX > lift_x + 24 -> fuori a destra
-
-    pop  bc
-    scf                        ; Carry SET: sovrapposto!
-    ret
-
-.not_overlap:
-    pop  bc
-    or   a                     ; Carry CLEAR: non sovrapposto
+    push de
+    ld   a, (lift_x)
+    ld   e, a
+    call Lift_CheckOverlapE
+    pop  de
     ret
 
 ;---------------------------------------------------------------------------
-; Phys_CheckLiftLanding
-; Verifica se Willy in caduta atterra sulla superficie dell'ascensore.
-; Input: C = PlayerX, B = new PlayerY
-; Output: Carry SET se atterrato, RESET se non atterrato
+; Lift_CheckRiddenOverlap
+; Sovrapposizione con l'ascensore su cui Willy si trova (willy_on_lift).
+; Input: C = PlayerX. Output: Carry SET se sovrapposto. Preserva BC, DE, HL.
 ;---------------------------------------------------------------------------
-Phys_CheckLiftLanding:
-    ld   a, (lift_active)
+Lift_CheckRiddenOverlap:
+    push de
+    ld   a, (willy_on_lift)
+    cp   LIFT_ID_H
+    ld   a, (lift_x)
+    jr   nz, .got_x
+    ld   a, (hlift_x)
+.got_x:
+    ld   e, a
+    call Lift_CheckOverlapE
+    pop  de
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_WillyFellOff
+; Willy esce dal bordo della piattaforma: inizia a cadere (con coyote time).
+; Output: Carry CLEAR
+;---------------------------------------------------------------------------
+Lift_WillyFellOff:
+    xor  a
+    ld   (willy_on_lift), a
+    ld   (on_ground), a
+    ld   (velocity_y), a
+    ld   a, (PlayerPos+1)
+    ld   (jump_start_y), a
+    ld   a, COYOTE_TIME_FRAMES
+    ld   (coyote_timer), a
+    or   a                     ; Carry CLEAR
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_UpdateWillyPosition
+; Se Willy e' a bordo di un ascensore ne segue il movimento.
+; Output: Carry SET se Willy viene schiacciato (il chiamante salta a WillyDies)
+;---------------------------------------------------------------------------
+Lift_UpdateWillyPosition:
+    ld   a, (willy_on_lift)
     or   a
     ret  z                     ; Carry CLEAR
+    cp   LIFT_ID_H
+    jp   z, HLift_UpdateWillyPosition
 
-    ; 1. Sovrapposizione orizzontale
+    ; --- Ascensore verticale ---
+    ld   a, (lift_active)
+    or   a
+    jr   z, Lift_WillyFellOff
+
+    ; 1. Verifica se Willy e' ancora orizzontalmente sulla piattaforma
+    ld   bc, (PlayerPos)       ; C = PlayerX, B = PlayerY
     call Lift_CheckHorizontalOverlap
-    ret  nc                    ; Carry CLEAR
+    jr   nc, Lift_WillyFellOff
 
-    ; 2. Crossing verticale:
-    ; Superficie ascensore: lift_y
+    ; 2. Allinea Willy alla quota dell'ascensore: PlayerY = lift_y - 16
     ld   a, (lift_y)
-    ld   d, a                  ; D = lift_y
+    sub  16
+    ld   (PlayerPos+1), a
+    ld   a, 1
+    ld   (on_ground), a
+    xor  a
+    ld   (velocity_y), a
 
-    ; new_feet deve essere >= lift_y
+    ; 3. Se sale, controlla se la testa di Willy tocca ostacoli solidi
+    ld   a, (lift_dir)
+    cp   2
+    jr   nz, .safe
+
+    ld   bc, (PlayerPos)       ; Angolo testa sinistro
+    call Phys_CheckSolid
+    ret  c                     ; Schiacciato contro il soffitto!
+
+    ld   bc, (PlayerPos)       ; Angolo testa destro
+    ld   a, c
+    add  a, 7
+    ld   c, a
+    jp   Phys_CheckSolid       ; Carry SET = schiacciato
+
+.safe:
+    or   a
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_CheckCrushWilly
+; Verifica se un ascensore schiaccia Willy:
+;  - orizzontale che lo spinge contro un muro (HLift_PushWilly)
+;  - verticale che scende su Willy fermo a terra
+; Output: Carry SET se Willy viene schiacciato
+;---------------------------------------------------------------------------
+Lift_CheckCrushWilly:
+    call HLift_PushWilly
+    ret  c
+
+    ld   a, (lift_active)
+    or   a
+    ret  z
+
+    ld   a, (willy_on_lift)
+    cp   LIFT_ID_V
+    jr   z, .safe              ; Se e' sopra, non e' sotto!
+
+    ld   a, (on_ground)
+    or   a
+    ret  z                     ; A mezz'aria non viene schiacciato
+
+    ld   a, (lift_dir)
+    cp   1
+    jr   nz, .safe             ; Solo se scende
+
+    ld   bc, (PlayerPos)
+    call Lift_CheckHorizontalOverlap
+    ret  nc
+
+    ; Fondo dell'ascensore = lift_y + 8, testa di Willy = PlayerY (B)
+    ld   a, (lift_y)
+    add  a, 8
+    cp   b
+    jr   c, .safe              ; Ascensore ancora sopra Willy
+
     ld   a, b
-    add  a, 16                 ; A = new_feet
-    cp   d
-    jr   c, .no_landing        ; new_feet < lift_y -> ancora sopra, non tocca
+    add  a, 8
+    ld   hl, lift_y
+    cp   (hl)
+    jr   c, .safe              ; Ascensore gia' oltre
 
-    ; old_feet deve essere <= lift_y + 6 (tolleranza salita ascensore)
+    scf                        ; Schiacciato sotto l'ascensore!
+    ret
+
+.safe:
+    or   a
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_ProbeSide
+; Input: C = X pixel da controllare, B = Y Willy, E = X lift, D = Y lift
+; Output: Carry SET se il punto (C, B..B+15) tocca la piattaforma
+; Distrugge solo A.
+;---------------------------------------------------------------------------
+Lift_ProbeSide:
+    ld   a, b
+    add  a, 15
+    cp   d
+    jr   c, .no                ; Willy completamente sopra
+    ld   a, d
+    add  a, 7
+    cp   b
+    jr   c, .no                ; Willy completamente sotto
+    ld   a, c
+    sub  e
+    jr   c, .no                ; A sinistra della piattaforma
+    cp   LIFT_WIDTH_PIXELS     ; Carry SET se dentro [liftX, liftX+23]
+    ret
+.no:
+    or   a
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_CheckSideCollision
+; Verifica se Willy collide orizzontalmente con il lato di un ascensore
+; (esclude quello su cui sta viaggiando).
+; Input: C = X pixel (da controllare), B = Y pixel
+; Output: Carry SET se bloccato. Preserva BC, DE, HL.
+;---------------------------------------------------------------------------
+Lift_CheckSideCollision:
+    push de
+    ld   a, (lift_active)
+    or   a
+    jr   z, .try_h
+    ld   a, (willy_on_lift)
+    cp   LIFT_ID_V
+    jr   z, .try_h
+    ld   a, (lift_x)
+    ld   e, a
+    ld   a, (lift_y)
+    ld   d, a
+    call Lift_ProbeSide
+    jr   c, .hit
+.try_h:
+    ld   a, (hlift_active)
+    or   a
+    jr   z, .none
+    ld   a, (willy_on_lift)
+    cp   LIFT_ID_H
+    jr   z, .none
+    ld   a, (hlift_x)
+    ld   e, a
+    ld   a, (hlift_y)
+    ld   d, a
+    call Lift_ProbeSide
+    jr   c, .hit
+.none:
+    pop  de
+    or   a
+    ret
+.hit:
+    pop  de
+    scf
+    ret
+
+;---------------------------------------------------------------------------
+; Lift_ProbeLanding
+; Input: C = PlayerX, B = new PlayerY, E = X lift, D = Y lift
+; Output: Carry SET se atterrato (B e PlayerPos+1 = Y lift - 16)
+;---------------------------------------------------------------------------
+Lift_ProbeLanding:
+    call Lift_CheckOverlapE
+    ret  nc
+
+    ; new_feet deve essere >= Y lift
+    ld   a, b
+    add  a, 16
+    cp   d
+    jr   c, .no
+
+    ; old_feet deve essere <= Y lift + 6 (tolleranza)
     ld   a, (PlayerPosOld+1)
-    add  a, 16                 ; A = old_feet
+    add  a, 16
     ld   e, a
     ld   a, d
     add  a, 6
     cp   e
-    jr   c, .no_landing        ; old_feet > lift_y + 6 -> era gia' sotto la superficie, non atterra!
+    jr   c, .no
 
-    ; Willy e' atterrato! Aggancia a lift_y - 16
     ld   a, d
     sub  16
     ld   b, a
     ld   (PlayerPos+1), a
-    scf                        ; Carry SET = atterrato!
+    scf
     ret
-
-.no_landing:
-    or   a                     ; Carry CLEAR = non atterrato
+.no:
+    or   a
     ret
 
 ;---------------------------------------------------------------------------
-; Phys_CheckLiftWalkOn
-; Se Willy e' a terra e cammina sopra l'ascensore alla stessa quota.
-; Input: C = PlayerX, B = PlayerY
-; Output: Carry SET se agganciato, RESET altrimenti
+; Phys_CheckLiftLanding
+; Verifica se Willy in caduta atterra su un ascensore. Imposta willy_on_lift.
+; Input: C = PlayerX, B = new PlayerY
+; Output: Carry SET se atterrato (B = nuova Y), RESET altrimenti (BC invariati)
 ;---------------------------------------------------------------------------
-Phys_CheckLiftWalkOn:
+Phys_CheckLiftLanding:
+    push de
     ld   a, (lift_active)
     or   a
-    ret  z                     ; Carry CLEAR
-
-    ld   a, (willy_on_lift)
+    jr   z, .try_h
+    ld   a, (lift_x)
+    ld   e, a
+    ld   a, (lift_y)
+    ld   d, a
+    call Lift_ProbeLanding
+    ld   a, LIFT_ID_V
+    jr   c, .landed
+.try_h:
+    ld   a, (hlift_active)
     or   a
-    ret  nz                    ; Gia' sopra, Carry CLEAR
+    jr   z, .none
+    ld   a, (hlift_x)
+    ld   e, a
+    ld   a, (hlift_y)
+    ld   d, a
+    call Lift_ProbeLanding
+    ld   a, LIFT_ID_H
+    jr   c, .landed
+.none:
+    pop  de
+    or   a
+    ret
+.landed:
+    ld   (willy_on_lift), a
+    pop  de
+    scf
+    ret
 
-    ; Controlla sovrapposizione orizzontale
-    call Lift_CheckHorizontalOverlap
-    ret  nc                    ; Fuori orizzontalmente, Carry CLEAR
-
-    ; Controlla vicinanza verticale: | (PlayerY + 16) - lift_y | <= 4
+;---------------------------------------------------------------------------
+; Lift_ProbeWalkOn
+; Input: C = PlayerX, B = PlayerY, E = X lift, D = Y lift
+; Output: Carry SET se agganciato (|piedi - Y lift| <= 4)
+;---------------------------------------------------------------------------
+Lift_ProbeWalkOn:
+    call Lift_CheckOverlapE
+    ret  nc
     ld   a, b
     add  a, 16
-    ld   hl, lift_y
-    sub  (hl)
+    sub  d
     bit  7, a
     jr   z, .delta_pos
     neg
 .delta_pos:
-    cp   5                     ; Tolleranza 4 pixel
-    jr   nc, .no_walk_on       ; Fuori tolleranza
-
-    ; Aggancia Willy al lift!
-    ld   a, 1
-    ld   (willy_on_lift), a
-    ld   a, (lift_y)
+    cp   5
+    jr   nc, .no
+    ld   a, d
     sub  16
     ld   b, a
     ld   (PlayerPos+1), a
-    scf                        ; Carry SET = agganciato!
+    scf
+    ret
+.no:
+    or   a
     ret
 
-.no_walk_on:
-    or   a                     ; Carry CLEAR = non agganciato
+;---------------------------------------------------------------------------
+; Phys_CheckLiftWalkOn
+; Se Willy e' a terra e cammina su un ascensore alla stessa quota.
+; Input: C = PlayerX, B = PlayerY
+; Output: Carry SET se agganciato (willy_on_lift impostato)
+;---------------------------------------------------------------------------
+Phys_CheckLiftWalkOn:
+    ld   a, (willy_on_lift)
+    or   a
+    ret  nz                    ; Gia' sopra, Carry CLEAR
+    push de
+    ld   a, (lift_active)
+    or   a
+    jr   z, .try_h
+    ld   a, (lift_x)
+    ld   e, a
+    ld   a, (lift_y)
+    ld   d, a
+    call Lift_ProbeWalkOn
+    ld   a, LIFT_ID_V
+    jr   c, .hooked
+.try_h:
+    ld   a, (hlift_active)
+    or   a
+    jr   z, .none
+    ld   a, (hlift_x)
+    ld   e, a
+    ld   a, (hlift_y)
+    ld   d, a
+    call Lift_ProbeWalkOn
+    ld   a, LIFT_ID_H
+    jr   c, .hooked
+.none:
+    pop  de
+    or   a
+    ret
+.hooked:
+    ld   (willy_on_lift), a
+    pop  de
+    scf
     ret
 
 ;---------------------------------------------------------------------------
@@ -460,6 +569,7 @@ Phys_CheckLiftWalkOn:
 ; Chiamata all'inizio del MainGameLoop prima dei nemici e di Willy.
 ;---------------------------------------------------------------------------
 Lift_Render:
+    call HLift_Render          ; Ascensore orizzontale
     ld   a, (lift_active)
     or   a
     ret  z
@@ -494,6 +604,7 @@ Lift_Render:
 ; e possono cancellare alcune linee della piattaforma.
 ;---------------------------------------------------------------------------
 Lift_Redraw:
+    call HLift_Redraw          ; Ascensore orizzontale
     ld   a, (lift_active)
     or   a
     ret  z
@@ -902,47 +1013,70 @@ Lift_GetCellBgInfo:
     ret
 
 ;---------------------------------------------------------------------------
-; Phys_CheckLiftCeilingCollision
-; Controlla se la testa di Willy (PlayerY in B) colpisce il fondo dell'ascensore da sotto.
-; Input: C = PlayerX, B = new PlayerY
-; Output: Carry SET se colpisce (B clampato a lift_y + 8), RESET altrimenti
+; Lift_ProbeCeiling
+; Input: C = PlayerX, B = new PlayerY, E = X lift, D = Y lift
+; Output: Carry SET se la testa colpisce il fondo (B = Y lift + 8)
 ;---------------------------------------------------------------------------
-Phys_CheckLiftCeilingCollision:
-    ld   a, (lift_active)
-    or   a
-    ret  z                     ; Carry CLEAR
-
-    ld   a, (willy_on_lift)
-    or   a
-    ret  nz                    ; Se e' sopra, non puo' sbattere la testa sotto! Carry CLEAR
-
-    ; 1. Sovrapposizione orizzontale
-    call Lift_CheckHorizontalOverlap
-    ret  nc                    ; Carry CLEAR
-
-    ; 2. Fondo ascensore = lift_y + 8
-    ; old_head = PlayerPosOld.Y
-    ; new_head = B
-    ld   a, (lift_y)
+Lift_ProbeCeiling:
+    call Lift_CheckOverlapE
+    ret  nc
+    ld   a, d
     add  a, 8
-    ld   d, a                  ; D = lift_bottom
+    ld   d, a                  ; D = fondo piattaforma
 
-    ; old_head deve essere >= lift_bottom - 2 (era sotto o a filo del fondo)
+    ; old_head deve essere >= fondo - 2 (era sotto o a filo del fondo)
     ld   a, (PlayerPosOld+1)
     add  a, 2
     cp   d
-    jr   c, .no_ceiling_hit    ; old_head + 2 < lift_bottom -> era gia' sopra il fondo!
+    jr   c, .no
 
-    ; new_head deve aver raggiunto o superato il fondo (new_head <= lift_bottom)
+    ; new_head deve aver raggiunto o superato il fondo
     ld   a, d
     cp   b
-    jr   c, .no_ceiling_hit    ; lift_bottom < new_head -> non ha ancora toccato il fondo
+    jr   c, .no
 
-    ; Ha colpito il fondo dell'ascensore!
-    ld   b, d                  ; B = lift_bottom (clampata)
+    ld   b, d                  ; B = fondo (clampata)
     scf
     ret
+.no:
+    or   a
+    ret
 
-.no_ceiling_hit:
-    or   a                     ; Carry CLEAR = nessun urto
+;---------------------------------------------------------------------------
+; Phys_CheckLiftCeilingCollision
+; Controlla se la testa di Willy colpisce il fondo di un ascensore da sotto.
+; Input: C = PlayerX, B = new PlayerY
+; Output: Carry SET se colpisce (B clampato al fondo), RESET altrimenti
+;---------------------------------------------------------------------------
+Phys_CheckLiftCeilingCollision:
+    ld   a, (willy_on_lift)
+    or   a
+    ret  nz                    ; Se e' sopra un ascensore, Carry CLEAR
+    push de
+    ld   a, (lift_active)
+    or   a
+    jr   z, .try_h
+    ld   a, (lift_x)
+    ld   e, a
+    ld   a, (lift_y)
+    ld   d, a
+    call Lift_ProbeCeiling
+    jr   c, .hit
+.try_h:
+    ld   a, (hlift_active)
+    or   a
+    jr   z, .none
+    ld   a, (hlift_x)
+    ld   e, a
+    ld   a, (hlift_y)
+    ld   d, a
+    call Lift_ProbeCeiling
+    jr   c, .hit
+.none:
+    pop  de
+    or   a
+    ret
+.hit:
+    pop  de
+    scf
     ret

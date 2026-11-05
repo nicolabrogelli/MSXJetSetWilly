@@ -155,7 +155,7 @@ Phys_ApplyGravity:
 .lift_stay_on:
     ; Non sta saltando: allinea Willy alla quota del lift
     ld   bc, (PlayerPos)
-    call Lift_CheckHorizontalOverlap
+    call Lift_CheckRiddenOverlap
     jr   nc, .lift_walked_off
     jp   .end
 
@@ -636,9 +636,8 @@ Phys_ApplyGravity:
     jp   .check_floor_collision
 
 .landed_on_lift:
-    ld   a, 1
+    ld   a, 1                  ; willy_on_lift e' gia' impostato da Phys_CheckLiftLanding
     ld   (on_ground), a
-    ld   (willy_on_lift), a
     xor  a
     ld   (velocity_y), a
     ld   (jump_start_y), a

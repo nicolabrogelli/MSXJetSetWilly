@@ -127,5 +127,9 @@ TheBathroomEnemyColors5_8:
 TheBathroomLift:
     DEFB  1, 14, 5, 72
 
+; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+TheBathroomHLift:
+    DEFB  0, 0, 0, 0 ;1, 1, 10, 80 ;
+
 
 

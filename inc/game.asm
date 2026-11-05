@@ -536,9 +536,11 @@ MainGameLoop:
     call Lift_Update               ; Muovi il lift PRIMA della fisica di Willy
     call MovePlayer
     call Lift_UpdateWillyPosition
+    jp   c, WillyDies              ; Schiacciato contro il soffitto
     call Phys_ApplyGravity
     call Phys_ApplyConveyor
     call Lift_CheckCrushWilly
+    jp   c, WillyDies              ; Schiacciato da un ascensore
     call Enemy_Update
     call Items_CheckCollision
 

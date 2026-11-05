@@ -132,3 +132,7 @@ ABitOfTreeEnemyColors5_8:
 ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
 ABitOfTreeLift:
     DEFB 0, 0, 0, 0
+
+; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+ABitOfTreeHLift:
+    DEFB 0, 0, 0, 0

@@ -66,7 +66,7 @@ ROOM_NIGHTMARE_ROOM: EQU (RoomsListTable.TheNightmareRoomLayout - RoomsListTable
 PLAYER_MIN_X:       EQU 5
 PLAYER_MAX_X:       EQU 245
 
-; Offsets all'interno della struttura dati della Stanza (286 byte)
+; Offsets all'interno della struttura dati della Stanza (294 byte)
 OFFSET_BG:                  EQU 160
 OFFSET_FLOOR:               EQU 169
 OFFSET_WALL:                EQU 178
@@ -81,11 +81,15 @@ OFFSET_PHYSICS_SETTINGS:    EQU 239
 OFFSET_POS_WILLY:           EQU 280
 OFFSET_COLORS_5_8:          EQU 282
 OFFSET_LIFT_DATA:           EQU 286
+OFFSET_HLIFT_DATA:          EQU 290
 
 ; --- Parametri Ascensore Mobile ---
 LIFT_WIDTH_TILES:           EQU 3
 LIFT_WIDTH_PIXELS:          EQU 24
 LIFT_SPEED:                 EQU 2
+HLIFT_SPEED:                EQU 2
+LIFT_ID_V:                  EQU 1       ; willy_on_lift: a bordo dell'ascensore verticale
+LIFT_ID_H:                  EQU 2       ; willy_on_lift: a bordo dell'ascensore orizzontale
 
 ; ID Guardiani / Nemici
 LAMETTA:        EQU 0

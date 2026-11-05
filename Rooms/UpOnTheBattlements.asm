@@ -121,3 +121,7 @@ UpOnTheBattlementsEnemyColors5_8:
 ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
 UpOnTheBattlementsLift:
     DEFB 0, 0, 0, 0
+
+; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+UpOnTheBattlementsHLift:
+    DEFB 0, 0, 0, 0

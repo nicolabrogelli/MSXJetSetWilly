@@ -129,9 +129,28 @@ lift_old_y:             EQU lift_y + 1      ; 1 byte: coordinata Y frame precede
 lift_min_y:             EQU lift_old_y + 1  ; 1 byte: limite superiore (top)
 lift_max_y:             EQU lift_min_y + 1  ; 1 byte: limite inferiore (bottom)
 lift_dir:               EQU lift_max_y + 1  ; 1 byte: direzione corrente (1 = scende, 2 = sale)
-willy_on_lift:          EQU lift_dir + 1    ; 1 byte: 1 se Willy e' a bordo della piattaforma
+willy_on_lift:          EQU lift_dir + 1    ; 1 byte: 0 = no, LIFT_ID_V = su verticale, LIFT_ID_H = su orizzontale
 
-__RAM_VARS_END:         EQU willy_on_lift + 1
+; --- Gestione Ascensore Orizzontale ---
+hlift_active:           EQU willy_on_lift + 1   ; 1 byte: 0 = assente, 1 = va a destra, 2 = va a sinistra (config)
+hlift_dir:              EQU hlift_active + 1    ; 1 byte: direzione corrente (1 = destra, 2 = sinistra)
+hlift_x:                EQU hlift_dir + 1       ; 1 byte: X pixel corrente (bordo sinistro)
+hlift_old_x:            EQU hlift_x + 1         ; 1 byte: X frame precedente ($FF = non ancora disegnato)
+hlift_min_x:            EQU hlift_old_x + 1     ; 1 byte: limite sinistro
+hlift_max_x:            EQU hlift_min_x + 1     ; 1 byte: limite destro
+hlift_y:                EQU hlift_max_x + 1     ; 1 byte: Y pixel (Riga * 8)
+hlift_dx:               EQU hlift_y + 1         ; 1 byte: spostamento dell'ultimo frame (con segno)
+hlift_ink:              EQU hlift_dx + 1        ; 1 byte: Ink del tile Wall (nibble alto)
+hlift_row:              EQU hlift_ink + 1       ; 1 byte: temp disegno - riga
+hlift_first_col:        EQU hlift_row + 1       ; 1 byte: temp disegno - prima colonna occupata
+hlift_cur_col:          EQU hlift_first_col + 1 ; 1 byte: temp disegno - colonna corrente
+hlift_end_col:          EQU hlift_cur_col + 1   ; 1 byte: temp disegno - ultima colonna da ridisegnare
+hlift_mask0:            EQU hlift_end_col + 1   ; 1 byte: temp disegno - maschera prima cella
+hlift_mask:             EQU hlift_mask0 + 1     ; 1 byte: temp disegno - maschera cella corrente
+hlift_color:            EQU hlift_mask + 1      ; 1 byte: temp disegno - colore cella corrente
+hlift_pat:              EQU hlift_color + 1     ; 8 byte: bitmap Wall ruotato
+
+__RAM_VARS_END:         EQU hlift_pat + 8
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 
