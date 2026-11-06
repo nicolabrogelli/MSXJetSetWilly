@@ -89,7 +89,7 @@ EmergencyGeneratorBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 EmergencyGeneratorReserved:
-    DEFB (BLUE * 8) + MAGENTA, NONE, NONE, NONE     ; Enemy colors
+    DEFB (BLUE * 8) + MAGENTA, (BLUE * 8) + WHITE, NONE, NONE     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 EmergencyGeneratorItem:
@@ -109,7 +109,7 @@ EmergencyGeneratorUnused:
 EmergencyGeneratorEnemy1:
     DEFB $80, MAIALE, 40, 24, 240  
 EmergencyGeneratorEnemy2:
-    DEFB 0, 0, 0, 0, 0
+    DEFB $80, SCHELETRO, 70, 70, 150  
 EmergencyGeneratorEnemy3:
     DEFB 0, 0, 0, 0, 0
 EmergencyGeneratorEnemy4:

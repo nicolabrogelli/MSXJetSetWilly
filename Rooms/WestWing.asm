@@ -109,7 +109,7 @@ WestWingUnused:
 WestWingEnemy1:
     DEFB $C0, MURO, 112, 0, 96       
 WestWingEnemy2:
-    DEFB $D0, CANDELABRO, 32, 40, 56 
+    DEFB $D0, RAGNO, 32, 40, 56 
 WestWingEnemy3:
     DEFB $B0, SCHELETRO, 0, 80, 80 
 WestWingEnemy4:

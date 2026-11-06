@@ -86,7 +86,7 @@ MastreBedRoomBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 MastreBedRoomReserved:
-    DEFB WHITE, NONE, NONE, NONE                         ; Enemy colors: all WHITE (7)
+    DEFB WHITE, RED, NONE, NONE                         ; Enemy colors: all WHITE (7)
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 MastreBedRoomItem:
@@ -110,7 +110,7 @@ MastreBedRoomEnemy1:
     DEFB 0, 0, 0, 0, 0
     ENDIF
 MastreBedRoomEnemy2:
-    DEFB 0, 0, 0, 0, 0
+    DEFB $80, SVEGLIA, 150, 103, 230 
 MastreBedRoomEnemy3:
     DEFB 0, 0, 0, 0, 0
 MastreBedRoomEnemy4:
