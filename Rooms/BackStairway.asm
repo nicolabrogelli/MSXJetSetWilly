@@ -129,7 +129,7 @@ BackStairwayEnemy1:
 BackStairwayEnemy2:
     DEFB $80, RUOTA, 96, 48, 192 
 BackStairwayEnemy3:
-    DEFB $C0, FACCIA_PALLA, 24, 0, 64 
+    DEFB 0, 0, 0, 0, 0
 BackStairwayEnemy4:
     DEFB 0, 0, 0, 0, 0
 BackStairwayEnemy5:

@@ -2525,8 +2525,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   39+ 48D2 06 0F 07 03 >        db (RoomsListTable.CuckoosNestLayout - RoomsListTable) / 2, 15, 7, MAGENTA
   40+ 48D6
   41+ 48D6                  ; Stanza 10 (The Front Door)
-  42+ 48D6                  ITEM RoomsListTable.TheFrontDoorLayout, 11, 4, 43, 0                 ; Paper = CYAN (5), Ink = MAGENTA (3)
-  42+ 48D6 09 0B 04 2B >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2, 11, 4, 43
+  42+ 48D6                  ITEM RoomsListTable.TheFrontDoorLayout, 25, 4, 43, 0                 ; Paper = CYAN (5), Ink = MAGENTA (3)
+  42+ 48D6 09 19 04 2B >        db (RoomsListTable.TheFrontDoorLayout - RoomsListTable) / 2, 25, 4, 43
   43+ 48DA
   44+ 48DA                  ; Stanza 12 (Tree Top)
   45+ 48DA                  ITEM RoomsListTable.TreeTopLayout, 16, 3, GREEN, 0
@@ -2589,8 +2589,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   81+ 492A 18 09 04 0C >        db (RoomsListTable.ColdStoreLayout - RoomsListTable) / 2, 9, 4, (BLUE * 8) + GREEN
   82+ 492E                  ITEM RoomsListTable.ColdStoreLayout, 9, 7, (BLUE * 8) + CYAN, 0
   82+ 492E 18 09 07 0D >        db (RoomsListTable.ColdStoreLayout - RoomsListTable) / 2, 9, 7, (BLUE * 8) + CYAN
-  83+ 4932                  ITEM RoomsListTable.ColdStoreLayout, 9, 10, (BLUE * 8) + YELLOW, 0
-  83+ 4932 18 09 0A 0E >        db (RoomsListTable.ColdStoreLayout - RoomsListTable) / 2, 9, 10, (BLUE * 8) + YELLOW
+  83+ 4932                  ITEM RoomsListTable.ColdStoreLayout, 17, 9, (BLUE * 8) + YELLOW, 0
+  83+ 4932 18 11 09 0E >        db (RoomsListTable.ColdStoreLayout - RoomsListTable) / 2, 17, 9, (BLUE * 8) + YELLOW
   84+ 4936
   85+ 4936                  ; Stanza 27 (The Chapel)
   86+ 4936                  ITEM RoomsListTable.TheChapelLayout, 29, 6, MAGENTA, 0
@@ -11791,159 +11791,175 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++8A56
   32++8A56              ; Room layout for Room  (The Front Door)
   33++8A56              TheFrontDoorLayout:
-  34++8A56 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0	;Room layout
-  34++8A5A 00 00 00 00
-  35++8A5E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  35++8A62 00 00 00 00
-  36++8A66 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  36++8A6A 00 00 00 00
-  37++8A6E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  37++8A72 00 00 00 00
-  38++8A76 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  38++8A7A 00 00 00 00
-  39++8A7E AA AA AA 80  	DEFB 170,170,170,128,0,0,0,0
-  39++8A82 00 00 00 00
-  40++8A86 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  40++8A8A 00 00 00 00
-  41++8A8E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  41++8A92 00 00 00 00
-  42++8A96 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  42++8A9A 00 00 00 00
-  43++8A9E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  43++8AA2 00 00 00 00
-  44++8AA6 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  44++8AAA 00 00 00 00
-  45++8AAE 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  45++8AB2 00 00 00 00
-  46++8AB6 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  46++8ABA 00 00 00 00
-  47++8ABE 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  47++8AC2 00 00 00 00
-  48++8AC6 55 00 00 00  	DEFB 85,0,0,0,0,0,0,0
-  48++8ACA 00 00 00 00
-  49++8ACE AA 00 00 00  	DEFB 170,0,0,0,0,0,0,0
-  49++8AD2 00 00 00 00
-  50++8AD6
-  51++8AD6              TheFrontDoorTile:
-  52++8AD6              ;The next 32 bytes are copied to 32896 and specify the room name.
-  53++8AD6 20 20 20 20      DEFM "         The Front Door         "	    ;Room name
-  53++8ADA 20 20 20 20
-  53++8ADE 20 54 68 65
-  53++8AE2 20 46 72 6F
-  53++8AE6 6E 74 20 44
-  53++8AEA 6F 6F 72 20
-  53++8AEE 20 20 20 20
-  53++8AF2 20 20 20 20
-  54++8AF6
-  55++8AF6              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
-  56++8AF6              TheFrontDoorBackground:                    ; Background
-  57++8AF6 2F 00 00 00      DEFB 47,0,0,0,0,0,0,0,0	            		;Background
-  57++8AFA 00 00 00 00
-  57++8AFE 00
-  58++8AFF
-  59++8AFF              TheFrontDoorFloor:
-  60++8AFF 47 FF AA 77      DEFB 71,255,170,119,170,119,170,85,170       ; Floor Solid
-  60++8B03 AA 77 AA 55
-  60++8B07 AA
-  61++8B08
-  62++8B08              TheFrontDoorWall:
-  63++8B08 3A 20 10 0E      DEFB 58,32,16,14,193,48,9,198,32   ; Wall Solid
-  63++8B0C C1 30 09 C6
-  63++8B10 20
-  64++8B11
-  65++8B11              TheFrontDoorNasty:
-  66++8B11 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
-  66++8B15 00 00 00 00
-  66++8B19 00
-  67++8B1A
-  68++8B1A              TheFrontDoorRamp:
-  69++8B1A 2F C0 40 B0      DEFB 47,192,64,176,80,172,84,171,85              ; Ramp Solid
-  69++8B1E 50 AC 54 AB
-  69++8B22 55
-  70++8B23
-  71++8B23              TheFrontDoorConveyor:
-  72++8B23 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
-  72++8B27 00 00 00 00
-  72++8B2B 00
-  73++8B2C
-  74++8B2C              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
-  75++8B2C              TheFrontDoorConveyorData:
-  76++8B2C 00               DEFB 0	                                ;Direction (right)
-  77++8B2D 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
-  78++8B2F 00               DEFB 0	                                ;Length
-  79++8B30
-  80++8B30              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
-  81++8B30              TheFrontDoorRampData:
-  82++8B30 00               DEFB 0	                                ;Direction (up to the right)
-  83++8B31 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: none
-  84++8B33 00               DEFB 0	                                ;Length
-  85++8B34
-  86++8B34              ;The next byte is copied to 32990 and specifies the border colour.
-  87++8B34              TheFrontDoorBorderColor:
-  88++8B34 02               DEFB 2	                                ;Border colour
-  89++8B35
-  90++8B35              ;The next two bytes are copied to 32991, but are not used.
-  91++8B35              TheFrontDoorReserved:
-  92++8B35 2A 00 00 00      DEFB (CYAN * 8) + RED, NONE, NONE, NONE     ; Enemy colors
-  93++8B39
-  94++8B39              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++8B39              TheFrontDoorItem:
-  96++8B39 0C 1C 1C 1E      DEFB 12,28,28,30,27,63,120,255	         ;Item graphic (unused)
-  96++8B3D 1B 3F 78 FF
-  97++8B41
-  98++8B41              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++8B41              TheFrontDoorDirection:
- 100++8B41              	ROOM RoomsListTable.TheHallLayout				    ;Room to the left (The Hall)
- 100++8B41 0A          >        db (RoomsListTable.TheHallLayout - RoomsListTable) / 2
- 101++8B42              	ROOM RoomsListTable.OnABranchOverTheDriveLayout		;Room to the right (On a Branch Over the Drive)
- 101++8B42 08          >        db (RoomsListTable.OnABranchOverTheDriveLayout - RoomsListTable) / 2
- 102++8B43              	ROOM RoomsListTable.TheOffLicenceLayout				;Room above (The Off Licence)
- 102++8B43 00          >        db (RoomsListTable.TheOffLicenceLayout - RoomsListTable) / 2
- 103++8B44              	ROOM RoomsListTable.TheSecurityGuardLayout			;Room below (The Security Guard)
- 103++8B44 05          >        db (RoomsListTable.TheSecurityGuardLayout - RoomsListTable) / 2
- 104++8B45
- 105++8B45              TheFrontDoorUnused:
- 106++8B45 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
- 107++8B46
- 108++8B46              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++8B46              TheFrontDoorEnemy1:
- 110++8B46 80 02 08 32      DEFB $80, UCCELLO, 8, 50, 200
- 110++8B4A C8
- 111++8B4B              TheFrontDoorEnemy2:
- 112++8B4B 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
- 112++8B4F 00
- 113++8B50              TheFrontDoorEnemy3:
- 114++8B50 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
- 114++8B54 00
- 115++8B55              TheFrontDoorEnemy4:
- 116++8B55 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
- 116++8B59 00
- 117++8B5A              TheFrontDoorEnemy5:
- 118++8B5A 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++8B5E 00
- 119++8B5F              TheFrontDoorEnemy6:
- 120++8B5F 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++8B63 00
- 121++8B64              TheFrontDoorEnemy7:
- 122++8B64 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++8B68 00
- 123++8B69              TheFrontDoorEnemy8:
- 124++8B69 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++8B6D 00
- 125++8B6E
- 126++8B6E              TheFrontDoorPosWilly:
- 127++8B6E 32 18            db 50, 24                     ; Posizione di Willy
- 128++8B70              TheFrontDoorEnemyColors5_8:
- 129++8B70 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
- 130++8B74
- 131++8B74              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
- 132++8B74              TheFrontDoorLift:
- 133++8B74 00 00 00 00      DEFB 0, 0, 0, 0
- 134++8B78
- 135++8B78              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
- 136++8B78              TheFrontDoorHLift:
- 137++8B78 00 00 00 00      DEFB 0, 0, 0, 0
- 138++8B7C
+  34++8A56              	;DEFB 0,0,0,0,0,0,0,0	;Room layout
+  35++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  36++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  37++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  38++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  39++8A56              	;DEFB 170,170,170,128,0,0,0,0
+  40++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  41++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  42++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  43++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  44++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  45++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  46++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  47++8A56              	;DEFB 0,0,0,0,0,0,0,0
+  48++8A56              	;DEFB 85,0,0,0,0,0,0,0
+  49++8A56              	;DEFB 170,0,0,0,0,0,0,0
+  50++8A56
+  51++8A56 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 0
+  51++8A5A 00 00 00 00
+  52++8A5E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 1
+  52++8A62 00 00 00 00
+  53++8A66 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 2
+  53++8A6A 00 00 00 00
+  54++8A6E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 3
+  54++8A72 00 00 00 00
+  55++8A76 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00001000, %10000000, %00000000, %00000000 ; Riga 4
+  55++8A7A 08 80 00 00
+  56++8A7E AA AA AA A0      defb %10101010, %10101010, %10101010, %10100000, %00000010, %00100000, %00000000, %00000000 ; Riga 5
+  56++8A82 02 20 00 00
+  57++8A86 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %10000000, %10001000, %00000000, %00000000 ; Riga 6
+  57++8A8A 80 88 00 00
+  58++8A8E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00100010, %00100000, %00000000, %00000000 ; Riga 7
+  58++8A92 22 20 00 00
+  59++8A96 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00001000, %10001010, %00101000, %00000000 ; Riga 8
+  59++8A9A 08 8A 28 00
+  60++8A9E 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %10101010, %00100010, %10100010, %00000000 ; Riga 9
+  60++8AA2 AA 22 A2 00
+  61++8AA6 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00001010, %10101010, %00101000, %00000000 ; Riga 10
+  61++8AAA 0A AA 28 00
+  62++8AAE 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000010, %10101000, %00000000, %00000000 ; Riga 11
+  62++8AB2 02 A8 00 00
+  63++8AB6 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 12
+  63++8ABA 00 00 00 00
+  64++8ABE 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 13
+  64++8AC2 00 00 00 00
+  65++8AC6 55 00 00 00      defb %01010101, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 14
+  65++8ACA 00 00 00 00
+  66++8ACE AA 00 00 00      defb %10101010, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 15
+  66++8AD2 00 00 00 00
+  67++8AD6
+  68++8AD6              TheFrontDoorTile:
+  69++8AD6              ;The next 32 bytes are copied to 32896 and specify the room name.
+  70++8AD6 20 20 20 20      DEFM "         The Front Door         "	    ;Room name
+  70++8ADA 20 20 20 20
+  70++8ADE 20 54 68 65
+  70++8AE2 20 46 72 6F
+  70++8AE6 6E 74 20 44
+  70++8AEA 6F 6F 72 20
+  70++8AEE 20 20 20 20
+  70++8AF2 20 20 20 20
+  71++8AF6
+  72++8AF6              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
+  73++8AF6              TheFrontDoorBackground:                    ; Background
+  74++8AF6 2F 00 00 00      DEFB 47,0,0,0,0,0,0,0,0	            		;Background
+  74++8AFA 00 00 00 00
+  74++8AFE 00
+  75++8AFF
+  76++8AFF              TheFrontDoorFloor:
+  77++8AFF 47 FF AA 77      DEFB 71,255,170,119,170,119,170,85,170       ; Floor Solid
+  77++8B03 AA 77 AA 55
+  77++8B07 AA
+  78++8B08
+  79++8B08              TheFrontDoorWall:
+  80++8B08 3A 20 10 0E      DEFB 58,32,16,14,193,48,9,198,32   ; Wall Solid
+  80++8B0C C1 30 09 C6
+  80++8B10 20
+  81++8B11
+  82++8B11              TheFrontDoorNasty:
+  83++8B11 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
+  83++8B15 00 00 00 00
+  83++8B19 00
+  84++8B1A
+  85++8B1A              TheFrontDoorRamp:
+  86++8B1A 2F C0 40 B0      DEFB 47,192,64,176,80,172,84,171,85              ; Ramp Solid
+  86++8B1E 50 AC 54 AB
+  86++8B22 55
+  87++8B23
+  88++8B23              TheFrontDoorConveyor:
+  89++8B23 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
+  89++8B27 00 00 00 00
+  89++8B2B 00
+  90++8B2C
+  91++8B2C              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
+  92++8B2C              TheFrontDoorConveyorData:
+  93++8B2C 00               DEFB 0	                                ;Direction (right)
+  94++8B2D 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
+  95++8B2F 00               DEFB 0	                                ;Length
+  96++8B30
+  97++8B30              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
+  98++8B30              TheFrontDoorRampData:
+  99++8B30 00               DEFB 0	                                ;Direction (up to the right)
+ 100++8B31 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: none
+ 101++8B33 00               DEFB 0	                                ;Length
+ 102++8B34
+ 103++8B34              ;The next byte is copied to 32990 and specifies the border colour.
+ 104++8B34              TheFrontDoorBorderColor:
+ 105++8B34 02               DEFB 2	                                ;Border colour
+ 106++8B35
+ 107++8B35              ;The next two bytes are copied to 32991, but are not used.
+ 108++8B35              TheFrontDoorReserved:
+ 109++8B35 2A 00 00 00      DEFB (CYAN * 8) + RED, NONE, NONE, NONE     ; Enemy colors
+ 110++8B39
+ 111++8B39              ;The next eight bytes are copied to 32993 and define the item graphic.
+ 112++8B39              TheFrontDoorItem:
+ 113++8B39 0C 1C 1C 1E      DEFB 12,28,28,30,27,63,120,255	         ;Item graphic (unused)
+ 113++8B3D 1B 3F 78 FF
+ 114++8B41
+ 115++8B41              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+ 116++8B41              TheFrontDoorDirection:
+ 117++8B41              	ROOM RoomsListTable.TheHallLayout				    ;Room to the left (The Hall)
+ 117++8B41 0A          >        db (RoomsListTable.TheHallLayout - RoomsListTable) / 2
+ 118++8B42              	ROOM RoomsListTable.OnABranchOverTheDriveLayout		;Room to the right (On a Branch Over the Drive)
+ 118++8B42 08          >        db (RoomsListTable.OnABranchOverTheDriveLayout - RoomsListTable) / 2
+ 119++8B43 FF           	DEFB BLOCK ;ROOM RoomsListTable.TheOffLicenceLayout				;Room above (The Off Licence)
+ 120++8B44              	ROOM RoomsListTable.TheSecurityGuardLayout			;Room below (The Security Guard)
+ 120++8B44 05          >        db (RoomsListTable.TheSecurityGuardLayout - RoomsListTable) / 2
+ 121++8B45
+ 122++8B45              TheFrontDoorUnused:
+ 123++8B45 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 124++8B46
+ 125++8B46              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 126++8B46              TheFrontDoorEnemy1:
+ 127++8B46 80 02 08 32      DEFB $80, UCCELLO, 8, 50, 200
+ 127++8B4A C8
+ 128++8B4B              TheFrontDoorEnemy2:
+ 129++8B4B 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
+ 129++8B4F 00
+ 130++8B50              TheFrontDoorEnemy3:
+ 131++8B50 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
+ 131++8B54 00
+ 132++8B55              TheFrontDoorEnemy4:
+ 133++8B55 00 00 00 00      DEFB 0, 0, 0, 0, 0              ; Empty slot
+ 133++8B59 00
+ 134++8B5A              TheFrontDoorEnemy5:
+ 135++8B5A 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 135++8B5E 00
+ 136++8B5F              TheFrontDoorEnemy6:
+ 137++8B5F 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 137++8B63 00
+ 138++8B64              TheFrontDoorEnemy7:
+ 139++8B64 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 139++8B68 00
+ 140++8B69              TheFrontDoorEnemy8:
+ 141++8B69 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 141++8B6D 00
+ 142++8B6E
+ 143++8B6E              TheFrontDoorPosWilly:
+ 144++8B6E 32 18            db 50, 24                     ; Posizione di Willy
+ 145++8B70              TheFrontDoorEnemyColors5_8:
+ 146++8B70 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+ 147++8B74
+ 148++8B74              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+ 149++8B74              TheFrontDoorLift:
+ 150++8B74 00 00 00 00      DEFB 0, 0, 0, 0
+ 151++8B78
+ 152++8B78              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+ 153++8B78              TheFrontDoorHLift:
+ 154++8B78 00 00 00 00      DEFB 0, 0, 0, 0
+ 155++8B7C
 # file closed: rooms/TheFrontDoor.asm
   16+ 8B7C                  include "../rooms/TheHall.asm"                     ; ID 10
 # file opened: rooms/TheHall.asm
@@ -12909,148 +12925,186 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++913A
   32++913A              ; Room layout for Room (We must perform a Quirkafleeg)
   33++913A              WeMustPerformQuirkafleegLayout:
-  34++913A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0	;Room layout
-  34++913E 00 00 00 00
-  35++9142 00 00 00 00  	DEFB 0,0,0,0,1,0,0,0
-  35++9146 01 00 00 00
-  36++914A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  36++914E 00 00 00 00
-  37++9152 00 00 00 01  	DEFB 0,0,0,1,0,0,0,0
-  37++9156 00 00 00 00
-  38++915A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  38++915E 00 00 00 00
-  39++9162 00 00 00 00  	DEFB 0,0,0,0,1,0,0,0
-  39++9166 01 00 00 00
-  40++916A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  40++916E 00 00 00 00
-  41++9172 00 00 00 00  	DEFB 0,0,0,0,0,1,0,0
-  41++9176 00 01 00 00
-  42++917A 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  42++917E 00 00 00 00
-  43++9182 AA 42 A4 2A  	DEFB 170,66,164,42,164,42,66,170
-  43++9186 A4 2A 42 AA
-  44++918A AA C2 AC 2A  	DEFB 170,194,172,42,172,42,194,170
-  44++918E AC 2A C2 AA
-  45++9192 AA C2 AC 2A  	DEFB 170,194,172,42,172,42,194,170
-  45++9196 AC 2A C2 AA
-  46++919A AA C2 AC 2A  	DEFB 170,194,172,42,172,42,194,170
-  46++919E AC 2A C2 AA
-  47++91A2 AA C2 AC 2A  	DEFB 170,194,172,42,172,42,194,170
-  47++91A6 AC 2A C2 AA
-  48++91AA AA C2 AC 2A  	DEFB 170,194,172,42,172,42,194,170
-  48++91AE AC 2A C2 AA
-  49++91B2 AA AA AA AA  	DEFB 170,170,170,170,170,170,170,170
-  49++91B6 AA AA AA AA
-  50++91BA              WeMustPerformQuirkafleegTile:
-  51++91BA 20 20 57 65      DEFM "  We must perform a Quirkafleeg "
-  51++91BE 20 6D 75 73
-  51++91C2 74 20 70 65
-  51++91C6 72 66 6F 72
-  51++91CA 6D 20 61 20
-  51++91CE 51 75 69 72
-  51++91D2 6B 61 66 6C
-  51++91D6 65 65 67 20
-  52++91DA
-  53++91DA              WeMustPerformQuirkafleegBackground:                    ; Background
-  54++91DA 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0
-  54++91DE 00 00 00 00
-  54++91E2 00
-  55++91E3
-  56++91E3              WeMustPerformQuirkafleegFloor:
-  57++91E3 38 33 BB DD      DEFB 56,51,187,221,204,85,153,221,238       ; Floor Solid
-  57++91E7 CC 55 99 DD
-  57++91EB EE
-  58++91EC
-  59++91EC              WeMustPerformQuirkafleegWall:
-  60++91EC 0D 27 F6 00      DEFB 13,39,246,0,220,209,4,119,128   ; Wall Solid
-  60++91F0 DC D1 04 77
-  60++91F4 80
-  61++91F5
-  62++91F5              WeMustPerformQuirkafleegNasty:
-  63++91F5 45 40 E4 4E      DEFB 69,64,228,78,68,68,68,238,255  ; Nastry
-  63++91F9 44 44 44 EE
-  63++91FD FF
-  64++91FE
-  65++91FE              WeMustPerformQuirkafleegRamp:                       ; Ramp Solid
-  66++91FE 07 80 40 20      DEFB 7,128,64,32,48,168,100,34,17              ; Ramp Solid
-  66++9202 30 A8 64 22
-  66++9206 11
-  67++9207
-  68++9207              WeMustPerformQuirkafleegConveyor:                   ; Conveyor Solid
-  69++9207 42 28 AA 0A      DEFB 66,40,170,10,0,85,85,85,255                       ; Conveyor Solid
-  69++920B 00 55 55 55
-  69++920F FF
-  70++9210
-  71++9210              WeMustPerformQuirkafleegConveyorData:
-  72++9210 00               DEFB 0
-  73++9211 28 5F            DEFW 24360
-  74++9213 00               DEFB 0
-  75++9214
-  76++9214              WeMustPerformQuirkafleegRampData:
-  77++9214 00               DEFB 0
-  78++9215 24 5F            DEFW 24356
-  79++9217 01               DEFB 1
-  80++9218
-  81++9218              WeMustPerformQuirkafleegBorderColor:
-  82++9218 02               DEFB 2
-  83++9219
-  84++9219              WeMustPerformQuirkafleegReserved:
-  85++9219 04 02 05 07      DEFB 4, 2, 5, 7     ; Enemy colors
-  86++921D
-  87++921D              WeMustPerformQuirkafleegItem:
-  88++921D 18 24 18 2C      DEFB 24,36,24,44,94,94,231,102
-  88++9221 5E 5E E7 66
-  89++9225
-  90++9225              WeMustPerformQuirkafleegDirection:
-  91++9225              	ROOM RoomsListTable.UpOnTheBattlementsLayout			;Room to the left (Up on the Battlements)
-  91++9225 10          >        db (RoomsListTable.UpOnTheBattlementsLayout - RoomsListTable) / 2
-  92++9226              	ROOM RoomsListTable.IAmSureIHaveSeenThiBeforeLayout		;Room to the right (I'm sure I've seen this before..)
-  92++9226 0E          >        db (RoomsListTable.IAmSureIHaveSeenThiBeforeLayout - RoomsListTable) / 2
-  93++9227              	ROOM RoomsListTable.WatchTowerLayout				    ;Room above (Watch Tower)
-  93++9227 30          >        db (RoomsListTable.WatchTowerLayout - RoomsListTable) / 2
-  94++9228 FF           	DEFB BLOCK				                                 ;Room below (Block)
-  95++9229
-  96++9229              WeMustPerformQuirkafleegUnused:
-  97++9229 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
-  98++922A
-  99++922A              WeMustPerformQuirkafleegEnemy1:
- 100++922A B0 02 00 20      DEFB $B0, UCCELLO, 0, 32, 72
- 100++922E 48
- 101++922F              WeMustPerformQuirkafleegEnemy2:
- 102++922F 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 102++9233 00
- 103++9234              WeMustPerformQuirkafleegEnemy3:
- 104++9234 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 104++9238 00
- 105++9239              WeMustPerformQuirkafleegEnemy4:
- 106++9239 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 106++923D 00
- 107++923E              WeMustPerformQuirkafleegEnemy5:
- 108++923E 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 108++9242 00
- 109++9243              WeMustPerformQuirkafleegEnemy6:
- 110++9243 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 110++9247 00
- 111++9248              WeMustPerformQuirkafleegEnemy7:
- 112++9248 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 112++924C 00
- 113++924D              WeMustPerformQuirkafleegEnemy8:
- 114++924D 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 114++9251 00
- 115++9252
- 116++9252              WeMustPerformQuirkafleegPosWilly:
- 117++9252 E6 38            db 230, 56                     ; Posizione di Willy
- 118++9254              WeMustPerformQuirkafleegEnemyColors5_8:
- 119++9254 02 03 04 07      DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
- 120++9258
- 121++9258              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
- 122++9258              WeMustPerformQuirkafleegLift:
- 123++9258 00 00 00 00      DEFB 0, 0, 0, 0
- 124++925C
- 125++925C              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
- 126++925C              WeMustPerformQuirkafleegHLift:
- 127++925C 00 00 00 00      DEFB 0, 0, 0, 0
- 128++9260
+  34++913A              	;DEFB 0,0,0,0,0,0,0,0	;Room layout
+  35++913A              	;DEFB 0,0,0,0,1,0,0,0
+  36++913A              	;DEFB 0,0,0,0,0,0,0,0
+  37++913A              	;DEFB 0,0,0,1,0,0,0,0
+  38++913A              	;DEFB 0,0,0,0,0,0,0,0
+  39++913A              	;DEFB 0,0,0,0,1,0,0,0
+  40++913A              	;DEFB 0,0,0,0,0,0,0,0
+  41++913A              	;DEFB 0,0,0,0,0,1,0,0
+  42++913A              	;DEFB 0,0,0,0,0,0,0,0
+  43++913A              	;DEFB 170,66,164,42,164,42,66,170
+  44++913A              	;DEFB 170,194,172,42,172,42,194,170
+  45++913A              	;DEFB 170,194,172,42,172,42,194,170
+  46++913A              	;DEFB 170,194,172,42,172,42,194,170
+  47++913A              	;DEFB 170,194,172,42,172,42,194,170
+  48++913A              	;DEFB 170,194,172,42,172,42,194,170
+  49++913A              	;DEFB 170,170,170,170,170,170,170,170
+  50++913A
+  51++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 0
+  52++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000001, %00000000, %00000000, %00000000 ; Riga 1
+  53++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 2
+  54++913A                  ;defb %00000000, %00000000, %00000000, %00000001, %00000000, %00000000, %00000000, %00000000 ; Riga 3
+  55++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  56++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000001, %00000000, %00000000, %00000000 ; Riga 5
+  57++913A                  ;defb %00000000, %00000000, %00010000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 6
+  58++913A                  ;defb %00000000, %00000000, %00000000, %00010000, %01000000, %00000001, %00000000, %00000000 ; Riga 7
+  59++913A                  ;defb %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 8
+  60++913A                  ;defb %10101010, %01000000, %00000000, %00000000, %00000001, %00000000, %00000010, %10101010 ; Riga 9
+  61++913A                  ;defb %10101010, %00000000, %00000000, %00000000, %00000000, %00000000, %00000010, %10101010 ; Riga 10
+  62++913A                  ;defb %10101010, %00000000, %01000000, %00000001, %00000000, %00000000, %00000010, %10101010 ; Riga 11
+  63++913A                  ;defb %10101010, %00000000, %00000000, %00000000, %00000000, %00000000, %00000010, %10101010 ; Riga 12
+  64++913A                  ;defb %10101010, %00000000, %00000000, %00000000, %00000001, %00000000, %00000010, %10101010 ; Riga 13
+  65++913A                  ;defb %10101010, %11111111, %11111111, %11111111, %11111111, %11111111, %11111110, %10101010 ; Riga 14
+  66++913A                  ;defb %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010 ; Riga 15
+  67++913A
+  68++913A 00 0F 00 00      defb %00000000, %00001111, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 0
+  68++913E 00 00 00 00
+  69++9142 00 0F 0C C4      defb %00000000, %00001111, %00001100, %11000100, %01000000, %00000000, %00000000, %00000000 ; Riga 1
+  69++9146 40 00 00 00
+  70++914A 00 0F 33 11      defb %00000000, %00001111, %00110011, %00010001, %00110000, %00000000, %00000000, %00000000 ; Riga 2
+  70++914E 30 00 00 00
+  71++9152 00 0F 04 44      defb %00000000, %00001111, %00000100, %01000100, %01000000, %00000000, %00000000, %00000000 ; Riga 3
+  71++9156 40 00 00 00
+  72++915A 00 03 01 11      defb %00000000, %00000011, %00000001, %00010001, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  72++915E 00 00 00 00
+  73++9162 00 03 01 11      defb %00000000, %00000011, %00000001, %00010001, %00000000, %11000000, %00000000, %00000000 ; Riga 5
+  73++9166 00 C0 00 00
+  74++916A 00 04 41 55      defb %00000000, %00000100, %01000001, %01010101, %00000011, %00110000, %00000000, %00000000 ; Riga 6
+  74++916E 03 30 00 00
+  75++9172 00 05 05 11      defb %00000000, %00000101, %00000101, %00010001, %01000011, %00110000, %00000000, %00000000 ; Riga 7
+  75++9176 43 30 00 00
+  76++917A 00 01 45 55      defb %00000000, %00000001, %01000101, %01010101, %01000000, %01000000, %00000000, %00000000 ; Riga 8
+  76++917E 40 40 00 00
+  77++9182 AA 01 55 01      defb %10101010, %00000001, %01010101, %00000001, %01010100, %01000000, %00000010, %10101010 ; Riga 9
+  77++9186 54 40 02 AA
+  78++918A AA 00 54 44      defb %10101010, %00000000, %01010100, %01000100, %01010101, %01000000, %00000010, %10101010 ; Riga 10
+  78++918E 55 40 02 AA
+  79++9192 AA 00 05 55      defb %10101010, %00000000, %00000101, %01010101, %01000101, %01000000, %00000010, %10101010 ; Riga 11
+  79++9196 45 40 02 AA
+  80++919A AA 00 05 45      defb %10101010, %00000000, %00000101, %01000101, %00000000, %01000000, %00000010, %10101010 ; Riga 12
+  80++919E 00 40 02 AA
+  81++91A2 AA 00 01 55      defb %10101010, %00000000, %00000001, %01010101, %01000000, %01000000, %00000010, %10101010 ; Riga 13
+  81++91A6 40 40 02 AA
+  82++91AA AA 03 C1 40      defb %10101010, %00000011, %11000001, %01000000, %00000000, %01001111, %00000010, %10101010 ; Riga 14
+  82++91AE 00 4F 02 AA
+  83++91B2 AA AA AA AA      defb %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010, %10101010 ; Riga 15
+  83++91B6 AA AA AA AA
+  84++91BA
+  85++91BA
+  86++91BA
+  87++91BA              WeMustPerformQuirkafleegTile:
+  88++91BA 20 20 57 65      DEFM "  We must perform a Quirkafleeg "
+  88++91BE 20 6D 75 73
+  88++91C2 74 20 70 65
+  88++91C6 72 66 6F 72
+  88++91CA 6D 20 61 20
+  88++91CE 51 75 69 72
+  88++91D2 6B 61 66 6C
+  88++91D6 65 65 67 20
+  89++91DA
+  90++91DA              WeMustPerformQuirkafleegBackground:                    ; Background
+  91++91DA 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0
+  91++91DE 00 00 00 00
+  91++91E2 00
+  92++91E3
+  93++91E3              WeMustPerformQuirkafleegFloor:
+  94++91E3 0D 27 F6 00      DEFB 13,39,246,0,220,209,4,119,128   ; Wall Solid
+  94++91E7 DC D1 04 77
+  94++91EB 80
+  95++91EC                  ;DEFB 56,51,187,221,204,85,153,221,238       ; Floor Solid
+  96++91EC
+  97++91EC              WeMustPerformQuirkafleegWall:
+  98++91EC 0D 27 F6 00      DEFB 13,39,246,0,220,209,4,119,128   ; Wall Solid
+  98++91F0 DC D1 04 77
+  98++91F4 80
+  99++91F5
+ 100++91F5              WeMustPerformQuirkafleegNasty:
+ 101++91F5 45 40 E4 4E      DEFB 69,64,228,78,68,68,68,238,255  ; Nastry
+ 101++91F9 44 44 44 EE
+ 101++91FD FF
+ 102++91FE
+ 103++91FE              WeMustPerformQuirkafleegRamp:                       ; Ramp Solid
+ 104++91FE 07 80 40 20      DEFB 7,128,64,32,48,168,100,34,17              ; Ramp Solid
+ 104++9202 30 A8 64 22
+ 104++9206 11
+ 105++9207
+ 106++9207              WeMustPerformQuirkafleegConveyor:                   ; Conveyor Solid
+ 107++9207 42 28 AA 0A      DEFB 66,40,170,10,0,85,85,85,255                       ; Conveyor Solid
+ 107++920B 00 55 55 55
+ 107++920F FF
+ 108++9210
+ 109++9210              WeMustPerformQuirkafleegConveyorData:
+ 110++9210 00               DEFB 0
+ 111++9211 28 5F            DEFW 24360
+ 112++9213 00               DEFB 0
+ 113++9214
+ 114++9214              WeMustPerformQuirkafleegRampData:
+ 115++9214 00               DEFB 0;0
+ 116++9215 00 00            DEFW 0;24356
+ 117++9217 00               DEFB 0;1
+ 118++9218
+ 119++9218              WeMustPerformQuirkafleegBorderColor:
+ 120++9218 02               DEFB 2
+ 121++9219
+ 122++9219              WeMustPerformQuirkafleegReserved:
+ 123++9219 04 02 05 07      DEFB 4, 2, 5, 7     ; Enemy colors
+ 124++921D
+ 125++921D              WeMustPerformQuirkafleegItem:
+ 126++921D 18 24 18 2C      DEFB 24,36,24,44,94,94,231,102
+ 126++9221 5E 5E E7 66
+ 127++9225
+ 128++9225              WeMustPerformQuirkafleegDirection:
+ 129++9225              	ROOM RoomsListTable.UpOnTheBattlementsLayout			;Room to the left (Up on the Battlements)
+ 129++9225 10          >        db (RoomsListTable.UpOnTheBattlementsLayout - RoomsListTable) / 2
+ 130++9226              	ROOM RoomsListTable.IAmSureIHaveSeenThiBeforeLayout		;Room to the right (I'm sure I've seen this before..)
+ 130++9226 0E          >        db (RoomsListTable.IAmSureIHaveSeenThiBeforeLayout - RoomsListTable) / 2
+ 131++9227              	ROOM RoomsListTable.WatchTowerLayout				    ;Room above (Watch Tower)
+ 131++9227 30          >        db (RoomsListTable.WatchTowerLayout - RoomsListTable) / 2
+ 132++9228 FF           	DEFB BLOCK				                                 ;Room below (Block)
+ 133++9229
+ 134++9229              WeMustPerformQuirkafleegUnused:
+ 135++9229 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 136++922A
+ 137++922A              WeMustPerformQuirkafleegEnemy1:
+ 138++922A B0 02 00 20      DEFB $B0, UCCELLO, 0, 32, 72
+ 138++922E 48
+ 139++922F              WeMustPerformQuirkafleegEnemy2:
+ 140++922F 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 140++9233 00
+ 141++9234              WeMustPerformQuirkafleegEnemy3:
+ 142++9234 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 142++9238 00
+ 143++9239              WeMustPerformQuirkafleegEnemy4:
+ 144++9239 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 144++923D 00
+ 145++923E              WeMustPerformQuirkafleegEnemy5:
+ 146++923E 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 146++9242 00
+ 147++9243              WeMustPerformQuirkafleegEnemy6:
+ 148++9243 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 148++9247 00
+ 149++9248              WeMustPerformQuirkafleegEnemy7:
+ 150++9248 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 150++924C 00
+ 151++924D              WeMustPerformQuirkafleegEnemy8:
+ 152++924D 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 152++9251 00
+ 153++9252
+ 154++9252              WeMustPerformQuirkafleegPosWilly:
+ 155++9252 E6 38            db 230, 56                     ; Posizione di Willy
+ 156++9254              WeMustPerformQuirkafleegEnemyColors5_8:
+ 157++9254 02 03 04 07      DEFB 2, 3, 4, 7     ; Colori per nemici 5-8
+ 158++9258
+ 159++9258              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+ 160++9258              WeMustPerformQuirkafleegLift:
+ 161++9258 00 00 00 00      DEFB 0, 0, 0, 0
+ 162++925C
+ 163++925C              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+ 164++925C              WeMustPerformQuirkafleegHLift:
+ 165++925C 00 00 00 00      DEFB 0, 0, 0, 0
+ 166++9260
 # file closed: rooms/WeMustPerformQuirkafleeg.asm
   22+ 9260                  include "../rooms/UpOnTheBattlements.asm"          ; ID 16
 # file opened: rooms/UpOnTheBattlements.asm
@@ -14581,159 +14635,176 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++9B90
   32++9B90              ; Room layout for Room  (Cold Store)
   33++9B90              ColdStoreLayout:
-  34++9B90 00 03 00 00  	DEFB 0,3,0,0,0,0,0,0	    ;Room layout
-  34++9B94 00 00 00 00
-  35++9B98 00 00 00 30  	DEFB 0,0,0,48,0,0,192,0
-  35++9B9C 00 00 C0 00
-  36++9BA0 54 00 00 00  	DEFB 84,0,0,0,0,0,0,0
-  36++9BA4 00 00 00 00
-  37++9BA8 00 00 00 00  	DEFB 0,0,0,0,0,192,3,0
-  37++9BAC 00 C0 03 00
-  38++9BB0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  38++9BB4 00 00 00 00
-  39++9BB8 55 55 50 00  	DEFB 85,85,80,0,0,0,0,0
-  39++9BBC 00 00 00 00
-  40++9BC0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  40++9BC4 00 00 00 00
-  41++9BC8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  41++9BCC 00 00 00 00
-  42++9BD0 55 55 50 00  	DEFB 85,85,80,0,0,0,10,170
-  42++9BD4 00 00 0A AA
-  43++9BD8 00 00 00 00  	DEFB 0,0,0,0,0,0,10,170
-  43++9BDC 00 00 0A AA
-  44++9BE0 00 00 00 00  	DEFB 0,0,0,0,0,85,10,170
-  44++9BE4 00 55 0A AA
-  45++9BE8 55 55 50 00  	DEFB 85,85,80,0,0,0,10,170
-  45++9BEC 00 00 0A AA
-  46++9BF0 00 00 30 00  	DEFB 0,0,48,0,0,20,10,170
-  46++9BF4 00 14 0A AA
-  47++9BF8 00 00 00 00  	DEFB 0,0,0,0,85,0,10,170
-  47++9BFC 55 00 0A AA
-  48++9C00 00 00 00 00  	DEFB 0,0,0,0,0,20,10,170
-  48++9C04 00 14 0A AA
-  49++9C08 55 55 55 55  	DEFB 85,85,85,85,85,85,90,170
-  49++9C0C 55 55 5A AA
-  50++9C10
-  51++9C10              ColdStoreTile:
-  52++9C10              ;The next 32 bytes are copied to 32896 and specify the room name.
-  53++9C10 20 20 20 20      DEFM "           Cold Store           "	    ;Room name
-  53++9C14 20 20 20 20
-  53++9C18 20 20 20 43
-  53++9C1C 6F 6C 64 20
-  53++9C20 53 74 6F 72
-  53++9C24 65 20 20 20
-  53++9C28 20 20 20 20
-  53++9C2C 20 20 20 20
-  54++9C30
-  55++9C30              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
-  56++9C30              ColdStoreBackground:                    ; Background
-  57++9C30 0E 00 00 00      DEFB 14,0,0,0,0,0,0,0,0	            ;Background
-  57++9C34 00 00 00 00
-  57++9C38 00
-  58++9C39
-  59++9C39              ColdStoreFloor:
-  60++9C39 0D FF FF 55      DEFB 13,255,255,85,170,85,170,0,0       ; Floor Solid
-  60++9C3D AA 55 AA 00
-  60++9C41 00
-  61++9C42
-  62++9C42              ColdStoreWall:
-  63++9C42 22 92 52 4A      DEFB 34,146,82,74,73,41,37,164,146   ; Wall Solid
-  63++9C46 49 29 25 A4
-  63++9C4A 92
-  64++9C4B
-  65++9C4B              ColdStoreNasty:
-  66++9C4B 4F 20 22 14      DEFB 79,32,34,20,216,27,40,68,4  ; Nastry
-  66++9C4F D8 1B 28 44
-  66++9C53 04
-  67++9C54
-  68++9C54              ColdStoreRamp:
-  69++9C54 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0              ; Ramp Solid
-  69++9C58 00 00 00 00
-  69++9C5C 00
-  70++9C5D
-  71++9C5D              ColdStoreConveyor:
-  72++9C5D FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
-  72++9C61 00 00 00 00
-  72++9C65 00
-  73++9C66
-  74++9C66              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
-  75++9C66              ColdStoreConveyorData:
-  76++9C66 00               DEFB 0	                                ;Direction (right)
-  77++9C67 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
-  78++9C69 00               DEFB 0	                                ;Length
-  79++9C6A
-  80++9C6A              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
-  81++9C6A              ColdStoreRampData:
-  82++9C6A 00               DEFB 0	                                ;Direction (up to the right)
-  83++9C6B 00 00            DEFW 0                                  ;Location in the attribute buffer at 24064: (14,7)
-  84++9C6D 00               DEFB 0	                                ;Length
-  85++9C6E
-  86++9C6E              ;The next byte is copied to 32990 and specifies the border colour.
-  87++9C6E              ColdStoreBorderColor:
-  88++9C6E 01               DEFB 1	                                ;Border colour
-  89++9C6F
-  90++9C6F              ;The next two bytes are copied to 32991, but are not used.
-  91++9C6F              ColdStoreReserved:
-  92++9C6F 0E 0F 0D 0B      DEFB (BLUE * 8) + YELLOW, (BLUE * 8) + WHITE, (BLUE * 8) + CYAN, (BLUE * 8) + MAGENTA     ; Enemy colors
-  93++9C73
-  94++9C73              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++9C73              ColdStoreItem:
-  96++9C73 70 8C 72 FA      DEFB 112,140,114,250,239,173,37,33	                ;Item graphic (unused)
-  96++9C77 EF AD 25 21
-  97++9C7B
-  98++9C7B              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++9C7B              ColdStoreDirection:
- 100++9C7B              	ROOM RoomsListTable.BackStairwayLayout						;Room to the left (Back Stairway)
- 100++9C7B 32          >        db (RoomsListTable.BackStairwayLayout - RoomsListTable) / 2
- 101++9C7C              	ROOM RoomsListTable.WestOfKitchenLayout						;Room to the right (West of Kitchen)
- 101++9C7C 17          >        db (RoomsListTable.WestOfKitchenLayout - RoomsListTable) / 2
- 102++9C7D              	ROOM RoomsListTable.SwimmingPoolLayout						;Room above (Swimming Pool)
- 102++9C7D 1E          >        db (RoomsListTable.SwimmingPoolLayout - RoomsListTable) / 2
- 103++9C7E FF           	DEFB BLOCK					;Room below (The Off Licence)
- 104++9C7F
- 105++9C7F              ColdStoreUnused:
- 106++9C7F 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
- 107++9C80
- 108++9C80              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++9C80              ColdStoreEnemy1:
- 110++9C80 B0 1F 00 68      DEFB $B0, PINGUINO, 0, 104, 192
- 110++9C84 C0
- 111++9C85              ColdStoreEnemy2:
- 112++9C85 90 1E 00 48      DEFB $90, GELATO, 0, 72, 92
- 112++9C89 5C
- 113++9C8A              ColdStoreEnemy3:
- 114++9C8A A0 1F 00 30      DEFB $A0, PINGUINO, 0, 48, 92
- 114++9C8E 5C
- 115++9C8F              ColdStoreEnemy4:
- 116++9C8F B0 1E 00 18      DEFB $B0, GELATO, 0, 24, 92
- 116++9C93 5C
- 117++9C94              ColdStoreEnemy5:
- 118++9C94 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++9C98 00
- 119++9C99              ColdStoreEnemy6:
- 120++9C99 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++9C9D 00
- 121++9C9E              ColdStoreEnemy7:
- 122++9C9E 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++9CA2 00
- 123++9CA3              ColdStoreEnemy8:
- 124++9CA3 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++9CA7 00
- 125++9CA8
- 126++9CA8              ColdStorePosWilly:
- 127++9CA8 B4 50            db 180, 80
- 128++9CAA
- 129++9CAA              ColdStoreEnemyColors5_8:
- 130++9CAA 03 00 00 00      DEFB MAGENTA, NONE, NONE, NONE     ; Colori per nemici 5-8
- 131++9CAE
- 132++9CAE              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
- 133++9CAE              ColdStoreLift:
- 134++9CAE 00 00 00 00      DEFB 0, 0, 0, 0
- 135++9CB2
- 136++9CB2              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
- 137++9CB2              ColdStoreHLift:
- 138++9CB2 00 00 00 00      DEFB 0, 0, 0, 0
- 139++9CB6
+  34++9B90              	;DEFB 0,3,0,0,0,0,0,0	    ;Room layout
+  35++9B90              	;DEFB 0,0,0,48,0,0,192,0
+  36++9B90              	;DEFB 84,0,0,0,0,0,0,0
+  37++9B90              	;DEFB 0,0,0,0,0,192,3,0
+  38++9B90              	;DEFB 0,0,0,0,0,0,0,0
+  39++9B90              	;DEFB 85,85,80,0,0,0,0,0
+  40++9B90              	;DEFB 0,0,0,0,0,0,0,0
+  41++9B90              	;DEFB 0,0,0,0,0,0,0,0
+  42++9B90              	;DEFB 85,85,80,0,0,0,10,170
+  43++9B90              	;DEFB 0,0,0,0,0,0,10,170
+  44++9B90              	;DEFB 0,0,0,0,0,85,10,170
+  45++9B90              	;DEFB 85,85,80,0,0,0,10,170
+  46++9B90              	;DEFB 0,0,48,0,0,20,10,170
+  47++9B90              	;DEFB 0,0,0,0,85,0,10,170
+  48++9B90              	;DEFB 0,0,0,0,0,20,10,170
+  49++9B90              	;DEFB 85,85,85,85,85,85,90,170
+  50++9B90
+  51++9B90 00 03 00 00       defb %00000000, %00000011, %00000000, %00000000, %01010000, %00000000, %00000000, %00000000 ; Riga 0
+  51++9B94 50 00 00 00
+  52++9B98 00 00 00 31      defb %00000000, %00000000, %00000000, %00110001, %01010100, %00000000, %11000000, %00000000 ; Riga 1
+  52++9B9C 54 00 C0 00
+  53++9BA0 54 00 00 15      defb %01010100, %00000000, %00000000, %00010101, %00010100, %00000000, %00000000, %00000000 ; Riga 2
+  53++9BA4 14 00 00 00
+  54++9BA8 00 00 00 01      defb %00000000, %00000000, %00000000, %00000001, %01010001, %00110000, %00000011, %00000000 ; Riga 3
+  54++9BAC 51 30 03 00
+  55++9BB0 00 00 00 01      defb %00000000, %00000000, %00000000, %00000001, %01010001, %00000000, %00000000, %00000000 ; Riga 4
+  55++9BB4 51 00 00 00
+  56++9BB8 55 55 50 05      defb %01010101, %01010101, %01010000, %00000101, %01010100, %00000000, %00000000, %00000000 ; Riga 5
+  56++9BBC 54 00 00 00
+  57++9BC0 00 00 00 04      defb %00000000, %00000000, %00000000, %00000100, %01010101, %00000000, %00000000, %00000000 ; Riga 6
+  57++9BC4 55 00 00 00
+  58++9BC8 00 00 00 04      defb %00000000, %00000000, %00000000, %00000100, %00000101, %01000000, %00000000, %00000000 ; Riga 7
+  58++9BCC 05 40 00 00
+  59++9BD0 55 55 50 04      defb %01010101, %01010101, %01010000, %00000100, %00000000, %01010000, %00001010, %10101010 ; Riga 8
+  59++9BD4 00 50 0A AA
+  60++9BD8 00 00 00 01      defb %00000000, %00000000, %00000000, %00000001, %00000000, %01000000, %00001010, %10101010 ; Riga 9
+  60++9BDC 00 40 0A AA
+  61++9BE0 00 00 00 01      defb %00000000, %00000000, %00000000, %00000001, %00000001, %00000000, %00001010, %10101010 ; Riga 10
+  61++9BE4 01 00 0A AA
+  62++9BE8 55 55 50 00      defb %01010101, %01010101, %01010000, %00000000, %01010101, %00000000, %00001010, %10101010 ; Riga 11
+  62++9BEC 55 00 0A AA
+  63++9BF0 00 00 30 00      defb %00000000, %00000000, %00110000, %00000000, %00010000, %00000000, %00001010, %10101010 ; Riga 12
+  63++9BF4 10 00 0A AA
+  64++9BF8 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %00010000, %00000000, %00001010, %10101010 ; Riga 13
+  64++9BFC 10 00 0A AA
+  65++9C00 00 00 00 00      defb %00000000, %00000000, %00000000, %00000000, %01010100, %00000000, %00001010, %10101010 ; Riga 14
+  65++9C04 54 00 0A AA
+  66++9C08 55 55 55 55      defb %01010101, %01010101, %01010101, %01010101, %01010101, %01010101, %01011010, %10101010 ; Riga 15
+  66++9C0C 55 55 5A AA
+  67++9C10
+  68++9C10              ColdStoreTile:
+  69++9C10              ;The next 32 bytes are copied to 32896 and specify the room name.
+  70++9C10 20 20 20 20      DEFM "           Cold Store           "	    ;Room name
+  70++9C14 20 20 20 20
+  70++9C18 20 20 20 43
+  70++9C1C 6F 6C 64 20
+  70++9C20 53 74 6F 72
+  70++9C24 65 20 20 20
+  70++9C28 20 20 20 20
+  70++9C2C 20 20 20 20
+  71++9C30
+  72++9C30              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
+  73++9C30              ColdStoreBackground:                    ; Background
+  74++9C30 0E 00 00 00      DEFB 14,0,0,0,0,0,0,0,0	            ;Background
+  74++9C34 00 00 00 00
+  74++9C38 00
+  75++9C39
+  76++9C39              ColdStoreFloor:
+  77++9C39 0D FF FF 55      DEFB 13,255,255,85,170,85,170,0,0       ; Floor Solid
+  77++9C3D AA 55 AA 00
+  77++9C41 00
+  78++9C42
+  79++9C42              ColdStoreWall:
+  80++9C42 22 92 52 4A      DEFB 34,146,82,74,73,41,37,164,146   ; Wall Solid
+  80++9C46 49 29 25 A4
+  80++9C4A 92
+  81++9C4B
+  82++9C4B              ColdStoreNasty:
+  83++9C4B 4F 20 22 14      DEFB 79,32,34,20,216,27,40,68,4  ; Nastry
+  83++9C4F D8 1B 28 44
+  83++9C53 04
+  84++9C54
+  85++9C54              ColdStoreRamp:
+  86++9C54 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0              ; Ramp Solid
+  86++9C58 00 00 00 00
+  86++9C5C 00
+  87++9C5D
+  88++9C5D              ColdStoreConveyor:
+  89++9C5D FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0                      ; Conveyor Solid
+  89++9C61 00 00 00 00
+  89++9C65 00
+  90++9C66
+  91++9C66              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
+  92++9C66              ColdStoreConveyorData:
+  93++9C66 00               DEFB 0	                                ;Direction (right)
+  94++9C67 00 00            DEFW 0	                                ;Location in the attribute buffer at 24064: (15,12)
+  95++9C69 00               DEFB 0	                                ;Length
+  96++9C6A
+  97++9C6A              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
+  98++9C6A              ColdStoreRampData:
+  99++9C6A 00               DEFB 0	                                ;Direction (up to the right)
+ 100++9C6B 00 00            DEFW 0                                  ;Location in the attribute buffer at 24064: (14,7)
+ 101++9C6D 00               DEFB 0	                                ;Length
+ 102++9C6E
+ 103++9C6E              ;The next byte is copied to 32990 and specifies the border colour.
+ 104++9C6E              ColdStoreBorderColor:
+ 105++9C6E 01               DEFB 1	                                ;Border colour
+ 106++9C6F
+ 107++9C6F              ;The next two bytes are copied to 32991, but are not used.
+ 108++9C6F              ColdStoreReserved:
+ 109++9C6F 0E 0F 0D 0B      DEFB (BLUE * 8) + YELLOW, (BLUE * 8) + WHITE, (BLUE * 8) + CYAN, (BLUE * 8) + MAGENTA     ; Enemy colors
+ 110++9C73
+ 111++9C73              ;The next eight bytes are copied to 32993 and define the item graphic.
+ 112++9C73              ColdStoreItem:
+ 113++9C73 70 8C 72 FA      DEFB 112,140,114,250,239,173,37,33	                ;Item graphic (unused)
+ 113++9C77 EF AD 25 21
+ 114++9C7B
+ 115++9C7B              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+ 116++9C7B              ColdStoreDirection:
+ 117++9C7B              	ROOM RoomsListTable.BackStairwayLayout						;Room to the left (Back Stairway)
+ 117++9C7B 32          >        db (RoomsListTable.BackStairwayLayout - RoomsListTable) / 2
+ 118++9C7C              	ROOM RoomsListTable.WestOfKitchenLayout						;Room to the right (West of Kitchen)
+ 118++9C7C 17          >        db (RoomsListTable.WestOfKitchenLayout - RoomsListTable) / 2
+ 119++9C7D              	ROOM RoomsListTable.SwimmingPoolLayout						;Room above (Swimming Pool)
+ 119++9C7D 1E          >        db (RoomsListTable.SwimmingPoolLayout - RoomsListTable) / 2
+ 120++9C7E FF           	DEFB BLOCK					;Room below (The Off Licence)
+ 121++9C7F
+ 122++9C7F              ColdStoreUnused:
+ 123++9C7F 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 124++9C80
+ 125++9C80              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 126++9C80              ColdStoreEnemy1:
+ 127++9C80 B0 1F 00 68      DEFB $B0, PINGUINO, 0, 104, 192
+ 127++9C84 C0
+ 128++9C85              ColdStoreEnemy2:
+ 129++9C85 90 1E 00 48      DEFB $90, GELATO, 0, 72, 92
+ 129++9C89 5C
+ 130++9C8A              ColdStoreEnemy3:
+ 131++9C8A A0 1F 00 30      DEFB $A0, PINGUINO, 0, 48, 92
+ 131++9C8E 5C
+ 132++9C8F              ColdStoreEnemy4:
+ 133++9C8F B0 1E 00 18      DEFB $B0, GELATO, 0, 24, 92
+ 133++9C93 5C
+ 134++9C94              ColdStoreEnemy5:
+ 135++9C94 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 135++9C98 00
+ 136++9C99              ColdStoreEnemy6:
+ 137++9C99 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 137++9C9D 00
+ 138++9C9E              ColdStoreEnemy7:
+ 139++9C9E 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 139++9CA2 00
+ 140++9CA3              ColdStoreEnemy8:
+ 141++9CA3 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 141++9CA7 00
+ 142++9CA8
+ 143++9CA8              ColdStorePosWilly:
+ 144++9CA8 E6 14            db 230, 20
+ 145++9CAA
+ 146++9CAA              ColdStoreEnemyColors5_8:
+ 147++9CAA 03 00 00 00      DEFB MAGENTA, NONE, NONE, NONE     ; Colori per nemici 5-8
+ 148++9CAE
+ 149++9CAE              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+ 150++9CAE              ColdStoreLift:
+ 151++9CAE 00 00 00 00      DEFB 0, 0, 0, 0
+ 152++9CB2
+ 153++9CB2              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+ 154++9CB2              ColdStoreHLift:
+ 155++9CB2 00 00 00 00      DEFB 0, 0, 0, 0
+ 156++9CB6
 # file closed: rooms/ColdStore.asm
   31+ 9CB6                  include "../rooms/EastWallBase.asm"                ; ID 25
 # file opened: rooms/EastWallBase.asm
@@ -19740,8 +19811,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  130++97ED 80 1C 60 30      DEFB $80, RUOTA, 96, 48, 192
  130++97F1 C0
  131++97F2              BackStairwayEnemy3:
- 132++97F2 C0 0F 18 00      DEFB $C0, FACCIA_PALLA, 24, 0, 64
- 132++97F6 40
+ 132++97F2 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 132++97F6 00
  133++97F7              BackStairwayEnemy4:
  134++97F7 00 00 00 00      DEFB 0, 0, 0, 0, 0
  134++97FB 00
@@ -19808,159 +19879,176 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   31++981E
   32++981E              ; Room layout for Room  (BackDoor)
   33++981E              BackDoorLayout:
-  34++981E 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0	;Room layout
-  34++9822 A0 00 00 00
-  35++9826 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  35++982A A0 00 00 00
-  36++982E 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  36++9832 A0 00 00 00
-  37++9836 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  37++983A A0 00 00 00
-  38++983E 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  38++9842 A0 00 00 00
-  39++9846 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  39++984A A0 00 00 00
-  40++984E 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  40++9852 A0 00 00 00
-  41++9856 00 00 00 00  	DEFB 0,0,0,0,160,0,0,0
-  41++985A A0 00 00 00
-  42++985E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  42++9862 00 00 00 00
-  43++9866 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  43++986A 00 00 00 00
-  44++986E 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  44++9872 00 00 00 00
-  45++9876 00 00 00 05  	DEFB 0,0,0,5,85,85,85,85
-  45++987A 55 55 55 55
-  46++987E 00 00 00 2A  	DEFB 0,0,0,42,160,0,0,0
-  46++9882 A0 00 00 00
-  47++9886 00 00 00 AA  	DEFB 0,0,0,170,160,0,0,0
-  47++988A A0 00 00 00
-  48++988E 00 00 02 AA  	DEFB 0,0,2,170,160,0,0,0
-  48++9892 A0 00 00 00
-  49++9896 00 00 0A AA  	DEFB 0,0,10,170,160,0,0,0
-  49++989A A0 00 00 00
-  50++989E
-  51++989E              BackDoorTile:
-  52++989E              ;The next 32 bytes are copied to 32896 and specify the room name.
-  53++989E 20 20 20 20      DEFM "            Back Door           "   ;Room name
-  53++98A2 20 20 20 20
-  53++98A6 20 20 20 20
-  53++98AA 42 61 63 6B
-  53++98AE 20 44 6F 6F
-  53++98B2 72 20 20 20
-  53++98B6 20 20 20 20
-  53++98BA 20 20 20 20
-  54++98BE
-  55++98BE              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
-  56++98BE              BackDoorBackground:
-  57++98BE 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
-  57++98C2 00 00 00 00
-  57++98C6 00
-  58++98C7
-  59++98C7              BackDoorFloor:
-  60++98C7 03 FF FF FF      DEFB 3,255,255,255,170,85,170,85,0     ; Floor Solid
-  60++98CB AA 55 AA 55
-  60++98CF 00
-  61++98D0
-  62++98D0              BackDoorWall:
-  63++98D0 26 69 D2 A5      DEFB 38,105,210,165,75,150,45,90,180  ; Wall Solid
-  63++98D4 4B 96 2D 5A
-  63++98D8 B4
-  64++98D9
-  65++98D9              BackDoorNasty:
-  66++98D9 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
-  66++98DD 00 00 00 00
-  66++98E1 00
-  67++98E2
-  68++98E2              BackDoorRamp:
-  69++98E2 07 03 03 0D      DEFB 7,3,3,13,15,54,61,218,244       ; Ramp Solid
-  69++98E6 0F 36 3D DA
-  69++98EA F4
-  70++98EB
-  71++98EB              BackDoorConveyor:
-  72++98EB 22 F0 F0 F0      DEFB 34,240,240,240,240,102,102,0,0                  ; Conveyor Solid
-  72++98EF F0 66 66 00
-  72++98F3 00
-  73++98F4
-  74++98F4              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
-  75++98F4              BackDoorConveyorData:
-  76++98F4 01               DEFB 1	                                ;Direction (right)
-  77++98F5 F2 5F            DEFW 24562	                                ;Location in the attribute buffer at 24064: (15,12)
-  78++98F7 0E               DEFB 14	                                ;Length
-  79++98F8
-  80++98F8              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
-  81++98F8              BackDoorRampData:
-  82++98F8 01               DEFB 1	                                ;Direction (up to the right)
-  83++98F9 E9 5F            DEFW 24553                              ;Location in the attribute buffer at 24064: (14,7)
-  84++98FB 05               DEFB 5	                                ;Length
-  85++98FC
-  86++98FC              ;The next byte is copied to 32990 and specifies the border colour.
-  87++98FC              BackDoorBorderColor:
-  88++98FC 01               DEFB 1	                                ;Border colour
-  89++98FD
-  90++98FD              ;The next two bytes are copied to 32991, but are not used.
-  91++98FD              BackDoorReserved:
-  92++98FD 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Enemy colors
-  93++9901
-  94++9901              ;The next eight bytes are copied to 32993 and define the item graphic.
-  95++9901              BackDoorItem:
-  96++9901 00 00 00 00      DEFB 0,0,0,0,0,0,0,0                ;Item graphic
-  96++9905 00 00 00 00
-  97++9909
-  98++9909              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
-  99++9909              BackDoorDirection:
- 100++9909 FF           	DEFB BLOCK	;Room to the left (The Off Licence)
- 101++990A              	ROOM RoomsListTable.BackStairwayLayout		;Room to the right (Back Stairway)
- 101++990A 32          >        db (RoomsListTable.BackStairwayLayout - RoomsListTable) / 2
- 102++990B              	ROOM RoomsListTable.WestBedroomLayout		;Room above (West Bedroom)
- 102++990B 35          >        db (RoomsListTable.WestBedroomLayout - RoomsListTable) / 2
- 103++990C              	ROOM RoomsListTable.ToolShedLayout		;Room below (Tool  Shed)
- 103++990C 31          >        db (RoomsListTable.ToolShedLayout - RoomsListTable) / 2
- 104++990D
- 105++990D              BackDoorUnused:
- 106++990D 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
- 107++990E
- 108++990E              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
- 109++990E              BackDoorEnemy1:
- 110++990E 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 110++9912 00
- 111++9913              BackDoorEnemy2:
- 112++9913 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 112++9917 00
- 113++9918              BackDoorEnemy3:
- 114++9918 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 114++991C 00
- 115++991D              BackDoorEnemy4:
- 116++991D 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 116++9921 00
- 117++9922              BackDoorEnemy5:
- 118++9922 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 118++9926 00
- 119++9927              BackDoorEnemy6:
- 120++9927 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 120++992B 00
- 121++992C              BackDoorEnemy7:
- 122++992C 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 122++9930 00
- 123++9931              BackDoorEnemy8:
- 124++9931 00 00 00 00      DEFB 0, 0, 0, 0, 0
- 124++9935 00
- 125++9936
- 126++9936              BackDoorPosWilly:
- 127++9936 C8 3C            db 200, 60                     ; Posizione di Willy
- 128++9938
- 129++9938              BackDoorEnemyColors5_8:
- 130++9938 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
- 131++993C
- 132++993C              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
- 133++993C              BackDoorLift:
- 134++993C 00 00 00 00      DEFB 0, 0, 0, 0
- 135++9940
- 136++9940              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
- 137++9940              BackDoorHLift:
- 138++9940 00 00 00 00      DEFB 0, 0, 0, 0
- 139++9944
+  34++981E              	;DEFB 0,0,0,0,160,0,0,0	;Room layout
+  35++981E              	;DEFB 0,0,0,0,160,0,0,0
+  36++981E              	;DEFB 0,0,0,0,160,0,0,0
+  37++981E              	;DEFB 0,0,0,0,160,0,0,0
+  38++981E              	;DEFB 0,0,0,0,160,0,0,0
+  39++981E              	;DEFB 0,0,0,0,160,0,0,0
+  40++981E              	;DEFB 0,0,0,0,160,0,0,0
+  41++981E              	;DEFB 0,0,0,0,160,0,0,0
+  42++981E              	;DEFB 0,0,0,0,0,0,0,0
+  43++981E              	;DEFB 0,0,0,0,0,0,0,0
+  44++981E              	;DEFB 0,0,0,0,0,0,0,0
+  45++981E              	;DEFB 0,0,0,5,85,85,85,85
+  46++981E              	;DEFB 0,0,0,42,160,0,0,0
+  47++981E              	;DEFB 0,0,0,170,160,0,0,0
+  48++981E              	;DEFB 0,0,2,170,160,0,0,0
+  49++981E              	;DEFB 0,0,10,170,160,0,0,0
+  50++981E
+  51++981E 00 05 50 00      defb %00000000, %00000101, %01010000, %00000000, %10100000, %00000000, %00000000, %00000000 ; Riga 0
+  51++9822 A0 00 00 00
+  52++9826 00 51 55 00      defb %00000000, %01010001, %01010101, %00000000, %10100000, %00000000, %00000000, %00000000 ; Riga 1
+  52++982A A0 00 00 00
+  53++982E 01 44 55 40      defb %00000001, %01000100, %01010101, %01000000, %00000000, %00000000, %00000000, %00000000 ; Riga 2
+  53++9832 00 00 00 00
+  54++9836 05 55 55 50      defb %00000101, %01010101, %01010101, %01010000, %00000000, %00000000, %00000000, %00000000 ; Riga 3
+  54++983A 00 00 00 00
+  55++983E 11 01 40 50      defb %00010001, %00000001, %01000000, %01010000, %00000000, %00000000, %00000000, %00000000 ; Riga 4
+  55++9842 00 00 00 00
+  56++9846 14 10 04 14      defb %00010100, %00010000, %00000100, %00010100, %00000000, %00000000, %00000000, %00000000 ; Riga 5
+  56++984A 00 00 00 00
+  57++984E 50 11 44 15      defb %01010000, %00010001, %01000100, %00010101, %00000000, %00000000, %00000000, %00000000 ; Riga 6
+  57++9852 00 00 00 00
+  58++9856 45 05 50 55      defb %01000101, %00000101, %01010000, %01010101, %00000000, %00000000, %00000000, %00000000 ; Riga 7
+  58++985A 00 00 00 00
+  59++985E 11 51 45 45      defb %00010001, %01010001, %01000101, %01000101, %00000000, %00000000, %00000000, %00000000 ; Riga 8
+  59++9862 00 00 00 00
+  60++9866 44 44 15 00      defb %01000100, %01000100, %00010101, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 9
+  60++986A 00 00 00 00
+  61++986E 11 55 55 00      defb %00010001, %01010101, %01010101, %00000000, %00000000, %00000000, %00000000, %00000000 ; Riga 10
+  61++9872 00 00 00 00
+  62++9876 15 04 10 05      defb %00010101, %00000100, %00010000, %00000101, %01010101, %01010101, %01010101, %01010101 ; Riga 11
+  62++987A 55 55 55 55
+  63++987E 05 40 00 2A      defb %00000101, %01000000, %00000000, %00101010, %10101010, %10100000, %00000000, %00000000 ; Riga 12
+  63++9882 AA A0 00 00
+  64++9886 01 50 00 AA      defb %00000001, %01010000, %00000000, %10101010, %10101010, %10100000, %00000000, %00000000 ; Riga 13
+  64++988A AA A0 00 00
+  65++988E 00 45 02 AA      defb %00000000, %01000101, %00000010, %10101010, %10101010, %10100000, %00000000, %00000000 ; Riga 14
+  65++9892 AA A0 00 00
+  66++9896 00 05 0A AA      defb %00000000, %00000101, %00001010, %10101010, %10101010, %10100000, %00000000, %00000000 ; Riga 15
+  66++989A AA A0 00 00
+  67++989E
+  68++989E              BackDoorTile:
+  69++989E              ;The next 32 bytes are copied to 32896 and specify the room name.
+  70++989E 20 20 20 20      DEFM "            Back Door           "   ;Room name
+  70++98A2 20 20 20 20
+  70++98A6 20 20 20 20
+  70++98AA 42 61 63 6B
+  70++98AE 20 44 6F 6F
+  70++98B2 72 20 20 20
+  70++98B6 20 20 20 20
+  70++98BA 20 20 20 20
+  71++98BE
+  72++98BE              ;The next 54 bytes are copied to 32928 and contain the attributes and graphic data for the tiles used to build the room.
+  73++98BE              BackDoorBackground:
+  74++98BE 07 00 00 00      DEFB 7,0,0,0,0,0,0,0,0	            ;Background
+  74++98C2 00 00 00 00
+  74++98C6 00
+  75++98C7
+  76++98C7              BackDoorFloor:
+  77++98C7 03 FF FF FF      DEFB 3,255,255,255,170,85,170,85,0     ; Floor Solid
+  77++98CB AA 55 AA 55
+  77++98CF 00
+  78++98D0
+  79++98D0              BackDoorWall:
+  80++98D0 26 69 D2 A5      DEFB 38,105,210,165,75,150,45,90,180  ; Wall Solid
+  80++98D4 4B 96 2D 5A
+  80++98D8 B4
+  81++98D9
+  82++98D9              BackDoorNasty:
+  83++98D9 FF 00 00 00      DEFB 255,0,0,0,0,0,0,0,0  ; Nastry
+  83++98DD 00 00 00 00
+  83++98E1 00
+  84++98E2
+  85++98E2              BackDoorRamp:
+  86++98E2 07 03 03 0D      DEFB 7,3,3,13,15,54,61,218,244       ; Ramp Solid
+  86++98E6 0F 36 3D DA
+  86++98EA F4
+  87++98EB
+  88++98EB              BackDoorConveyor:
+  89++98EB 22 F0 F0 F0      DEFB 34,240,240,240,240,102,102,0,0                  ; Conveyor Solid
+  89++98EF F0 66 66 00
+  89++98F3 00
+  90++98F4
+  91++98F4              ;The next four bytes are copied to 32982 and specify the direction, location and length of the conveyor.
+  92++98F4              BackDoorConveyorData:
+  93++98F4 01               DEFB 1	                                ;Direction (right)
+  94++98F5 F2 5F            DEFW 24562	                                ;Location in the attribute buffer at 24064: (15,12)
+  95++98F7 0E               DEFB 14	                                ;Length
+  96++98F8
+  97++98F8              ;The next four bytes are copied to 32986 and specify the direction, location and length of the ramp.
+  98++98F8              BackDoorRampData:
+  99++98F8 01               DEFB 1	                                ;Direction (up to the right)
+ 100++98F9 E9 5F            DEFW 24553                              ;Location in the attribute buffer at 24064: (14,7)
+ 101++98FB 05               DEFB 5	                                ;Length
+ 102++98FC
+ 103++98FC              ;The next byte is copied to 32990 and specifies the border colour.
+ 104++98FC              BackDoorBorderColor:
+ 105++98FC 01               DEFB 1	                                ;Border colour
+ 106++98FD
+ 107++98FD              ;The next two bytes are copied to 32991, but are not used.
+ 108++98FD              BackDoorReserved:
+ 109++98FD 02 00 00 00      DEFB RED, NONE, NONE, NONE     ; Enemy colors
+ 110++9901
+ 111++9901              ;The next eight bytes are copied to 32993 and define the item graphic.
+ 112++9901              BackDoorItem:
+ 113++9901 00 00 00 00      DEFB 0,0,0,0,0,0,0,0                ;Item graphic
+ 113++9905 00 00 00 00
+ 114++9909
+ 115++9909              ;The next four bytes are copied to 33001 and specify the rooms to the left, to the right, above and below.
+ 116++9909              BackDoorDirection:
+ 117++9909 FF           	DEFB BLOCK	;Room to the left (The Off Licence)
+ 118++990A              	ROOM RoomsListTable.BackStairwayLayout		;Room to the right (Back Stairway)
+ 118++990A 32          >        db (RoomsListTable.BackStairwayLayout - RoomsListTable) / 2
+ 119++990B              	ROOM RoomsListTable.WestBedroomLayout		;Room above (West Bedroom)
+ 119++990B 35          >        db (RoomsListTable.WestBedroomLayout - RoomsListTable) / 2
+ 120++990C              	ROOM RoomsListTable.ToolShedLayout		;Room below (Tool  Shed)
+ 120++990C 31          >        db (RoomsListTable.ToolShedLayout - RoomsListTable) / 2
+ 121++990D
+ 122++990D              BackDoorUnused:
+ 123++990D 00               DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
+ 124++990E
+ 125++990E              ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
+ 126++990E              BackDoorEnemy1:
+ 127++990E C0 0F B4 00      DEFB $C0, FACCIA_PALLA, 180, 0, 64
+ 127++9912 40
+ 128++9913              BackDoorEnemy2:
+ 129++9913 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 129++9917 00
+ 130++9918              BackDoorEnemy3:
+ 131++9918 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 131++991C 00
+ 132++991D              BackDoorEnemy4:
+ 133++991D 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 133++9921 00
+ 134++9922              BackDoorEnemy5:
+ 135++9922 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 135++9926 00
+ 136++9927              BackDoorEnemy6:
+ 137++9927 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 137++992B 00
+ 138++992C              BackDoorEnemy7:
+ 139++992C 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 139++9930 00
+ 140++9931              BackDoorEnemy8:
+ 141++9931 00 00 00 00      DEFB 0, 0, 0, 0, 0
+ 141++9935 00
+ 142++9936
+ 143++9936              BackDoorPosWilly:
+ 144++9936 C8 3C            db 200, 60                     ; Posizione di Willy
+ 145++9938
+ 146++9938              BackDoorEnemyColors5_8:
+ 147++9938 00 00 00 00      DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+ 148++993C
+ 149++993C              ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
+ 150++993C              BackDoorLift:
+ 151++993C 00 00 00 00      DEFB 0, 0, 0, 0
+ 152++9940
+ 153++9940              ; Offset 290: Horizontal Lift Data (4 bytes: Active/Dir, Col, Row, Delta X)
+ 154++9940              BackDoorHLift:
+ 155++9940 00 00 00 00      DEFB 0, 0, 0, 0
+ 156++9944
 # file closed: rooms/BackDoor.asm
   28+ 9944                  include "../rooms/WestWing.asm"                    ; ID 52
 # file opened: rooms/WestWing.asm

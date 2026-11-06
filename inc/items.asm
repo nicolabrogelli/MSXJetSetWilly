@@ -39,7 +39,7 @@ ItemsTable:
     ITEM RoomsListTable.CuckoosNestLayout, 15, 7, MAGENTA, 0
 
     ; Stanza 10 (The Front Door)
-    ITEM RoomsListTable.TheFrontDoorLayout, 11, 4, 43, 0                 ; Paper = CYAN (5), Ink = MAGENTA (3)
+    ITEM RoomsListTable.TheFrontDoorLayout, 25, 4, 43, 0                 ; Paper = CYAN (5), Ink = MAGENTA (3)
 
     ; Stanza 12 (Tree Top)
     ITEM RoomsListTable.TreeTopLayout, 16, 3, GREEN, 0
@@ -80,7 +80,7 @@ ItemsTable:
     ITEM RoomsListTable.ColdStoreLayout, 3, 2, (BLUE * 8) + MAGENTA, 0
     ITEM RoomsListTable.ColdStoreLayout, 9, 4, (BLUE * 8) + GREEN, 0
     ITEM RoomsListTable.ColdStoreLayout, 9, 7, (BLUE * 8) + CYAN, 0
-    ITEM RoomsListTable.ColdStoreLayout, 9, 10, (BLUE * 8) + YELLOW, 0
+    ITEM RoomsListTable.ColdStoreLayout, 17, 9, (BLUE * 8) + YELLOW, 0
 
     ; Stanza 27 (The Chapel)
     ITEM RoomsListTable.TheChapelLayout, 29, 6, MAGENTA, 0
