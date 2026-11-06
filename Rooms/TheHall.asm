@@ -111,7 +111,7 @@ TheHallEnemy1:
 TheHallEnemy2:
     DEFB $C0, CANDELABRO, 80, 48, 60         
 TheHallEnemy3:
-    DEFB $80, UCCELLO, 72, 80, 136        
+    DEFB $80, STREGA, 72, 80, 136        
 TheHallEnemy4:
     DEFB 0, 0, 0, 0, 0        
 TheHallEnemy5:

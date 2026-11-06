@@ -138,3 +138,5 @@ VATER:          EQU 42
 WC:             EQU 43  
 PACMAN:         EQU 44  
 BERSAGLIO:      EQU 45  
+STREGA:         EQU 46
+PESCE:          EQU 47

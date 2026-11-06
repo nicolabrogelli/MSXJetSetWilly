@@ -89,7 +89,7 @@ SwimmingPoolBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 SwimmingPoolReserved:
-    DEFB (CYAN * 8) + YELLOW, (CYAN * 8) + YELLOW, NONE, NONE     ; Enemy colors
+    DEFB (CYAN * 8) + YELLOW, (CYAN * 8) + YELLOW, (CYAN * 8) + RED, MAGENTA     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 SwimmingPoolItem:
@@ -107,13 +107,13 @@ SwimmingPoolUnused:
 
 ;The next eight pairs of bytes are copied to 33008 and specify the entities (ropes, arrows, guardians) in this room.
 SwimmingPoolEnemy1:
-    DEFB $80, FRATE, 40, 104, 96    
+    DEFB 0, 0, 0, 0, 0    
 SwimmingPoolEnemy2:
-    DEFB $80, FRATE, 40, 104, 96 
+    DEFB $80, PESCE, 40, 104, 96 
 SwimmingPoolEnemy3:
-    DEFB 0, 0, 0, 0, 0
+    DEFB $80, PESCE, 120, 104, 184
 SwimmingPoolEnemy4:
-    DEFB 0, 0, 0, 0, 0
+    DEFB $80, STREGA, 48, 48, 184
 SwimmingPoolEnemy5:
     DEFB 0, 0, 0, 0, 0
 SwimmingPoolEnemy6:

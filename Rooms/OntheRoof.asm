@@ -97,7 +97,7 @@ OntheRoofUnused:
     DEFB 0                          ; Padding byte to keep Enemy1 offset at 240
 
 OntheRoofEnemy1:
-    DEFB $80, UCCELLO, 10, 30, 192  
+    DEFB $80, STREGA, 10, 30, 192  
 OntheRoofEnemy2:
     DEFB 0, 0, 0, 0, 0  
 OntheRoofEnemy3:
