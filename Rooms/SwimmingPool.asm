@@ -113,9 +113,9 @@ SwimmingPoolEnemy2:
 SwimmingPoolEnemy3:
     DEFB $80, PESCE, 120, 104, 184
 SwimmingPoolEnemy4:
-    DEFB $80, STREGA, 48, 48, 184
-SwimmingPoolEnemy5:
     DEFB 0, 0, 0, 0, 0
+SwimmingPoolEnemy5:
+    DEFB $80, GRANCHIO, 48, 80, 184
 SwimmingPoolEnemy6:
     DEFB 0, 0, 0, 0, 0
 SwimmingPoolEnemy7:
@@ -127,7 +127,7 @@ SwimmingPoolPosWilly:
     db 225, 80                     ; Posizione di Willy
     
 SwimmingPoolEnemyColors5_8:
-    DEFB NONE, NONE, NONE, NONE     ; Colori per nemici 5-8
+    DEFB RED, NONE, NONE, NONE     ; Colori per nemici 5-8
 
 ; Offset 286: Lift Data (4 bytes: Active/Dir, Col, Row, Delta Y)
 SwimmingPoolLift:

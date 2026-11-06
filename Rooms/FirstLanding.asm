@@ -109,7 +109,7 @@ FirstLandingUnused:
 FirstLandingEnemy1:
     DEFB $80, FRATE, 192, 96, 235  
 FirstLandingEnemy2:
-    DEFB $80, UCCELLO, 50, 70, 120  
+    DEFB $80, PIPISTRELLO, 50, 70, 120  
 FirstLandingEnemy3:
     DEFB 0, 0, 0, 0, 0
 FirstLandingEnemy4:

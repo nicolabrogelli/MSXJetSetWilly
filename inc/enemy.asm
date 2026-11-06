@@ -6,7 +6,7 @@
 ; Struttura dati per i nemici attivi della stanza corrente (RAM)
 ; 8 slot, 11 byte ciascuno:
 ; Offset 0: Flags (Active, Vertical, Phase)
-; Offset 1: Sprite Type (0..31)
+; Offset 1: Sprite Type (0..127)
 ; Offset 2: Current X
 ; Offset 3: Current Y
 ; Offset 4: Min Limit
@@ -519,16 +519,21 @@ EnemySpriteTable:
     dw PesceSpriteLeft, PesceSpriteRight            ; 47 PESCE
     dw MagoSpriteLeft, MagoSpriteRight              ; 48 MAGO
     dw SvegliaSprite, SvegliaSprite                 ; 49 SVEGLIA
+    dw FantasmaSpriteLeft, FantasmaSpriteRight      ; 50 FANTASMA
+    dw PipistrelloSprite, PipistrelloSprite         ; 51 PIPISTRELLO
+    dw GranchioSprite, GranchioSprite               ; 52 GRANCHIO
+    dw ScheletroSpriteLeft, ScheletroSpriteRight    ; 53 SCHELETRO
+    dw PecoraSpriteLeft, PecoraSpriteRight          ; 54 PECORA
 
 Enemy_DrawSingleSlot:
     push bc
     push de
     push hl
 
-    ; Determina quale sprite usare basato sul tipo (Offset 1, Bit 5-0)
+    ; Determina quale sprite usare basato sul tipo (Offset 1, Bit 6-0)
     ld   a, (ix+1)
-    and  $3F
-    cp   50
+    and  $7F
+    cp   55
     jr   c, .type_ok
     xor  a
 .type_ok:
@@ -641,7 +646,7 @@ Enemy_Update:
     
     ; 1. Aggiorna Anim State
     ld   a, (ix+1)         ; Sprite Type (Offset 1)
-    and  $3F               ; Tipo
+    and  $7F               ; Tipo
     cp   13                ; Tipo 13 = Canguro?
     jr   z, .canguro_anim
     cp   11                ; Tipo 11 = Soldato?

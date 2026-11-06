@@ -142,3 +142,8 @@ STREGA:         EQU 46
 PESCE:          EQU 47
 MAGO:           EQU 48
 SVEGLIA:        EQU 49
+FANTASMA:       EQU 50
+PIPISTRELLO:    EQU 51
+GRANCHIO:       EQU 52
+SCHELETRO:      EQU 53
+PECORA:         EQU 54
