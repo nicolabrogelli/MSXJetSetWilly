@@ -140,3 +140,5 @@ PACMAN:         EQU 44
 BERSAGLIO:      EQU 45  
 STREGA:         EQU 46
 PESCE:          EQU 47
+MAGO:           EQU 48
+SVEGLIA:        EQU 49

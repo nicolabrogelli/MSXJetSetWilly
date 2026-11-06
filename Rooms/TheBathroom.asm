@@ -101,7 +101,7 @@ TheBathroomBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 TheBathroomReserved:
-    DEFB 4, WHITE, 0, 0     ; Enemy colors
+    DEFB 4, WHITE, YELLOW, CYAN     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 TheBathroomItem:
@@ -123,9 +123,9 @@ TheBathroomEnemy1:
 TheBathroomEnemy2:
     DEFB $B0, WC, 223, 104, 223    
 TheBathroomEnemy3:
-    DEFB 0, 0, 0, 0, 0         
+    DEFB 0, 0, 0, 0, 0; $80, MAGO, 16, 104, 96         
 TheBathroomEnemy4:
-    DEFB 0, 0, 0, 0, 0       
+    DEFB 0, 0, 0, 0, 0; $C0, SVEGLIA, 160, 48, 88       
 TheBathroomEnemy5:
     DEFB 0, 0, 0, 0, 0
 TheBathroomEnemy6:

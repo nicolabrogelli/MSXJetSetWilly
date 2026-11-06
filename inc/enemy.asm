@@ -517,6 +517,8 @@ EnemySpriteTable:
     dw BersaglioSpriteLeft, BersaglioSpriteRight    ; 45 BERSAGLIO 
     dw StregaSpriteLeft, StregaSpriteRight          ; 46 STREGA
     dw PesceSpriteLeft, PesceSpriteRight            ; 47 PESCE
+    dw MagoSpriteLeft, MagoSpriteRight              ; 48 MAGO
+    dw SvegliaSprite, SvegliaSprite                 ; 49 SVEGLIA
 
 Enemy_DrawSingleSlot:
     push bc
@@ -526,7 +528,7 @@ Enemy_DrawSingleSlot:
     ; Determina quale sprite usare basato sul tipo (Offset 1, Bit 5-0)
     ld   a, (ix+1)
     and  $3F
-    cp   48
+    cp   50
     jr   c, .type_ok
     xor  a
 .type_ok:
