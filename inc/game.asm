@@ -876,6 +876,14 @@ TriggerGameOver:
     call PrintStringTable
 
 
+    ; Un tasto tenuto premuto dal gioco (es. Space per il salto) non deve
+    ; saltare la domanda: attende il rilascio prima di accettare la scelta
+.game_over_release:
+    ei
+    halt
+    call Title_IsStartPressed
+    jr   c, .game_over_release
+
     ; Attesa scelta Y / N / Space / Return
 .game_over_choice:
     halt
