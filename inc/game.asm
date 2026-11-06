@@ -13,6 +13,8 @@ title_str_ctrl_1:   db "ARROWS:MOVE SPACE:JUMP"
 ;title_str_ctrl_2:   db "Z: JUMP   ENTER: START"
 title_str_ctrl_2:   db "ENTER: START          "
 title_str_credit:   db "2026 8BIT SOFTWARE PROJECT"
+title_str_standard: db "< WILLY: STANDARD >"
+title_str_pyjama:   db "< WILLY: PYJAMAS  >"
 
 game_over_str:      db "GAME OVER"
 
@@ -141,16 +143,13 @@ ShowTitleScreen:
     ld   hl, TitleTable1
     call PrintStringTable
 
-    ; Disegna Willy a X=104, Y=56
-    ld   bc, $3868
-    ld   ix, Willy + (0 * 8)
-    call Gfx_DrawPixelSprite8x8
-    ld   bc, $4068
-    ld   ix, Willy + (1 * 8)
-    call Gfx_DrawPixelSprite8x8
-    ld   bc, $3868
-    ld   a, WHITE | $40
-    call Gfx_SetEnemyColorAttributes
+    ; Copia in RAM lo sprite selezionato e disegna Willy a X=104, Y=56
+    call Title_LoadWillySprite
+    call Title_DrawWilly
+
+    ; Una direzione tenuta premuta entrando nel titolo non deve cambiare sprite
+    ld   a, 1
+    ld   (title_dir_prev), a
 
     ; Disegna Maria / VecchiaSprite a X=136, Y=56
     ld   bc, $3888
@@ -162,11 +161,14 @@ ShowTitleScreen:
 
     ld   hl, TitleTable2
     call PrintStringTable
+    call Title_PrintSpriteOption
 
     ; Ciclo attesa pressione tasto (Space, Return, Joystick Trigger)
 .title_wait_loop:
     ei
     halt
+
+    call Title_CheckSpriteToggle
 
     ; Lampeggia "PRESS SPACE / FIRE KEY"
     ld   d, $B1
@@ -221,6 +223,113 @@ ShowTitleScreen:
     call VDP_ClearScreenBlack
     call ResetFullGameState
     jp   LoadRoomAndRestart
+
+;---------------------------------------------------------------------------
+; Title_LoadWillySprite
+; Copia in RAM (Willy) il set selezionato da willy_sprite_sel.
+; Richiede il Banco 3 mappato in Pagina 2.
+;---------------------------------------------------------------------------
+Title_LoadWillySprite:
+    ld   hl, WillySpriteStandard
+    ld   a, (willy_sprite_sel)
+    or   a
+    jr   z, .copy
+    ld   hl, WillySpritePyjama
+.copy:
+    ld   de, Willy
+    ld   bc, WILLY_SPRITE_SIZE
+    ldir
+    ret
+
+;---------------------------------------------------------------------------
+; Title_DrawWilly
+; Ridisegna Willy nella schermata iniziale a X=104, Y=56
+;---------------------------------------------------------------------------
+Title_DrawWilly:
+    ld   bc, $3868
+    call Gfx_ClearPixelSprite8x8
+    ld   bc, $4068
+    call Gfx_ClearPixelSprite8x8
+
+    ld   bc, $3868
+    ld   ix, Willy + (0 * 8)
+    call Gfx_DrawPixelSprite8x8
+    ld   bc, $4068
+    ld   ix, Willy + (1 * 8)
+    call Gfx_DrawPixelSprite8x8
+    ld   bc, $3868
+    ld   a, WHITE | $40
+    jp   Gfx_SetEnemyColorAttributes
+
+;---------------------------------------------------------------------------
+; Title_PrintSpriteOption
+; Stampa alla riga 13 il nome dello sprite selezionato
+;---------------------------------------------------------------------------
+Title_PrintSpriteOption:
+    ld   hl, title_str_standard
+    ld   a, (willy_sprite_sel)
+    or   a
+    jr   z, .print
+    ld   hl, title_str_pyjama
+.print:
+    ld   b, 13
+    ld   c, 6
+    ld   e, 19
+    ld   d, $F1
+    jp   VDP_PrintString
+
+;---------------------------------------------------------------------------
+; Title_CheckSpriteToggle
+; Frecce sinistra/destra o joystick: alterna lo sprite di Willy.
+; Una pressione prolungata conta una sola volta.
+;---------------------------------------------------------------------------
+Title_CheckSpriteToggle:
+    ; Frecce: Row 8, Bit 4 = Sinistra, Bit 7 = Destra (attivi bassi)
+    ld   a, 8
+    call SNSMAT
+    and  $90
+    cp   $90
+    jr   nz, .pressed
+
+    ld   a, 1
+    call .read_stick
+    jr   c, .pressed
+    ld   a, 2
+    call .read_stick
+    jr   c, .pressed
+
+    xor  a
+    ld   (title_dir_prev), a
+    ret
+
+.pressed:
+    ld   a, (title_dir_prev)
+    or   a
+    ret  nz
+    inc  a
+    ld   (title_dir_prev), a
+
+    ld   a, (willy_sprite_sel)
+    xor  1
+    ld   (willy_sprite_sel), a
+
+    call Title_LoadWillySprite
+    call Title_DrawWilly
+    jp   Title_PrintSpriteOption
+
+; Input: A = porta joystick. Output: Carry = direzione sinistra o destra
+; (2..4 = destra, 6..8 = sinistra, diagonali comprese)
+.read_stick:
+    call GTSTCK
+    cp   2
+    jr   c, .no_stick
+    cp   5
+    jr   z, .no_stick
+    scf
+    ret
+.no_stick:
+    or   a
+    ret
 
 ;---------------------------------------------------------------------------
 ; ResetFullGameState

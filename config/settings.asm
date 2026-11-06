@@ -60,7 +60,8 @@ ENABLE_MASTER_BEDROOM_VECCHIA EQU 1
 ENABLE_VICTORY_SCREEN EQU 1
     ENDIF
 
-    ; Sprite di Willy: 0 = attuale (cappello), 1 = pigiama con berretto da notte
+    ; Sprite di Willy predefinito all'accensione (si cambia nella schermata iniziale):
+    ; 0 = standard (cappello), 1 = pigiama con berretto da notte
     IFNDEF ENABLE_WILLY_PYJAMA_SPRITE
 ENABLE_WILLY_PYJAMA_SPRITE EQU 1
     ENDIF

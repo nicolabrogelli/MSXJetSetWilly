@@ -91,6 +91,9 @@ HLIFT_SPEED:                EQU 2
 LIFT_ID_V:                  EQU 1       ; willy_on_lift: a bordo dell'ascensore verticale
 LIFT_ID_H:                  EQU 2       ; willy_on_lift: a bordo dell'ascensore orizzontale
 
+; --- Sprite di Willy ---
+WILLY_SPRITE_SIZE:          EQU 64      ; 8 tile da 8 byte
+
 ; ID Guardiani / Nemici
 LAMETTA:        EQU 0
 SEGA:           EQU 1

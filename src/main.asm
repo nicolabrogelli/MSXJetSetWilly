@@ -92,7 +92,11 @@ Begin:
     ; 6. Installa l'hook VBlank su H.TIMI ($FD9F) per il timing a 50Hz
     call InstallVBlankHook
 
-    ; 7. Mostra la schermata iniziale (Title Screen)
+    ; 7. Imposta lo sprite di Willy predefinito (modificabile nel titolo)
+    ld   a, ENABLE_WILLY_PYJAMA_SPRITE
+    ld   (willy_sprite_sel), a
+
+    ; 8. Mostra la schermata iniziale (Title Screen)
     jp   ShowTitleScreen
 
     ; --- Tabelle Risorse Stanze (RoomsListTable, RoomsBankTable) ---

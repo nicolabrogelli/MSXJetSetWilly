@@ -150,7 +150,12 @@ hlift_mask:             EQU hlift_mask0 + 1     ; 1 byte: temp disegno - mascher
 hlift_color:            EQU hlift_mask + 1      ; 1 byte: temp disegno - colore cella corrente
 hlift_pat:              EQU hlift_color + 1     ; 8 byte: bitmap Wall ruotato
 
-__RAM_VARS_END:         EQU hlift_pat + 8
+; --- Sprite di Willy selezionato nella schermata iniziale ---
+Willy:                  EQU hlift_pat + 8       ; 64 byte: set copiato dal Banco 3
+willy_sprite_sel:       EQU Willy + WILLY_SPRITE_SIZE ; 1 byte: 0 = standard, 1 = pigiama
+title_dir_prev:         EQU willy_sprite_sel + 1 ; 1 byte: direzione premuta nel frame precedente
+
+__RAM_VARS_END:         EQU title_dir_prev + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 
