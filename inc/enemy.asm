@@ -436,6 +436,12 @@ Enemy_RenderRoom:
     
     ; Disegna il nemico nella NUOVA posizione (applica anche gli attributi colore)
     call Enemy_DrawSingleSlot
+
+    ; Ragno: disegna il filo (usa Old X, quindi prima di aggiornarlo)
+    ld   a, (ix+1)
+    and  $7F
+    cp   RAGNO
+    call z, Ragno_DrawThread
     
     ; Controlla se la NUOVA posizione del guardiano si sovrappone a Willy
     ld   c, (ix+2)         ; C = Current X
@@ -524,6 +530,7 @@ EnemySpriteTable:
     dw GranchioSprite, GranchioSprite               ; 52 GRANCHIO
     dw ScheletroSpriteLeft, ScheletroSpriteRight    ; 53 SCHELETRO
     dw PecoraSpriteLeft, PecoraSpriteRight          ; 54 PECORA
+    dw RagnoSprite, RagnoSprite                     ; 55 RAGNO
 
 Enemy_DrawSingleSlot:
     push bc
@@ -533,7 +540,7 @@ Enemy_DrawSingleSlot:
     ; Determina quale sprite usare basato sul tipo (Offset 1, Bit 6-0)
     ld   a, (ix+1)
     and  $7F
-    cp   55
+    cp   56
     jr   c, .type_ok
     xor  a
 .type_ok:
@@ -769,4 +776,99 @@ Enemy_Update:
     pop  bc
     pop  de
     pop  hl
+    ret
+
+; -------------------------------------------------------------------
+; Ragno_DrawThread
+; Disegna il filo del ragno, da Min Limit (punto di aggancio) fino al corpo.
+; Input: IX = slot del ragno (chiamare PRIMA di aggiornare Old X/Old Y)
+;
+; - Primo disegno (Old X = $FF): traccia tutto il filo.
+; - Poi aggiunge solo le 2 righe appena sopra il corpo: in risalita il filo
+;   in eccesso viene gia' ricoperto dal disegno del ragno.
+; - A rotazione ripassa un blocco di 8 righe, per richiudere i buchi lasciati
+;   da Willy o dagli altri nemici. Il blocco dipende dalla Y: nessuna RAM.
+; Il filo e' solo grafica: CheckCollision usa i riquadri dei nemici.
+; -------------------------------------------------------------------
+Ragno_DrawThread:
+    ld   a, (ix+2)
+    add  a, RAGNO_THREAD_DX
+    ld   l, a                  ; L = X del filo
+    and  $F8
+    ld   e, a                  ; E = X della colonna di celle
+    ld   a, l
+    and  7
+    ld   b, a
+    ld   a, $80
+    jr   z, .mask_ok
+.mask_shift:
+    rrca
+    djnz .mask_shift
+.mask_ok:
+    ld   c, a                  ; C = maschera del pixel
+
+    ld   a, (ix+3)
+    sub  (ix+4)                ; A = lunghezza del filo
+    ret  z
+    ret  c
+    ld   h, a                  ; H = lunghezza del filo
+
+    ld   a, (ix+8)
+    cp   $FF
+    jr   nz, .incremental
+    ld   d, (ix+4)
+    ld   b, h
+    jr   Ragno_ThreadRows
+
+.incremental:
+    ld   b, 2
+    ld   a, h
+    cp   2
+    jr   nc, .new_rows
+    ld   b, a
+.new_rows:
+    ld   a, (ix+3)
+    sub  b
+    ld   d, a
+    call Ragno_ThreadRows
+
+    ; Blocco a rotazione: offset = ((Y / 2) & 15) * 8
+    ld   a, (ix+3)
+    add  a, a
+    add  a, a
+    and  $78
+    cp   h
+    ret  nc                    ; Blocco oltre la fine del filo
+    ld   d, a
+    ld   a, h
+    sub  d
+    cp   8
+    jr   c, .block_count
+    ld   a, 8
+.block_count:
+    ld   b, a
+    ld   a, d
+    add  a, (ix+4)
+    ld   d, a
+
+; Input: D = prima riga, B = numero righe, E = X colonna, C = maschera
+Ragno_ThreadRows:
+    push bc
+    push de
+.row:
+    ld   a, e
+    call Gfx_GetBackgroundByte
+    or   c
+    call VDP_WritePixelByte
+    inc  d
+    djnz .row
+    pop  de
+
+    ; Il filo sovrascrive il byte intero: se tocca Willy, va ridisegnato
+    push de
+    ld   b, d
+    ld   c, (ix+2)
+    call CheckEnemyWillyOverlap
+    pop  de
+    pop  bc
     ret

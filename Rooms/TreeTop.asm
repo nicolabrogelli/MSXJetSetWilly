@@ -89,7 +89,7 @@ TreeTopBorderColor:
 
 ;The next two bytes are copied to 32991, but are not used.
 TreeTopReserved:
-    DEFB CYAN, YELLOW, RED, NONE     ; Enemy colors
+    DEFB CYAN, YELLOW, RED, WHITE     ; Enemy colors
 
 ;The next eight bytes are copied to 32993 and define the item graphic.
 TreeTopItem:
@@ -113,7 +113,7 @@ TreeTopEnemy2:
 TreeTopEnemy3:
     DEFB $80, MAIALE, 40, 24, 240  
 TreeTopEnemy4:
-    DEFB 0, 0, 0, 0, 0         ; Empty slot
+    DEFB 0, 0, 0, 0, 0 ;$C0, RAGNO, 120, 56, 104
 TreeTopEnemy5:
     DEFB 0, 0, 0, 0, 0
 TreeTopEnemy6:

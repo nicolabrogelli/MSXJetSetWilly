@@ -147,3 +147,5 @@ PIPISTRELLO:    EQU 51
 GRANCHIO:       EQU 52
 SCHELETRO:      EQU 53
 PECORA:         EQU 54
+RAGNO:          EQU 55
+RAGNO_THREAD_DX: EQU 8        ; Distanza X del filo dal bordo sinistro dello sprite
