@@ -163,6 +163,13 @@ ShowTitleScreen:
     call PrintStringTable
     call Title_PrintSpriteOption
 
+    ; Un tasto ancora premuto (es. dal Game Over) non deve avviare la partita
+.title_wait_release:
+    ei
+    halt
+    call Title_IsStartPressed
+    jr   c, .title_wait_release
+
     ; Ciclo attesa pressione tasto (Space, Return, Joystick Trigger)
 .title_wait_loop:
     ei
@@ -183,46 +190,57 @@ ShowTitleScreen:
     ld   e, 28
     call VDP_PrintString
 
-.check_start_key:
+    call Title_IsStartPressed
+    jr   nc, .title_wait_loop
+
+    ; Pulisci schermo e avvia la partita
+    call VDP_ClearScreenBlack
+    call ResetFullGameState
+    jp   LoadRoomAndRestart
+
+;---------------------------------------------------------------------------
+; Title_IsStartPressed
+; Output: Carry = premuto Space, Return o un pulsante dei joystick
+;---------------------------------------------------------------------------
+Title_IsStartPressed:
     ; Controlla Space (Row 8, Bit 0)
     ld   a, 8
     call SNSMAT
     bit  0, a
-    jr   z, .start_pressed
+    jr   z, .pressed
 
     ; Controlla Return (Row 7, Bit 7)
     ld   a, 7
     call SNSMAT
     bit  7, a
-    jr   z, .start_pressed
+    jr   z, .pressed
 
     ; Controlla Joystick 1 Trigger (Trigger A e B)
     ld   a, 1
     call GTTRIG
     or   a
-    jr   nz, .start_pressed
+    jr   nz, .pressed
     ld   a, 3
     call GTTRIG
     or   a
-    jr   nz, .start_pressed
+    jr   nz, .pressed
 
     ; Controlla Joystick 2 Trigger (Trigger A e B)
     ld   a, 2
     call GTTRIG
     or   a
-    jr   nz, .start_pressed
+    jr   nz, .pressed
     ld   a, 4
     call GTTRIG
     or   a
-    jr   nz, .start_pressed
+    jr   nz, .pressed
 
-    jr   .title_wait_loop
+    or   a                     ; Carry = 0
+    ret
 
-.start_pressed:
-    ; Pulisci schermo e avvia la partita
-    call VDP_ClearScreenBlack
-    call ResetFullGameState
-    jp   LoadRoomAndRestart
+.pressed:
+    scf
+    ret
 
 ;---------------------------------------------------------------------------
 ; Title_LoadWillySprite
@@ -868,25 +886,25 @@ TriggerGameOver:
     bit  6, a
     jr   z, .play_again_yes
 
-    ; Tasto 'N' (Row 4, Bit 3) -> Riavvia completamente la partita dall'inizio
+    ; Tasto 'N' (Row 4, Bit 3) -> Torna alla schermata iniziale
     ld   a, 4
     call SNSMAT
     bit  3, a
     jr   z, .play_again_no
 
-    ; Return (Row 7, Bit 7) -> Riavvia completamente la partita dall'inizio
+    ; Return (Row 7, Bit 7) -> Torna alla schermata iniziale
     ld   a, 7
     call SNSMAT
     bit  7, a
     jr   z, .play_again_no
 
-    ; Space (Row 8, Bit 0) -> Riavvia completamente la partita dall'inizio
+    ; Space (Row 8, Bit 0) -> Torna alla schermata iniziale
     ld   a, 8
     call SNSMAT
     bit  0, a
     jr   z, .play_again_no
 
-    ; Joystick 1 / 2 Trigger -> Riavvia completamente la partita dall'inizio
+    ; Joystick 1 / 2 Trigger -> Torna alla schermata iniziale
     ld   a, 1
     call GTTRIG
     or   a
@@ -909,9 +927,7 @@ TriggerGameOver:
     jp   LoadRoomAndRestart
 
 .play_again_no:
-    call VDP_ClearScreenBlack
-    call ResetFullGameState
-    jp   LoadRoomAndRestart
+    jp   ShowTitleScreen
 
 ;---------------------------------------------------------------------------
 ; ContinueGameAfterGameOver
