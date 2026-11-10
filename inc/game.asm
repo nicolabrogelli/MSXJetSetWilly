@@ -663,7 +663,9 @@ MainGameLoop:
     call Lift_Update               ; Muovi il lift PRIMA della fisica di Willy
     call MovePlayer
     call Lift_UpdateWillyPosition
+    IF ENABLE_LIFT_RIDE_CRUSH_DEATH != 0
     jp   c, WillyDies              ; Schiacciato contro il soffitto
+    ENDIF
     call Phys_ApplyGravity
     call Phys_ApplyConveyor
     call Lift_CheckCrushWilly

@@ -22,12 +22,18 @@ ENABLE_GUARDIAN_COLLISION_DEATH EQU 1
 ENABLE_NASTY_COLLISION_DEATH EQU 1
     ENDIF
 
+    ; Morte di Willy a bordo dell'ascensore verticale quando, salendo, la testa
+    ; urta il soffitto. 0 = sopravvive e l'ascensore lo porta attraverso il soffitto
+    IFNDEF ENABLE_LIFT_RIDE_CRUSH_DEATH
+ENABLE_LIFT_RIDE_CRUSH_DEATH EQU 0
+    ENDIF
+
     IFNDEF ENABLE_ANIMATE_LIVES
 ENABLE_ANIMATE_LIVES EQU 1
     ENDIF
 
     IFNDEF ENABLE_ROOM_SKIP_KEYS
-ENABLE_ROOM_SKIP_KEYS EQU 1
+ENABLE_ROOM_SKIP_KEYS EQU 0
     ENDIF
 
     IFNDEF ENABLE_RAMP_DEBUG_BARS
