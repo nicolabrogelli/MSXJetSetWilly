@@ -11,10 +11,12 @@ title_str_ctrl_hdr: db "CONTROLS:"
 ;title_str_ctrl_1:   db "O: LEFT       P: RIGHT"
 title_str_ctrl_1:   db "ARROWS:MOVE SPACE:JUMP"
 ;title_str_ctrl_2:   db "Z: JUMP   ENTER: START"
-title_str_ctrl_2:   db "ENTER: START          "
+title_str_ctrl_2:   db "ENTER:START  UP/DN:OPT"
 title_str_credit:   db "2026 8BIT SOFTWARE PROJECT"
 title_str_standard: db "< WILLY: STANDARD >"
 title_str_pyjama:   db "< WILLY: PYJAMAS  >"
+title_str_colour:   db "< SCREEN: COLOUR  >"
+title_str_bw:       db "< SCREEN: B/W     >"
 
 game_over_str:      db "GAME OVER"
 
@@ -92,13 +94,11 @@ TitleTable2:
     dw title_str_goal
     db 12, 2, 28, $B1
     dw title_str_start
-    db 14, 2, 28, $51
-    dw title_str_sep
-    db 15, 11, 9, $F1
+    db 16, 11, 9, $F1
     dw title_str_ctrl_hdr
-    db 16, 5, 22, $B1
-    dw title_str_ctrl_1
     db 17, 5, 22, $B1
+    dw title_str_ctrl_1
+    db 18, 5, 22, $B1
     dw title_str_ctrl_2
     db 19, 2, 28, $51
     dw title_str_sep
@@ -161,7 +161,7 @@ ShowTitleScreen:
 
     ld   hl, TitleTable2
     call PrintStringTable
-    call Title_PrintSpriteOption
+    call Title_PrintOptions
 
     ; Un tasto ancora premuto (es. dal Game Over) non deve avviare la partita
 .title_wait_release:
@@ -175,7 +175,8 @@ ShowTitleScreen:
     ei
     halt
 
-    call Title_CheckSpriteToggle
+    call Title_CheckMenuInput
+    jp   c, ShowTitleScreen    ; Modalita' video cambiata: ridisegna il titolo
 
     ; Lampeggia "PRESS SPACE / FIRE KEY"
     ld   d, $B1
@@ -183,6 +184,10 @@ ShowTitleScreen:
     and  16
     jr   z, .blink_on
     ld   d, $71
+    ld   a, (bw_mode)
+    or   a
+    jr   z, .blink_on
+    ld   d, $E1                ; In B/N il ciano diventerebbe bianco: usa grigio
 .blink_on:
     ld   hl, title_str_start
     ld   b, 12
@@ -280,73 +285,140 @@ Title_DrawWilly:
     jp   Gfx_SetEnemyColorAttributes
 
 ;---------------------------------------------------------------------------
-; Title_PrintSpriteOption
-; Stampa alla riga 13 il nome dello sprite selezionato
+; Title_PrintOptions
+; Stampa le opzioni della schermata iniziale:
+;   Riga 13: sprite di Willy (standard / pigiama)
+;   Riga 14: modalita' video (colori / bianco e nero)
+; La voce selezionata e' in bianco, l'altra in grigio.
 ;---------------------------------------------------------------------------
-Title_PrintSpriteOption:
+Title_PrintOptions:
     ld   hl, title_str_standard
     ld   a, (willy_sprite_sel)
     or   a
-    jr   z, .print
+    jr   z, .sprite
     ld   hl, title_str_pyjama
-.print:
+.sprite:
+    ld   a, (title_menu_sel)   ; 0 = selezionata
     ld   b, 13
+    call .print
+
+    ld   hl, title_str_colour
+    ld   a, (bw_mode)
+    or   a
+    jr   z, .mode
+    ld   hl, title_str_bw
+.mode:
+    ld   a, (title_menu_sel)
+    xor  1                     ; 0 = selezionata
+    ld   b, 14
+
+; Input: HL = stringa, B = riga, A = 0 se la voce e' selezionata
+.print:
+    ld   d, $F1                ; Bianco: voce selezionata
+    or   a
+    jr   z, .selected
+    ld   d, $E1                ; Grigio: voce non selezionata
+.selected:
     ld   c, 6
     ld   e, 19
-    ld   d, $F1
     jp   VDP_PrintString
 
 ;---------------------------------------------------------------------------
-; Title_CheckSpriteToggle
-; Frecce sinistra/destra o joystick: alterna lo sprite di Willy.
-; Una pressione prolungata conta una sola volta.
+; Title_CheckMenuInput
+; Frecce su/giu' o joystick su/giu': cambia la voce selezionata.
+; Frecce sinistra/destra o joystick (diagonali comprese): cambia il valore
+; della voce selezionata. Una pressione prolungata conta una sola volta.
+; Output: Carry = 1 se la modalita' video e' cambiata (ridisegnare il titolo)
 ;---------------------------------------------------------------------------
-Title_CheckSpriteToggle:
-    ; Frecce: Row 8, Bit 4 = Sinistra, Bit 7 = Destra (attivi bassi)
+Title_CheckMenuInput:
+    ; Frecce: Row 8, Bit 4 = Sinistra, 5 = Su, 6 = Giu', 7 = Destra (attivi bassi)
     ld   a, 8
     call SNSMAT
+    cpl
+    ld   b, a
+    and  $60
+    jr   nz, .vertical
+    ld   a, b
     and  $90
-    cp   $90
-    jr   nz, .pressed
+    jr   nz, .horizontal
 
     ld   a, 1
     call .read_stick
-    jr   c, .pressed
+    or   a
+    jr   nz, .got_dir
     ld   a, 2
     call .read_stick
-    jr   c, .pressed
+    or   a
+    jr   nz, .got_dir
 
-    xor  a
+    xor  a                     ; Nessuna direzione (Carry = 0)
     ld   (title_dir_prev), a
     ret
 
-.pressed:
+.vertical:
+    ld   a, 1
+    jr   .got_dir
+.horizontal:
+    ld   a, 2
+
+; A = 1 verticale, 2 orizzontale
+.got_dir:
+    ld   b, a
     ld   a, (title_dir_prev)
-    or   a
-    ret  nz
+    or   a                     ; Carry = 0
+    ret  nz                    ; Direzione ancora tenuta premuta
     inc  a
     ld   (title_dir_prev), a
 
+    ld   a, b
+    cp   1
+    jr   nz, .change_value
+
+    ; Su/Giu': passa all'altra voce
+    ld   a, (title_menu_sel)
+    xor  1
+    ld   (title_menu_sel), a
+    call Title_PrintOptions
+    or   a                     ; Carry = 0
+    ret
+
+.change_value:
+    ld   a, (title_menu_sel)
+    or   a
+    jr   nz, .toggle_mode
+
+    ; Voce 0: alterna lo sprite di Willy
     ld   a, (willy_sprite_sel)
     xor  1
     ld   (willy_sprite_sel), a
-
     call Title_LoadWillySprite
     call Title_DrawWilly
-    jp   Title_PrintSpriteOption
+    call Title_PrintOptions
+    or   a                     ; Carry = 0
+    ret
 
-; Input: A = porta joystick. Output: Carry = direzione sinistra o destra
-; (2..4 = destra, 6..8 = sinistra, diagonali comprese)
+.toggle_mode:
+    ; Voce 1: alterna colori / bianco e nero
+    ld   a, (bw_mode)
+    xor  1
+    ld   (bw_mode), a
+    scf                        ; Ridisegna tutta la schermata nei nuovi colori
+    ret
+
+; Input: A = porta joystick
+; Output: A = 0 nessuna direzione, 1 su/giu', 2 sinistra/destra (diagonali comprese)
 .read_stick:
     call GTSTCK
-    cp   2
-    jr   c, .no_stick
-    cp   5
-    jr   z, .no_stick
-    scf
-    ret
-.no_stick:
     or   a
+    ret  z
+    cp   1
+    jr   z, .stick_vertical
+    cp   5
+    jr   z, .stick_vertical
+    ld   a, 2
+    ret
+.stick_vertical:
+    ld   a, 1
     ret
 
 ;---------------------------------------------------------------------------

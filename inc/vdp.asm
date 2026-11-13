@@ -79,6 +79,7 @@ VDP_SetBorderColor:
     ld   hl, SpectrumToMSXColorTable + 8 ; Usa colori bright per vividezza
     add  hl, de
     ld   a, (hl)               ; A = colore MSX (0..15)
+    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
     ld   (room_border_color), a
     ld   (BDRCLR), a
     ld   b, a
@@ -138,7 +139,8 @@ VDP_SpectrumAttrToMSXColor:
     and  $0F
     pop  de                    ; D = Ink MSX (bit 7..4)
     or   d                     ; Combina Ink e Paper
-    
+    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
+
     pop  hl
     pop  de
     pop  bc
@@ -167,6 +169,104 @@ SpectrumToMSXColorTable:
     db MSX_CYAN           ; 5: Cyan
     db MSX_LIGHT_YELLOW   ; 6: Yellow
     db MSX_WHITE          ; 7: White (bianco brillante)
+
+;---------------------------------------------------------------------------
+; VDP_MonoFilter
+; Modalita' bianco e nero: converte un byte colore SCREEN 2 (Ink/Paper)
+; nelle sole tinte neutre del TMS9918A (nero, grigio, bianco).
+; Se Ink e Paper erano diversi ma diventano uguali, forza il contrasto
+; per non rendere invisibile la grafica della cella.
+; Con bw_mode = 0 restituisce il colore invariato.
+; Input:  A = colore MSX (nibble alto Ink, nibble basso Paper)
+; Output: A = colore convertito
+; Preserva: BC, DE, HL
+;---------------------------------------------------------------------------
+VDP_MonoFilter:
+    push bc
+    push hl
+    ld   c, a                  ; C = colore originale
+    ld   a, (bw_mode)
+    or   a
+    ld   a, c
+    jr   z, .done              ; Modalita' a colori: nessuna conversione
+
+    ; 1. Paper -> tinta neutra (B)
+    and  $0F
+    ld   hl, MSXToMonoTable
+    add  a, l
+    ld   l, a
+    adc  a, h
+    sub  l
+    ld   h, a
+    ld   b, (hl)               ; B = Paper B/N
+
+    ; 2. Ink -> tinta neutra (A)
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    rrca
+    and  $0F
+    ld   hl, MSXToMonoTable
+    add  a, l
+    ld   l, a
+    adc  a, h
+    sub  l
+    ld   h, a
+    ld   a, (hl)               ; A = Ink B/N
+
+    ; 3. Controllo contrasto
+    cp   b
+    jr   nz, .combine          ; Tinte diverse: OK
+    ld   h, a                  ; H = Ink B/N
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    rrca
+    xor  c
+    and  $0F                   ; Z = Ink e Paper originali uguali (cella "piena")
+    ld   a, h
+    jr   z, .combine
+    ld   a, b
+    cp   MSX_GRAY
+    ld   a, MSX_WHITE          ; Paper grigio -> Ink bianco
+    jr   z, .combine
+    ld   a, b
+    cp   MSX_WHITE
+    ld   a, h
+    jr   nz, .combine          ; Paper nero/trasparente: lascia invariato
+    ld   a, MSX_BLACK          ; Paper bianco -> Ink nero (negativo)
+
+.combine:
+    rlca
+    rlca
+    rlca
+    rlca                       ; Ink nei bit 7..4
+    or   b                     ; Combina con Paper
+.done:
+    pop  hl
+    pop  bc
+    ret
+
+; Tabella colore MSX (0..15) -> tinta neutra, in base alla luminosita'
+MSXToMonoTable:
+    db MSX_TRANSPARENT    ;  0: Transparent
+    db MSX_BLACK          ;  1: Black
+    db MSX_GRAY           ;  2: Medium Green
+    db MSX_WHITE          ;  3: Light Green
+    db MSX_GRAY           ;  4: Dark Blue
+    db MSX_GRAY           ;  5: Light Blue
+    db MSX_GRAY           ;  6: Dark Red
+    db MSX_WHITE          ;  7: Cyan
+    db MSX_GRAY           ;  8: Medium Red
+    db MSX_WHITE          ;  9: Light Red
+    db MSX_WHITE          ; 10: Dark Yellow
+    db MSX_WHITE          ; 11: Light Yellow
+    db MSX_GRAY           ; 12: Dark Green
+    db MSX_GRAY           ; 13: Magenta
+    db MSX_GRAY           ; 14: Gray
+    db MSX_WHITE          ; 15: White
 
 ;---------------------------------------------------------------------------
 ; VDP_DrawTile
@@ -707,6 +807,13 @@ VDP_PrintChar:
     push bc
     push de
     push hl
+
+    ; In modalita' B/N converte il colore del testo (il D del chiamante e' preservato)
+    push af
+    ld   a, d
+    call VDP_MonoFilter
+    ld   d, a
+    pop  af
 
     push de                    ; Salva colore D sullo stack
     push bc                    ; Salva coordinate B, C sullo stack
@@ -1487,6 +1594,7 @@ Gfx_SetEnemyColorAttributes:
     pop  hl                    ; HL = Paper offset
     add  hl, de                ; HL = &SpectrumToMSXColorTable[Paper]
     or   (hl)                  ; Combina con Paper MSX (bit 3..0)
+    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
     ld   d, a                  ; D = byte colore MSX completo (preservato da Calc16x16CellBounds)
 
     call Calc16x16CellBounds   ; E = ColStart, C = ColEnd, H = RowStart, L = RowEnd

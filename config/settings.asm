@@ -71,3 +71,9 @@ ENABLE_VICTORY_SCREEN EQU 1
     IFNDEF ENABLE_WILLY_PYJAMA_SPRITE
 ENABLE_WILLY_PYJAMA_SPRITE EQU 1
     ENDIF
+
+    ; Modalita' video predefinita all'accensione (si cambia nella schermata iniziale):
+    ; 0 = a colori, 1 = bianco e nero (nero / grigio / bianco)
+    IFNDEF ENABLE_BW_MODE
+ENABLE_BW_MODE EQU 0
+    ENDIF

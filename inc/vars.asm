@@ -155,7 +155,11 @@ Willy:                  EQU hlift_pat + 8       ; 64 byte: set copiato dal Banco
 willy_sprite_sel:       EQU Willy + WILLY_SPRITE_SIZE ; 1 byte: 0 = standard, 1 = pigiama
 title_dir_prev:         EQU willy_sprite_sel + 1 ; 1 byte: direzione premuta nel frame precedente
 
-__RAM_VARS_END:         EQU title_dir_prev + 1
+; --- Opzioni della schermata iniziale ---
+bw_mode:                EQU title_dir_prev + 1  ; 1 byte: 0 = colori, 1 = bianco e nero
+title_menu_sel:         EQU bw_mode + 1         ; 1 byte: voce selezionata (0 = Willy, 1 = Screen)
+
+__RAM_VARS_END:         EQU title_menu_sel + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 
