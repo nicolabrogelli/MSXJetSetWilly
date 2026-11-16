@@ -17,6 +17,19 @@ title_str_standard: db "< WILLY: STANDARD >"
 title_str_pyjama:   db "< WILLY: PYJAMAS  >"
 title_str_colour:   db "< SCREEN: COLOUR  >"
 title_str_bw:       db "< SCREEN: B/W     >"
+title_str_arcade:   db "< SCREEN: ARCADE  >"
+title_str_coin:     db "        INSERT  COIN        "
+title_str_credits:  db "CREDIT 01"
+
+; Stringhe dell'opzione SCREEN, indicizzate da screen_mode
+TitleScreenModeStrings:
+    dw title_str_colour
+    dw title_str_bw
+    dw title_str_arcade
+
+; Colori del logo animato in modalita' arcade (Ink su fondo nero)
+ArcadeRainbowTable:
+    db $81, $91, $B1, $31, $71, $51, $D1, $F1
 
 game_over_str:      db "GAME OVER"
 
@@ -135,6 +148,8 @@ ShowTitleScreen:
     ld   a, MSX_BLACK
     call VDP_SetBorderColor
     call VDP_ClearScreenBlack
+    ld   a, MSX_BLACK
+    ld   (arcade_bg_paper), a  ; Nessuno sfondo stanza da annerire
 
     ld   a, 1
     ld   (game_over_active), a
@@ -163,6 +178,16 @@ ShowTitleScreen:
     call PrintStringTable
     call Title_PrintOptions
 
+    ; Modalita' arcade: crediti in basso a destra, come sui cabinati
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    jr   nz, .no_credits
+    ld   hl, title_str_credits
+    ld   bc, $1716             ; Riga 23, colonna 22
+    ld   de, $F109             ; Bianco, 9 caratteri
+    call VDP_PrintString
+.no_credits:
+
     ; Un tasto ancora premuto (es. dal Game Over) non deve avviare la partita
 .title_wait_release:
     ei
@@ -178,18 +203,25 @@ ShowTitleScreen:
     call Title_CheckMenuInput
     jp   c, ShowTitleScreen    ; Modalita' video cambiata: ridisegna il titolo
 
-    ; Lampeggia "PRESS SPACE / FIRE KEY"
+    call Title_AnimateLogo     ; Modalita' arcade: logo con colori a scorrimento
+
+    ; Lampeggia "PRESS ENTER TO START" (in arcade alterna con "INSERT COIN")
+    ld   hl, title_str_start
     ld   d, $B1
     ld   a, (counter)
     and  16
     jr   z, .blink_on
     ld   d, $71
-    ld   a, (bw_mode)
-    or   a
-    jr   z, .blink_on
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_BW
+    jr   nz, .blink_not_bw
     ld   d, $E1                ; In B/N il ciano diventerebbe bianco: usa grigio
+.blink_not_bw:
+    cp   SCREEN_MODE_ARCADE
+    jr   nz, .blink_on
+    ld   hl, title_str_coin
+    ld   d, $81                ; Rosso
 .blink_on:
-    ld   hl, title_str_start
     ld   b, 12
     ld   c, 2
     ld   e, 28
@@ -285,10 +317,47 @@ Title_DrawWilly:
     jp   Gfx_SetEnemyColorAttributes
 
 ;---------------------------------------------------------------------------
+; Title_AnimateLogo
+; Modalita' arcade: ridisegna il titolo "WAKE UP WILLY" con un'onda di
+; colori che scorre lettera per lettera (aggiornata ogni 4 frame).
+;---------------------------------------------------------------------------
+Title_AnimateLogo:
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    ret  nz
+    ld   a, (counter)
+    ld   e, a
+    and  3
+    ret  nz
+    ld   a, e
+    rrca
+    rrca
+    ld   e, a                  ; E = fase dell'onda di colori
+    ld   hl, title_str_1
+    ld   bc, $0106             ; Riga 1, colonna 6 (come in TitleTable1)
+.logo_loop:
+    push hl
+    ld   a, e
+    and  7
+    ld   hl, ArcadeRainbowTable
+    call VDP_LookupNibble
+    ld   d, a                  ; D = colore della lettera
+    pop  hl
+    ld   a, (hl)
+    call VDP_PrintChar         ; Preserva BC, DE, HL
+    inc  hl
+    inc  c
+    dec  e                     ; L'onda scorre da sinistra verso destra
+    ld   a, c
+    cp   6 + 20
+    jr   nz, .logo_loop
+    ret
+
+;---------------------------------------------------------------------------
 ; Title_PrintOptions
 ; Stampa le opzioni della schermata iniziale:
 ;   Riga 13: sprite di Willy (standard / pigiama)
-;   Riga 14: modalita' video (colori / bianco e nero)
+;   Riga 14: modalita' video (colori / bianco e nero / arcade)
 ; La voce selezionata e' in bianco, l'altra in grigio.
 ;---------------------------------------------------------------------------
 Title_PrintOptions:
@@ -302,12 +371,16 @@ Title_PrintOptions:
     ld   b, 13
     call .print
 
-    ld   hl, title_str_colour
-    ld   a, (bw_mode)
-    or   a
-    jr   z, .mode
-    ld   hl, title_str_bw
-.mode:
+    ld   a, (screen_mode)
+    add  a, a
+    ld   e, a
+    ld   d, 0
+    ld   hl, TitleScreenModeStrings
+    add  hl, de
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a                  ; HL = stringa della modalita' video
     ld   a, (title_menu_sel)
     xor  1                     ; 0 = selezionata
     ld   b, 14
@@ -398,10 +471,14 @@ Title_CheckMenuInput:
     ret
 
 .toggle_mode:
-    ; Voce 1: alterna colori / bianco e nero
-    ld   a, (bw_mode)
-    xor  1
-    ld   (bw_mode), a
+    ; Voce 1: modalita' video successiva (colori -> B/N -> arcade -> colori)
+    ld   a, (screen_mode)
+    inc  a
+    cp   SCREEN_MODE_COUNT
+    jr   c, .mode_ok
+    xor  a
+.mode_ok:
+    ld   (screen_mode), a
     scf                        ; Ridisegna tutta la schermata nei nuovi colori
     ret
 

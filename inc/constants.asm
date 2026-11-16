@@ -55,6 +55,12 @@ MSX_MAGENTA:        EQU 13
 MSX_GRAY:           EQU 14
 MSX_WHITE:          EQU 15
 
+; --- Modalita' video (selezionabili nella schermata iniziale) ---
+SCREEN_MODE_COLOUR: EQU 0       ; Colori originali
+SCREEN_MODE_BW:     EQU 1       ; Bianco e nero (nero / grigio / bianco)
+SCREEN_MODE_ARCADE: EQU 2       ; Cabinato anni '80: neon su nero, scanline, font grassetto
+SCREEN_MODE_COUNT:  EQU 3
+
 ; --- Game Settings ---
 INITIAL_LIVES:      EQU 7
 TOTAL_ROOMS:        EQU 59

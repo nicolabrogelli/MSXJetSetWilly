@@ -79,7 +79,14 @@ VDP_SetBorderColor:
     ld   hl, SpectrumToMSXColorTable + 8 ; Usa colori bright per vividezza
     add  hl, de
     ld   a, (hl)               ; A = colore MSX (0..15)
-    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
+    call VDP_ColorFilter       ; In modalita' B/N: converte in nero/grigio/bianco
+    ld   c, a
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    ld   a, c
+    jr   nz, .set_border
+    ld   a, MSX_BLACK          ; Arcade: cornice nera come il monitor di un cabinato
+.set_border:
     ld   (room_border_color), a
     ld   (BDRCLR), a
     ld   b, a
@@ -139,7 +146,7 @@ VDP_SpectrumAttrToMSXColor:
     and  $0F
     pop  de                    ; D = Ink MSX (bit 7..4)
     or   d                     ; Combina Ink e Paper
-    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
+    call VDP_ColorFilter       ; Applica la modalita' video (B/N o arcade)
 
     pop  hl
     pop  de
@@ -171,24 +178,38 @@ SpectrumToMSXColorTable:
     db MSX_WHITE          ; 7: White (bianco brillante)
 
 ;---------------------------------------------------------------------------
-; VDP_MonoFilter
-; Modalita' bianco e nero: converte un byte colore SCREEN 2 (Ink/Paper)
-; nelle sole tinte neutre del TMS9918A (nero, grigio, bianco).
-; Se Ink e Paper erano diversi ma diventano uguali, forza il contrasto
-; per non rendere invisibile la grafica della cella.
-; Con bw_mode = 0 restituisce il colore invariato.
+; VDP_ColorFilter
+; Converte un byte colore SCREEN 2 (Ink/Paper) secondo la modalita' video:
+;
+; SCREEN_MODE_COLOUR: colore invariato.
+;
+; SCREEN_MODE_BW: solo tinte neutre del TMS9918A (nero, grigio, bianco).
+;   Se Ink e Paper erano diversi ma diventano uguali, forza il contrasto
+;   per non rendere invisibile la grafica della cella.
+;
+; SCREEN_MODE_ARCADE: look da cabinato anni '80, colori "neon" su fondo scuro.
+;   - L'Ink viene sostituito dalla sua versione piu' brillante.
+;   - Il Paper dello sfondo della stanza (arcade_bg_paper) diventa nero.
+;   - Gli altri Paper vengono scuriti: la grafica risalta come un tubo al
+;     neon su un pannello scuro, senza perdere i riempimenti.
+;   - Se l'Ink e' nero (grafica scura su fondo colorato) il fondo resta
+;     brillante.
+;   - Le celle "piene" (Ink = Paper) restano piene, con il colore brillante.
+;
 ; Input:  A = colore MSX (nibble alto Ink, nibble basso Paper)
 ; Output: A = colore convertito
 ; Preserva: BC, DE, HL
 ;---------------------------------------------------------------------------
-VDP_MonoFilter:
+VDP_ColorFilter:
     push bc
     push hl
     ld   c, a                  ; C = colore originale
-    ld   a, (bw_mode)
-    or   a
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    jp   z, .arcade
+    cp   SCREEN_MODE_BW
     ld   a, c
-    jr   z, .done              ; Modalita' a colori: nessuna conversione
+    jp   nz, .done             ; Modalita' a colori: nessuna conversione
 
     ; 1. Paper -> tinta neutra (B)
     and  $0F
@@ -237,6 +258,70 @@ VDP_MonoFilter:
     ld   a, h
     jr   nz, .combine          ; Paper nero/trasparente: lascia invariato
     ld   a, MSX_BLACK          ; Paper bianco -> Ink nero (negativo)
+    jr   .combine
+
+.arcade:
+    ; 1. Ink -> colore brillante (B, temporaneo)
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    rrca
+    and  $0F
+    ld   hl, ArcadeVividTable
+    call VDP_LookupNibble      ; Preserva BC
+    ld   b, a                  ; B = Ink brillante
+
+    ; 2. Cella piena (Ink = Paper originali): resta piena, colore brillante
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    rrca
+    xor  c
+    and  $0F
+    ld   a, b
+    jr   z, .combine           ; A = B = Ink brillante
+
+    ; 3. Ink nero: grafica scura su fondo brillante
+    cp   MSX_BLACK
+    jr   z, .arc_dark_ink
+
+    ; 4. Ink colorato. Se il Paper e' lo sfondo della stanza diventa nero,
+    ;    altrimenti viene scurito (neon su pannello scuro)
+    ld   a, c
+    and  $0F
+    ld   hl, ArcadeVividTable
+    call VDP_LookupNibble      ; A = Paper brillante
+    ld   hl, arcade_bg_paper
+    cp   (hl)
+    ld   a, MSX_BLACK
+    jr   z, .arc_paper_ok      ; Sfondo della stanza: nero
+    ld   a, c
+    and  $0F
+    ld   hl, ArcadePaperTable
+    call VDP_LookupNibble      ; A = Paper scurito
+    cp   b
+    jr   nz, .arc_paper_ok
+    ld   a, MSX_BLACK          ; Ink e Paper coincidono: fondo nero per non perdere la grafica
+.arc_paper_ok:
+    ld   h, a
+    ld   a, b                  ; A = Ink brillante
+    ld   b, h                  ; B = Paper scurito
+    jr   .combine
+
+.arc_dark_ink:
+    ld   a, c
+    and  $0F
+    ld   hl, ArcadeVividTable
+    call VDP_LookupNibble
+    ld   b, a                  ; B = Paper brillante
+    ld   hl, arcade_bg_paper
+    cp   (hl)
+    ld   a, MSX_BLACK          ; A = Ink nero
+    jr   nz, .combine
+    ld   a, b                  ; Fondo della stanza (che diventa nero): inverte i ruoli,
+    ld   b, MSX_BLACK          ; la grafica prende il colore del fondo
 
 .combine:
     rlca
@@ -248,6 +333,182 @@ VDP_MonoFilter:
     pop  hl
     pop  bc
     ret
+
+;---------------------------------------------------------------------------
+; VDP_SetArcadeBackground
+; Memorizza il Paper (versione brillante) dello sfondo della stanza: in
+; modalita' arcade le celle con questo Paper vengono disegnate su fondo nero.
+; Input: A = attributo Spectrum del tile Background della stanza
+;---------------------------------------------------------------------------
+VDP_SetArcadeBackground:
+    push bc
+    push hl
+    ld   c, a
+    ld   b, 0
+    bit  6, c
+    jr   z, .bg_no_bright
+    ld   b, 8                  ; Bright: seconda meta' della tabella
+.bg_no_bright:
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    and  7                     ; A = Paper Spectrum (0..7)
+    add  a, b
+    ld   hl, SpectrumToMSXColorTable
+    call VDP_LookupNibble      ; A = Paper MSX
+    ld   hl, ArcadeVividTable
+    call VDP_LookupNibble      ; A = Paper brillante
+    ld   (arcade_bg_paper), a
+    pop  hl
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_LookupNibble
+; Input:  A = indice (0..15), HL = tabella da 16 byte
+; Output: A = tabella[A]
+; Distrugge: HL
+;---------------------------------------------------------------------------
+VDP_LookupNibble:
+    add  a, l
+    ld   l, a
+    adc  a, h
+    sub  l
+    ld   h, a
+    ld   a, (hl)
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_GetScanlineColor
+; Calcola il colore delle linee dispari di una cella (effetto scanline CRT).
+; In modalita' arcade (con ENABLE_ARCADE_SCANLINES) restituisce la versione
+; piu' scura di Ink e Paper, altrimenti il colore invariato.
+; Input:  D = colore MSX (Ink/Paper)
+; Output: E = colore delle linee dispari
+; Distrugge: A
+; Preserva: BC, D, HL
+;---------------------------------------------------------------------------
+VDP_GetScanlineColor:
+    ld   e, d
+    IF ENABLE_ARCADE_SCANLINES != 0
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    ret  nz
+    push bc
+    push hl
+    ld   a, d
+    and  $0F
+    ld   hl, ArcadeScanlineTable
+    call VDP_LookupNibble
+    ld   b, a                  ; B = Paper scurito
+    ld   a, d
+    rrca
+    rrca
+    rrca
+    rrca
+    and  $0F
+    ld   hl, ArcadeScanlineTable
+    call VDP_LookupNibble      ; A = Ink scurito
+    rlca
+    rlca
+    rlca
+    rlca
+    or   b
+    ld   e, a
+    pop  hl
+    pop  bc
+    ENDIF
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_OutColor8 / VDP_OutColorLines
+; Scrive in VRAM (PCT, indirizzo gia' impostato) i byte colore di una cella,
+; alternando il colore normale (linee pari) e quello scanline (linee dispari).
+; VDP_OutColor8 scrive una cella intera (8 linee a partire dalla linea 0).
+; Input:  D = colore MSX
+;         VDP_OutColorLines: B = numero di linee (1..8), A = linea iniziale (0..7)
+; Distrugge: A, B
+; Preserva: C, DE, HL
+;---------------------------------------------------------------------------
+VDP_OutColor8:
+    ld   b, 8
+    xor  a
+VDP_OutColorLines:
+    push de
+    push af
+    call VDP_GetScanlineColor  ; E = colore delle linee dispari
+    pop  af
+    rrca                       ; Carry = linea iniziale dispari
+    jr   nc, .out_loop
+    ld   a, d                  ; Inizia dal colore delle linee dispari
+    ld   d, e
+    ld   e, a
+.out_loop:
+    ld   a, d
+    out  (VDP_DATA), a
+    ld   d, e                  ; Alterna i due colori
+    ld   e, a
+    djnz .out_loop
+    pop  de
+    ret
+
+; Modalita' arcade: colore MSX (0..15) -> versione brillante ("neon")
+ArcadeVividTable:
+    db MSX_BLACK          ;  0: Transparent -> nero
+    db MSX_BLACK          ;  1: Black
+    db MSX_LIGHT_GREEN    ;  2: Medium Green
+    db MSX_LIGHT_GREEN    ;  3: Light Green
+    db MSX_LIGHT_BLUE     ;  4: Dark Blue
+    db MSX_LIGHT_BLUE     ;  5: Light Blue
+    db MSX_MEDIUM_RED     ;  6: Dark Red
+    db MSX_CYAN           ;  7: Cyan
+    db MSX_MEDIUM_RED     ;  8: Medium Red
+    db MSX_LIGHT_RED      ;  9: Light Red
+    db MSX_LIGHT_YELLOW   ; 10: Dark Yellow
+    db MSX_LIGHT_YELLOW   ; 11: Light Yellow
+    db MSX_MEDIUM_GREEN   ; 12: Dark Green
+    db MSX_MAGENTA        ; 13: Magenta
+    db MSX_WHITE          ; 14: Gray
+    db MSX_WHITE          ; 15: White
+
+; Modalita' arcade: Paper (0..15) -> fondo scuro su cui risalta l'Ink neon
+ArcadePaperTable:
+    db MSX_TRANSPARENT    ;  0: Transparent
+    db MSX_BLACK          ;  1: Black
+    db MSX_DARK_GREEN     ;  2: Medium Green
+    db MSX_DARK_GREEN     ;  3: Light Green
+    db MSX_DARK_BLUE      ;  4: Dark Blue
+    db MSX_DARK_BLUE      ;  5: Light Blue
+    db MSX_DARK_RED       ;  6: Dark Red
+    db MSX_DARK_BLUE      ;  7: Cyan
+    db MSX_DARK_RED       ;  8: Medium Red
+    db MSX_DARK_RED       ;  9: Light Red
+    db MSX_DARK_YELLOW    ; 10: Dark Yellow
+    db MSX_DARK_YELLOW    ; 11: Light Yellow
+    db MSX_DARK_GREEN     ; 12: Dark Green
+    db MSX_DARK_BLUE      ; 13: Magenta
+    db MSX_GRAY           ; 14: Gray
+    db MSX_GRAY           ; 15: White
+
+; Modalita' arcade: colore MSX (0..15) -> tonalita' scura per le linee dispari
+ArcadeScanlineTable:
+    db MSX_TRANSPARENT    ;  0: Transparent
+    db MSX_BLACK          ;  1: Black
+    db MSX_DARK_GREEN     ;  2: Medium Green
+    db MSX_MEDIUM_GREEN   ;  3: Light Green
+    db MSX_DARK_BLUE      ;  4: Dark Blue
+    db MSX_DARK_BLUE      ;  5: Light Blue
+    db MSX_DARK_RED       ;  6: Dark Red
+    db MSX_LIGHT_BLUE     ;  7: Cyan
+    db MSX_DARK_RED       ;  8: Medium Red
+    db MSX_MEDIUM_RED     ;  9: Light Red
+    db MSX_DARK_YELLOW    ; 10: Dark Yellow
+    db MSX_DARK_YELLOW    ; 11: Light Yellow
+    db MSX_DARK_GREEN     ; 12: Dark Green
+    db MSX_DARK_BLUE      ; 13: Magenta
+    db MSX_GRAY           ; 14: Gray
+    db MSX_GRAY           ; 15: White
 
 ; Tabella colore MSX (0..15) -> tinta neutra, in base alla luminosita'
 MSXToMonoTable:
@@ -340,12 +601,8 @@ VDP_DrawTile:
     ; 6. Imposta indirizzo di scrittura PCT
     call VDP_SetWriteAddress
 
-    ; 7. Invia gli 8 byte di colore a VRAM (porta $98)
-    ld   c, VDP_DATA
-    ld   b, 8
-.col_loop:
-    out  (c), d
-    djnz .col_loop
+    ; 7. Invia gli 8 byte di colore a VRAM (porta $98), con eventuali scanline
+    call VDP_OutColor8
 
     pop  ix
     pop  hl
@@ -506,6 +763,10 @@ InitRoomTileTable:
     ld   de, room_tiles_data   ; DE = buffer RAM (54 byte)
     ld   bc, 54
     ldir
+
+    ; Modalita' arcade: lo sfondo della stanza verra' disegnato nero
+    ld   a, (room_tiles_data)  ; Attributo del tile Background
+    call VDP_SetArcadeBackground
 
     ; 2. Popola room_tile_table con i puntatori ai bitmap in RAM (offset +1 per saltare l'attributo colore)
     ld   hl, room_tiles_data + 1 ; HL = primo byte bitmap del Tile 0 in RAM
@@ -808,10 +1069,10 @@ VDP_PrintChar:
     push de
     push hl
 
-    ; In modalita' B/N converte il colore del testo (il D del chiamante e' preservato)
+    ; Converte il colore del testo secondo la modalita' video (il D del chiamante e' preservato)
     push af
     ld   a, d
-    call VDP_MonoFilter
+    call VDP_ColorFilter
     ld   d, a
     pop  af
 
@@ -839,10 +1100,25 @@ VDP_PrintChar:
     call VDP_SetWriteAddress   ; Imposta indirizzo scrittura PGT
 
     pop  hl                    ; HL = puntatore pattern font
+
+    ; Modalita' arcade: font in grassetto (E = $FF), altrimenti normale (E = 0)
+    ld   e, 0
+    IF ENABLE_ARCADE_BOLD_FONT != 0
+    ld   a, (screen_mode)
+    cp   SCREEN_MODE_ARCADE
+    jr   nz, .char_no_bold
+    dec  e
+.char_no_bold:
+    ENDIF
+
     ld   c, VDP_DATA
     ld   b, 8
 .char_pat_loop:
     ld   a, (hl)
+    ld   d, a
+    srl  a                     ; Pixel duplicati di una posizione a destra...
+    and  e
+    or   d                     ; ...e sovrapposti: tratti spessi 2 pixel
     out  (c), a
     inc  hl
     djnz .char_pat_loop
@@ -861,11 +1137,7 @@ VDP_PrintChar:
     set  5, h                  ; Setta bit 5 -> indirizzo in PCT ($2000..$37FF)
     call VDP_SetWriteAddress   ; Imposta indirizzo scrittura PCT
 
-    ld   c, VDP_DATA
-    ld   b, 8
-.char_col_loop:
-    out  (c), d
-    djnz .char_col_loop
+    call VDP_OutColor8         ; 8 byte di colore, con eventuali scanline
 
     pop  hl
     pop  de
@@ -1594,7 +1866,7 @@ Gfx_SetEnemyColorAttributes:
     pop  hl                    ; HL = Paper offset
     add  hl, de                ; HL = &SpectrumToMSXColorTable[Paper]
     or   (hl)                  ; Combina con Paper MSX (bit 3..0)
-    call VDP_MonoFilter        ; In modalita' B/N: converte in nero/grigio/bianco
+    call VDP_ColorFilter       ; Applica la modalita' video (B/N o arcade)
     ld   d, a                  ; D = byte colore MSX completo (preservato da Calc16x16CellBounds)
 
     call Calc16x16CellBounds   ; E = ColStart, C = ColEnd, H = RowStart, L = RowEnd
@@ -1651,11 +1923,7 @@ Gfx_SetEnemyColorAttributes:
     ld   l, a
     set  5, h
     call VDP_SetWriteAddress
-    ld   c, VDP_DATA
-    ld   b, 8
-.set_col_write_loop:
-    out  (c), d
-    djnz .set_col_write_loop
+    call VDP_OutColor8         ; 8 byte di colore, con eventuali scanline
     pop  hl
     pop  bc
 
@@ -1744,11 +2012,7 @@ Gfx_RestoreEnemyColorAttributes:
     ld   l, a
     set  5, h
     call VDP_SetWriteAddress
-    ld   c, VDP_DATA
-    ld   b, 8
-.rst_col_write_loop:
-    out  (c), d
-    djnz .rst_col_write_loop
+    call VDP_OutColor8         ; 8 byte di colore, con eventuali scanline
 
     pop  hl
     pop  bc

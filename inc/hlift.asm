@@ -347,12 +347,8 @@ HLift_DrawCells:
     ld   d, 0
     call Lift_SetPCTAddress
     ld   a, (hlift_color)
-    ld   b, 8
-.col_loop:
-    out  (VDP_DATA), a
-    nop
-    nop
-    djnz .col_loop
+    ld   d, a
+    call VDP_OutColor8         ; 8 byte di colore, con eventuali scanline
 
     ; --- Cella successiva ---
     ld   a, (hlift_end_col)

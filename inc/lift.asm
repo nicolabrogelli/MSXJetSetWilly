@@ -694,14 +694,15 @@ Lift_Draw:
     ld   d, a
     call Lift_SetPCTAddress
 
-    ; Invia Count1 byte di Colore Wall
+    ; Invia Count1 byte di Colore Wall (da Line_Offset, con eventuali scanline)
+    push de
     ld   a, (lift_draw_count)
     ld   b, a
     ld   a, (lift_draw_color)
-    ld   c, VDP_DATA
-.col_p1:
-    out  (c), a
-    djnz .col_p1
+    ld   d, a
+    ld   a, (lift_draw_offset)
+    call VDP_OutColorLines
+    pop  de
 
     ; --- PARTE 2: se Line_Offset != 0, da linea 0 a Line_Offset - 1 alla riga Row_Start + 1 ---
     ld   a, (lift_draw_offset)
@@ -754,14 +755,15 @@ Lift_Draw:
     ld   d, 0
     call Lift_SetPCTAddress
 
-    ; Invia Count2 byte di Colore Wall
+    ; Invia Count2 byte di Colore Wall (dalla linea 0, con eventuali scanline)
+    push de
     ld   a, (lift_draw_count)
     ld   b, a
     ld   a, (lift_draw_color)
-    ld   c, VDP_DATA
-.col_p2:
-    out  (c), a
-    djnz .col_p2
+    ld   d, a
+    xor  a
+    call VDP_OutColorLines
+    pop  de
 
 .next_col:
     ld   hl, lift_draw_col
@@ -860,14 +862,15 @@ Lift_Erase:
     ld   d, a
     call Lift_SetPCTAddress
 
-    ; Invia Count1 byte colore originale
+    ; Invia Count1 byte colore originale (da Line_Offset, con eventuali scanline)
+    push de
     ld   a, (lift_draw_count)
     ld   b, a
     ld   a, (lift_draw_color)
-    ld   c, VDP_DATA
-.er_col_p1:
-    out  (c), a
-    djnz .er_col_p1
+    ld   d, a
+    ld   a, (lift_draw_offset)
+    call VDP_OutColorLines
+    pop  de
 
     ; --- PARTE 2: se Line_Offset != 0 ---
     ld   a, (lift_draw_offset)
@@ -921,14 +924,15 @@ Lift_Erase:
     ld   d, 0
     call Lift_SetPCTAddress
 
-    ; Invia Count2 byte colore originale
+    ; Invia Count2 byte colore originale (dalla linea 0, con eventuali scanline)
+    push de
     ld   a, (lift_draw_count)
     ld   b, a
     ld   a, (lift_draw_color2)
-    ld   c, VDP_DATA
-.er_col_p2:
-    out  (c), a
-    djnz .er_col_p2
+    ld   d, a
+    xor  a
+    call VDP_OutColorLines
+    pop  de
 
 .erase_next_col:
     ld   hl, lift_draw_col

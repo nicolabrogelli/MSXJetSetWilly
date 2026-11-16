@@ -156,10 +156,11 @@ willy_sprite_sel:       EQU Willy + WILLY_SPRITE_SIZE ; 1 byte: 0 = standard, 1 
 title_dir_prev:         EQU willy_sprite_sel + 1 ; 1 byte: direzione premuta nel frame precedente
 
 ; --- Opzioni della schermata iniziale ---
-bw_mode:                EQU title_dir_prev + 1  ; 1 byte: 0 = colori, 1 = bianco e nero
-title_menu_sel:         EQU bw_mode + 1         ; 1 byte: voce selezionata (0 = Willy, 1 = Screen)
+screen_mode:            EQU title_dir_prev + 1  ; 1 byte: SCREEN_MODE_COLOUR / _BW / _ARCADE
+title_menu_sel:         EQU screen_mode + 1         ; 1 byte: voce selezionata (0 = Willy, 1 = Screen)
+arcade_bg_paper:        EQU title_menu_sel + 1  ; 1 byte: Paper MSX dello sfondo stanza (nero in arcade)
 
-__RAM_VARS_END:         EQU title_menu_sel + 1
+__RAM_VARS_END:         EQU arcade_bg_paper + 1
 RAM_VARS_SIZE:          EQU __RAM_VARS_END - $C000
 
 

@@ -380,12 +380,8 @@ DrawItemGraphic:
     ; 7. Imposta indirizzo di scrittura PCT
     call VDP_SetWriteAddress
 
-    ; 8. Invia gli 8 byte di colore a VRAM PCT (D = colore MSX)
-    ld   c, VDP_DATA
-    ld   b, 8
-.col_loop:
-    out  (c), d
-    djnz .col_loop
+    ; 8. Invia gli 8 byte di colore a VRAM PCT (D = colore MSX), con eventuali scanline
+    call VDP_OutColor8
 
     pop  ix
     pop  hl

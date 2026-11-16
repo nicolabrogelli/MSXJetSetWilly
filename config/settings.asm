@@ -73,7 +73,20 @@ ENABLE_WILLY_PYJAMA_SPRITE EQU 1
     ENDIF
 
     ; Modalita' video predefinita all'accensione (si cambia nella schermata iniziale):
-    ; 0 = a colori, 1 = bianco e nero (nero / grigio / bianco)
-    IFNDEF ENABLE_BW_MODE
-ENABLE_BW_MODE EQU 0
+    ; 0 = a colori, 1 = bianco e nero (nero / grigio / bianco),
+    ; 2 = arcade (stile cabinato anni '80: colori neon su fondo nero)
+    IFNDEF DEFAULT_SCREEN_MODE
+DEFAULT_SCREEN_MODE EQU 0
+    ENDIF
+
+    ; Modalita' arcade: effetto scanline CRT (le linee dispari di ogni
+    ; cella usano una tonalita' piu' scura dello stesso colore)
+    IFNDEF ENABLE_ARCADE_SCANLINES
+ENABLE_ARCADE_SCANLINES EQU 1
+    ENDIF
+
+    ; Modalita' arcade: font in grassetto (tratti spessi 2 pixel, come i
+    ; caratteri dei cabinati)
+    IFNDEF ENABLE_ARCADE_BOLD_FONT
+ENABLE_ARCADE_BOLD_FONT EQU 1
     ENDIF

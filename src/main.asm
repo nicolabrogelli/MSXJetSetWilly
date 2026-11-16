@@ -96,9 +96,9 @@ Begin:
     ld   a, ENABLE_WILLY_PYJAMA_SPRITE
     ld   (willy_sprite_sel), a
 
-    ; 7b. Imposta la modalita' video predefinita (colori o B/N, modificabile nel titolo)
-    ld   a, ENABLE_BW_MODE
-    ld   (bw_mode), a
+    ; 7b. Imposta la modalita' video predefinita (colori, B/N o arcade, modificabile nel titolo)
+    ld   a, DEFAULT_SCREEN_MODE
+    ld   (screen_mode), a
 
     ; 8. Mostra la schermata iniziale (Title Screen)
     jp   ShowTitleScreen

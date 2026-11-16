@@ -615,11 +615,7 @@ VDP_SetCellColor:
 
     call VDP_SetWriteAddress
 
-    ld   c, VDP_DATA
-    ld   b, 8
-.col_loop:
-    out  (c), d
-    djnz .col_loop
+    call VDP_OutColor8             ; 8 byte di colore, con eventuali scanline
 
     pop  hl
     pop  de
